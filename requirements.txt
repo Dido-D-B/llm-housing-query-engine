@@ -3,17 +3,14 @@
 # LLM Integration
 ollama>=0.1.0
 
+# Web application framework
+streamlit>=1.40.0
+
 # Data processing
 pandas>=2.0.0
 
 # Configuration management
 pyyaml>=6.0
-
-# Logging (built-in, but listed for clarity)
-# logging - Standard library
-
-# Optional: for future enhancements
-# pytest>=7.0.0  # For running tests
 
 # research
 requests
