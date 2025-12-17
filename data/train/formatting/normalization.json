@@ -1,0 +1,156 @@
+{
+  "version": "2.0",
+  "group_id": "normalization_v2",
+  "description": "Few-shot examples for normalizing extracted parameters into unified filter JSON (operators, numeric parsing, booleans, etc.).",
+  "num_examples": 8,
+  "use_case": "formatting_normalization",
+  "examples": [
+    {
+      "id": "norm_01_rooms_price_balcony",
+      "extracted": [
+        { "parameter": "rooms", "raw_value": "2 bedroom" },
+        { "parameter": "district", "raw_value": "Friedrichshain" },
+        { "parameter": "balcony", "raw_value": "with balcony" },
+        { "parameter": "price_euro", "raw_value": "max 1500 euros" }
+      ],
+      "expected_json": [
+        { "parameter": "rooms", "operator": "=", "value": 2 },
+        { "parameter": "district", "operator": "=", "value": "Friedrichshain" },
+        { "parameter": "balcony", "operator": "=", "value": true },
+        { "parameter": "price_euro", "operator": "<=", "value": 1500 }
+      ],
+      "category": "normalization",
+      "difficulty": "medium",
+      "notes": "Query: '2 bedroom flat in Friedrichshain with balcony, max 1500 euros'. Rooms + max price + boolean balcony."
+    },
+    {
+      "id": "norm_02_studio_under_900",
+      "extracted": [
+        { "parameter": "rooms", "raw_value": "studio" },
+        { "parameter": "property_type", "raw_value": "studio" },
+        { "parameter": "price_euro", "raw_value": "maximum 900 per month" }
+      ],
+      "expected_json": [
+        { "parameter": "rooms", "operator": "=", "value": 1 },
+        { "parameter": "property_type", "operator": "=", "value": "Studio" },
+        { "parameter": "price_euro", "operator": "<=", "value": 900 }
+      ],
+      "category": "normalization",
+      "difficulty": "easy",
+      "notes": "Query: 'Affordable studio apartment, maximum 900 per month'. Normalize 'maximum' to <= and strip currency."
+    },
+    {
+      "id": "norm_03_surface_min",
+      "extracted": [
+        { "parameter": "property_type", "raw_value": "apartment" },
+        { "parameter": "surface_m2", "raw_value": "at least 80 square meters" }
+      ],
+      "expected_json": [
+        { "parameter": "property_type", "operator": "=", "value": "Wohnung" },
+        { "parameter": "surface_m2", "operator": ">=", "value": 80 }
+      ],
+      "category": "normalization",
+      "difficulty": "easy",
+      "notes": "Query: 'Large apartment at least 80 square meters'. Normalize 'at least' to >= and parse number."
+    },
+    {
+      "id": "norm_04_between_budget",
+      "extracted": [
+        { "parameter": "rooms", "raw_value": "3BR" },
+        { "parameter": "district", "raw_value": "Mitte" },
+        { "parameter": "price_euro", "raw_value": "budget between 1500 and 2000" }
+      ],
+      "expected_json": [
+        { "parameter": "rooms", "operator": "=", "value": 3 },
+        { "parameter": "district", "operator": "=", "value": "Mitte" },
+        { "parameter": "price_euro", "operator": ">=", "value": 1500 },
+        { "parameter": "price_euro", "operator": "<=", "value": 2000 }
+      ],
+      "category": "normalization",
+      "difficulty": "medium",
+      "notes": "Query: '3BR in Mitte, budget between 1500 and 2000'. Split range into two filters with >= and <=."
+    },
+    {
+      "id": "norm_05_postal_and_floor",
+      "extracted": [
+        { "parameter": "property_type", "raw_value": "apartment" },
+        { "parameter": "rooms", "raw_value": "2-room" },
+        { "parameter": "postal_code", "raw_value": "10437" },
+        { "parameter": "neighborhood", "raw_value": "Prenzlauer Berg" },
+        { "parameter": "floor", "raw_value": "4th floor" },
+        { "parameter": "first_tenant", "raw_value": "first tenant" },
+        { "parameter": "balcony", "raw_value": "with balcony" }
+      ],
+      "expected_json": [
+        { "parameter": "property_type", "operator": "=", "value": "Wohnung" },
+        { "parameter": "rooms", "operator": "=", "value": 2 },
+        { "parameter": "postal_code", "operator": "=", "value": 10437 },
+        { "parameter": "neighborhood", "operator": "=", "value": "Prenzlauer Berg" },
+        { "parameter": "floor", "operator": "=", "value": 4 },
+        { "parameter": "first_tenant", "operator": "=", "value": true },
+        { "parameter": "balcony", "operator": "=", "value": true }
+      ],
+      "category": "normalization",
+      "difficulty": "medium",
+      "notes": "Query: 'New-build 2-room apartment in 10437 Prenzlauer Berg on the 4th floor, first tenant, with balcony'. Parse postal code, floor number and booleans."
+    },
+    {
+      "id": "norm_06_wg_under_600",
+      "extracted": [
+        { "parameter": "property_type", "raw_value": "WG" },
+        { "parameter": "district", "raw_value": "Friedrichshain" },
+        { "parameter": "price_euro", "raw_value": "under 600" }
+      ],
+      "expected_json": [
+        { "parameter": "property_type", "operator": "=", "value": "WG" },
+        { "parameter": "district", "operator": "=", "value": "Friedrichshain" },
+        { "parameter": "price_euro", "operator": "<=", "value": 600 }
+      ],
+      "category": "normalization",
+      "difficulty": "easy",
+      "notes": "Query: 'Looking for WG room in Friedrichshain under 600'. Normalize 'under' to <=."
+    },
+    {
+      "id": "norm_07_family_surface_and_price",
+      "extracted": [
+        { "parameter": "property_type", "raw_value": "family apartment" },
+        { "parameter": "district", "raw_value": "Wedding" },
+        { "parameter": "surface_m2", "raw_value": "at least 85 square meters" },
+        { "parameter": "price_euro", "raw_value": "max 2000 euros" }
+      ],
+      "expected_json": [
+        { "parameter": "property_type", "operator": "=", "value": "Wohnung" },
+        { "parameter": "district", "operator": "=", "value": "Wedding" },
+        { "parameter": "surface_m2", "operator": ">=", "value": 85 },
+        { "parameter": "price_euro", "operator": "<=", "value": 2000 }
+      ],
+      "category": "normalization",
+      "difficulty": "medium",
+      "notes": "Query: 'Family apartment in Wedding, at least 85 square meters, max 2000 euros'. Combine min surface and max budget."
+    },
+    {
+      "id": "norm_08_short_term_nightly_budget",
+      "extracted": [
+        { "parameter": "district", "raw_value": "Kreuzberg" },
+        { "parameter": "st_property_type", "raw_value": "entire apartment" },
+        { "parameter": "accommodates", "raw_value": "2 people" },
+        { "parameter": "minimum_nights", "raw_value": "3 nights" },
+        { "parameter": "maximum_nights", "raw_value": "5 nights" },
+        { "parameter": "nightly_price", "raw_value": "around 120 euros per night" },
+        { "parameter": "balcony", "raw_value": "with balcony" }
+      ],
+      "expected_json": [
+        { "parameter": "district", "operator": "=", "value": "Kreuzberg" },
+        { "parameter": "st_property_type", "operator": "=", "value": "entire apartment" },
+        { "parameter": "accommodates", "operator": "=", "value": 2 },
+        { "parameter": "minimum_nights", "operator": ">=", "value": 3 },
+        { "parameter": "maximum_nights", "operator": "<=", "value": 5 },
+        { "parameter": "nightly_price", "operator": "=", "value": 120 },
+        { "parameter": "balcony", "operator": "=", "value": true }
+      ],
+      "category": "normalization",
+      "difficulty": "medium",
+      "notes": "Query: 'Short-term entire apartment in Kreuzberg for 2 people, 3-5 nights, around 120 euros per night, with balcony'. Show nightly price as numeric and min/max nights."
+    }
+  ]
+}

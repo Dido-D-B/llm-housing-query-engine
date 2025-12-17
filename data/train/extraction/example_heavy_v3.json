@@ -1,0 +1,415 @@
+{
+  "version": "1.0",
+  "group_id": "extraction_example_heavy_v3",
+  "description": "Example-heavy group for v3 prompt - relies on examples over instructions",
+  "num_examples": 20,
+  "use_case": "For models that learn better from examples than explicit rules (Task #7 integration)",
+  "prompt_versions": [
+    "v3"
+  ],
+  "categories": {
+    "basic": "Simple, clear extraction patterns",
+    "multi_parameter": "Queries with 3+ parameters",
+    "implicit_meaning": "Implicit values like 'cheap', 'near park'",
+    "edge_case": "Tricky operator words and ranges",
+    "real_world": "Natural language variations"
+  },
+  "examples": [
+    {
+      "id": "extract_v3_001",
+      "query": "I'm looking for a place in Neukölln, close to a park, under 1500 euros",
+      "extracted_parameters": [
+        {
+          "parameter": "district",
+          "raw_value": "Neukölln"
+        },
+        {
+          "parameter": "near_park",
+          "raw_value": "close to a park"
+        },
+        {
+          "parameter": "price_euro",
+          "raw_value": "under 1500 euros"
+        }
+      ],
+      "expected_output": "district: Neukölln\nnear_park: close to a park\nprice_euro: under 1500 euros",
+      "category": "basic",
+      "difficulty": "easy",
+      "notes": "Category: basic - From EXTENDED_TEST_SET[0]"
+    },
+    {
+      "id": "extract_v3_002",
+      "query": "Affordable studio apartment, maximum 900 per month",
+      "extracted_parameters": [
+        {
+          "parameter": "rooms",
+          "raw_value": "studio"
+        },
+        {
+          "parameter": "property_type",
+          "raw_value": "studio"
+        },
+        {
+          "parameter": "price_euro",
+          "raw_value": "maximum 900 per month"
+        }
+      ],
+      "expected_output": "rooms: studio\nproperty_type: studio\nprice_euro: maximum 900 per month",
+      "category": "basic",
+      "difficulty": "easy",
+      "notes": "Category: basic - From EXTENDED_TEST_SET[1]"
+    },
+    {
+      "id": "extract_v3_003",
+      "query": "2 bedroom flat in Friedrichshain with balcony",
+      "extracted_parameters": [
+        {
+          "parameter": "rooms",
+          "raw_value": "2 bedroom"
+        },
+        {
+          "parameter": "district",
+          "raw_value": "Friedrichshain"
+        },
+        {
+          "parameter": "balcony",
+          "raw_value": "with balcony"
+        }
+      ],
+      "expected_output": "rooms: 2 bedroom\ndistrict: Friedrichshain\nbalcony: with balcony",
+      "category": "basic",
+      "difficulty": "easy",
+      "notes": "Category: basic - From EXTENDED_TEST_SET[2]"
+    },
+    {
+      "id": "extract_v3_004",
+      "query": "1-room apartment in Charlottenburg under 1200",
+      "extracted_parameters": [
+        {
+          "parameter": "rooms",
+          "raw_value": "1-room"
+        },
+        {
+          "parameter": "district",
+          "raw_value": "Charlottenburg"
+        },
+        {
+          "parameter": "price_euro",
+          "raw_value": "under 1200"
+        }
+      ],
+      "expected_output": "rooms: 1-room\ndistrict: Charlottenburg\nprice_euro: under 1200",
+      "category": "basic",
+      "difficulty": "easy",
+      "notes": "Category: basic - From EXTENDED_TEST_SET[7]"
+    },
+    {
+      "id": "extract_v3_005",
+      "query": "Small studio, budget 700 euros",
+      "extracted_parameters": [
+        {
+          "parameter": "rooms",
+          "raw_value": "studio"
+        },
+        {
+          "parameter": "property_type",
+          "raw_value": "studio"
+        },
+        {
+          "parameter": "price_euro",
+          "raw_value": "budget 700 euros"
+        }
+      ],
+      "expected_output": "rooms: studio\nproperty_type: studio\nprice_euro: budget 700 euros",
+      "category": "basic",
+      "difficulty": "easy",
+      "notes": "Category: basic - From EXTENDED_TEST_SET[11]"
+    },
+    {
+      "id": "extract_v3_006",
+      "query": "Large apartment at least 80 square meters",
+      "extracted_parameters": [
+        {
+          "parameter": "surface_m2",
+          "raw_value": "at least 80 square meters"
+        }
+      ],
+      "expected_output": "surface_m2: at least 80 square meters",
+      "category": "multi_parameter",
+      "difficulty": "medium",
+      "notes": "Category: multi_parameter - From EXTENDED_TEST_SET[3]"
+    },
+    {
+      "id": "extract_v3_007",
+      "query": "3BR in Mitte, budget between 1500 and 2000",
+      "extracted_parameters": [
+        {
+          "parameter": "rooms",
+          "raw_value": "3BR"
+        },
+        {
+          "parameter": "district",
+          "raw_value": "Mitte"
+        },
+        {
+          "parameter": "price_euro",
+          "raw_value": "budget between 1500 and 2000"
+        }
+      ],
+      "expected_output": "rooms: 3BR\ndistrict: Mitte\nprice_euro: budget between 1500 and 2000",
+      "category": "multi_parameter",
+      "difficulty": "medium",
+      "notes": "Category: multi_parameter - From EXTENDED_TEST_SET[4]"
+    },
+    {
+      "id": "extract_v3_008",
+      "query": "Spacious place with balcony, at least 70 sqm",
+      "extracted_parameters": [
+        {
+          "parameter": "surface_m2",
+          "raw_value": "at least 70 sqm"
+        },
+        {
+          "parameter": "balcony",
+          "raw_value": "with balcony"
+        }
+      ],
+      "expected_output": "surface_m2: at least 70 sqm\nbalcony: with balcony",
+      "category": "multi_parameter",
+      "difficulty": "medium",
+      "notes": "Category: multi_parameter - From EXTENDED_TEST_SET[5]"
+    },
+    {
+      "id": "extract_v3_009",
+      "query": "4 rooms, must have balcony, max 2500 euros",
+      "extracted_parameters": [
+        {
+          "parameter": "rooms",
+          "raw_value": "4 rooms"
+        },
+        {
+          "parameter": "balcony",
+          "raw_value": "must have balcony"
+        },
+        {
+          "parameter": "price_euro",
+          "raw_value": "max 2500 euros"
+        }
+      ],
+      "expected_output": "rooms: 4 rooms\nbalcony: must have balcony\nprice_euro: max 2500 euros",
+      "category": "multi_parameter",
+      "difficulty": "medium",
+      "notes": "Category: multi_parameter - From EXTENDED_TEST_SET[9]"
+    },
+    {
+      "id": "extract_v3_010",
+      "query": "3-bedroom in Kreuzberg, minimum 65 square meters",
+      "extracted_parameters": [
+        {
+          "parameter": "rooms",
+          "raw_value": "3-bedroom"
+        },
+        {
+          "parameter": "district",
+          "raw_value": "Kreuzberg"
+        },
+        {
+          "parameter": "surface_m2",
+          "raw_value": "minimum 65 square meters"
+        }
+      ],
+      "expected_output": "rooms: 3-bedroom\ndistrict: Kreuzberg\nsurface_m2: minimum 65 square meters",
+      "category": "multi_parameter",
+      "difficulty": "medium",
+      "notes": "Category: multi_parameter - From EXTENDED_TEST_SET[12]"
+    },
+    {
+      "id": "extract_v3_011",
+      "query": "Cheap apartment near public transport",
+      "extracted_parameters": [
+        {
+          "parameter": "price_euro",
+          "raw_value": "cheap"
+        },
+        {
+          "parameter": "near_public_transport",
+          "raw_value": "near public transport"
+        }
+      ],
+      "expected_output": "price_euro: cheap\nnear_public_transport: near public transport",
+      "category": "implicit_meaning",
+      "difficulty": "easy",
+      "notes": "Category: implicit_meaning - From EXTENDED_TEST_SET[6]"
+    },
+    {
+      "id": "extract_v3_012",
+      "query": "Affordable place near green spaces in Neukölln",
+      "extracted_parameters": [
+        {
+          "parameter": "price_euro",
+          "raw_value": "affordable"
+        },
+        {
+          "parameter": "near_park",
+          "raw_value": "near green spaces"
+        },
+        {
+          "parameter": "district",
+          "raw_value": "Neukölln"
+        }
+      ],
+      "expected_output": "price_euro: affordable\nnear_park: near green spaces\ndistrict: Neukölln",
+      "category": "implicit_meaning",
+      "difficulty": "easy",
+      "notes": "Category: implicit_meaning - From EXTENDED_TEST_SET[13]"
+    },
+    {
+      "id": "extract_v3_013",
+      "query": "Apartment less than 50 sqm, cheap",
+      "extracted_parameters": [
+        {
+          "parameter": "surface_m2",
+          "raw_value": "less than 50 sqm"
+        },
+        {
+          "parameter": "price_euro",
+          "raw_value": "cheap"
+        }
+      ],
+      "expected_output": "surface_m2: less than 50 sqm\nprice_euro: cheap",
+      "category": "implicit_meaning",
+      "difficulty": "easy",
+      "notes": "Category: implicit_meaning - From EXTENDED_TEST_SET[16]"
+    },
+    {
+      "id": "extract_v3_014",
+      "query": "Looking for something in Pankow with good public transport connection",
+      "extracted_parameters": [
+        {
+          "parameter": "district",
+          "raw_value": "Pankow"
+        },
+        {
+          "parameter": "near_public_transport",
+          "raw_value": "good public transport connection"
+        }
+      ],
+      "expected_output": "district: Pankow\nnear_public_transport: good public transport connection",
+      "category": "edge_case",
+      "difficulty": "medium",
+      "notes": "Category: edge_case - From EXTENDED_TEST_SET[8]"
+    },
+    {
+      "id": "extract_v3_015",
+      "query": "2BR, around 1800 monthly",
+      "extracted_parameters": [
+        {
+          "parameter": "rooms",
+          "raw_value": "2BR"
+        },
+        {
+          "parameter": "price_euro",
+          "raw_value": "around 1800 monthly"
+        }
+      ],
+      "expected_output": "rooms: 2BR\nprice_euro: around 1800 monthly",
+      "category": "edge_case",
+      "difficulty": "medium",
+      "notes": "Category: edge_case - From EXTENDED_TEST_SET[14]"
+    },
+    {
+      "id": "extract_v3_016",
+      "query": "Looking for WG room in Friedrichshain under 600",
+      "extracted_parameters": [
+        {
+          "parameter": "property_type",
+          "raw_value": "WG"
+        },
+        {
+          "parameter": "district",
+          "raw_value": "Friedrichshain"
+        },
+        {
+          "parameter": "price_euro",
+          "raw_value": "under 600"
+        }
+      ],
+      "expected_output": "property_type: WG\ndistrict: Friedrichshain\nprice_euro: under 600",
+      "category": "edge_case",
+      "difficulty": "medium",
+      "notes": "Category: edge_case - From EXTENDED_TEST_SET[18]"
+    },
+    {
+      "id": "extract_v3_017",
+      "query": "Big apartment over 100 square meters in Prenzlauer Berg",
+      "extracted_parameters": [
+        {
+          "parameter": "district",
+          "raw_value": "Prenzlauer Berg"
+        },
+        {
+          "parameter": "surface_m2",
+          "raw_value": "over 100 square meters"
+        }
+      ],
+      "expected_output": "district: Prenzlauer Berg\nsurface_m2: over 100 square meters",
+      "category": "edge_case",
+      "difficulty": "medium",
+      "notes": "Category: edge_case - From EXTENDED_TEST_SET[19]"
+    },
+    {
+      "id": "extract_v3_018",
+      "query": "Apartment in Tempelhof-Schöneberg without balcony",
+      "extracted_parameters": [
+        {
+          "parameter": "district",
+          "raw_value": "Tempelhof-Schöneberg"
+        },
+        {
+          "parameter": "balcony",
+          "raw_value": "without balcony"
+        }
+      ],
+      "expected_output": "district: Tempelhof-Schöneberg\nbalcony: without balcony",
+      "category": "real_world",
+      "difficulty": "easy",
+      "notes": "Category: real_world - From EXTENDED_TEST_SET[10]"
+    },
+    {
+      "id": "extract_v3_019",
+      "query": "Spacious flat, no price limit, must be in Mitte",
+      "extracted_parameters": [
+        {
+          "parameter": "district",
+          "raw_value": "Mitte"
+        },
+        {
+          "parameter": "price_euro",
+          "raw_value": "no price limit"
+        }
+      ],
+      "expected_output": "district: Mitte\nprice_euro: no price limit",
+      "category": "real_world",
+      "difficulty": "easy",
+      "notes": "Category: real_world - From EXTENDED_TEST_SET[15]"
+    },
+    {
+      "id": "extract_v3_020",
+      "query": "I need 60-80 square meters with balcony",
+      "extracted_parameters": [
+        {
+          "parameter": "surface_m2",
+          "raw_value": "60-80 square meters"
+        },
+        {
+          "parameter": "balcony",
+          "raw_value": "with balcony"
+        }
+      ],
+      "expected_output": "surface_m2: 60-80 square meters\nbalcony: with balcony",
+      "category": "real_world",
+      "difficulty": "easy",
+      "notes": "Category: real_world - From EXTENDED_TEST_SET[17]"
+    }
+  ]
+}

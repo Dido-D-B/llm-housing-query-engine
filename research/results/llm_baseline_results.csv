@@ -1,0 +1,73 @@
+model,provider,model_id,query,raw_output,parsed_ok,parsed,error,schema_valid,schema_errors
+llama-3.2-1b,ollama,llama3.2:1b,"I am looking for a place in Neukölln, close to a park, under 1500 euros.","{
+  ""1"": {""parameter"": ""district"", ""operator"": ""="", ""value"": ""Neukölln""},
+  ""2"": {""parameter"": ""nearest_park_km"", ""operator"": ""<="", ""value"": 0.5},
+  ""3"": {""parameter"": ""price_euro"", ""operator"": ""<="", ""value"": 1500}
+}",True,"{'1': {'parameter': 'district', 'operator': '=', 'value': 'Neukölln'}, '2': {'parameter': 'nearest_park_km', 'operator': '<=', 'value': 0.5}, '3': {'parameter': 'price_euro', 'operator': '<=', 'value': 1500}}",,True,[]
+llama-3.2-3b,ollama,llama3.2:3b,"I am looking for a place in Neukölln, close to a park, under 1500 euros.","{
+  ""1"": {""parameter"": ""district"", ""operator"": ""="", ""value"": ""Neukölln""},
+  ""2"": {""parameter"": ""nearest_park_km"", ""operator"": ""<="", ""value"": 0.5},
+  ""3"": {""parameter"": ""price_euro"", ""operator"": ""<="", ""value"": 1500}
+}",True,"{'1': {'parameter': 'district', 'operator': '=', 'value': 'Neukölln'}, '2': {'parameter': 'nearest_park_km', 'operator': '<=', 'value': 0.5}, '3': {'parameter': 'price_euro', 'operator': '<=', 'value': 1500}}",,True,[]
+qwen-2.5-3b,ollama,qwen2.5:3b,"I am looking for a place in Neukölln, close to a park, under 1500 euros.","{
+  ""1"": {""parameter"": ""district"", ""operator"": ""="", ""value"": ""Neukölln""},
+  ""2"": {""parameter"": ""nearest_park_km"", ""operator"": ""<="", ""value"": 0.5},
+  ""3"": {""parameter"": ""price_euro"", ""operator"": ""<="", ""value"": 1500}
+}",True,"{'1': {'parameter': 'district', 'operator': '=', 'value': 'Neukölln'}, '2': {'parameter': 'nearest_park_km', 'operator': '<=', 'value': 0.5}, '3': {'parameter': 'price_euro', 'operator': '<=', 'value': 1500}}",,True,[]
+llama-3.2-1b,ollama,llama3.2:1b,"I am looking for a 1-room apartment anywhere in Berlin, under 800 euros.","{
+  ""1"": {""parameter"": ""rooms"", ""operator"": ""="", ""value"": ""1""},
+  ""2"": {""parameter"": ""price_euro"", ""operator"": ""<="", ""value"": ""800""}
+}",True,"{'1': {'parameter': 'rooms', 'operator': '=', 'value': '1'}, '2': {'parameter': 'price_euro', 'operator': '<=', 'value': '800'}}",,False,"[""1: invalid operator '=' for parameter 'rooms'"", '1: value should be number', '2: value should be number']"
+llama-3.2-3b,ollama,llama3.2:3b,"I am looking for a 1-room apartment anywhere in Berlin, under 800 euros.","{
+  ""1"": {""parameter"": ""rooms"", ""operator"": ""="", ""value"": 1},
+  ""2"": {""parameter"": ""price_euro"", ""operator"": ""<="", ""value"": 800}
+}",True,"{'1': {'parameter': 'rooms', 'operator': '=', 'value': 1}, '2': {'parameter': 'price_euro', 'operator': '<=', 'value': 800}}",,False,"[""1: invalid operator '=' for parameter 'rooms'""]"
+qwen-2.5-3b,ollama,qwen2.5:3b,"I am looking for a 1-room apartment anywhere in Berlin, under 800 euros.","{
+  ""1"": {""parameter"": ""district"", ""operator"": ""="", ""value"": """"},
+  ""2"": {""parameter"": ""rooms"", ""operator"": ""="", ""value"": 1},
+  ""3"": {""parameter"": ""price_euro"", ""operator"": ""<="", ""value"": 800}
+}",True,"{'1': {'parameter': 'district', 'operator': '=', 'value': ''}, '2': {'parameter': 'rooms', 'operator': '=', 'value': 1}, '3': {'parameter': 'price_euro', 'operator': '<=', 'value': 800}}",,False,"[""2: invalid operator '=' for parameter 'rooms'""]"
+llama-3.2-1b,ollama,llama3.2:1b,I want something in Friedrichshain with a balcony and at least 40 square meters.,"{
+  ""1"": {""parameter"": ""district"", ""operator"": ""="", ""value"": ""Friedrichshain""},
+  ""2"": {""parameter"": ""balcony"", ""operator"": ""="", ""value"": true},
+  ""3"": {""parameter"": ""surface_m2"", ""operator"": "">="", ""value"": 40}
+}",True,"{'1': {'parameter': 'district', 'operator': '=', 'value': 'Friedrichshain'}, '2': {'parameter': 'balcony', 'operator': '=', 'value': True}, '3': {'parameter': 'surface_m2', 'operator': '>=', 'value': 40}}",,True,[]
+llama-3.2-3b,ollama,llama3.2:3b,I want something in Friedrichshain with a balcony and at least 40 square meters.,"{
+  ""1"": {""parameter"": ""district"", ""operator"": ""="", ""value"": ""Friedrichshain""},
+  ""2"": {""parameter"": ""balcony"", ""operator"": ""="", ""value"": true},
+  ""3"": {""parameter"": ""surface_m2"", ""operator"": "">="", ""value"": 40}
+}",True,"{'1': {'parameter': 'district', 'operator': '=', 'value': 'Friedrichshain'}, '2': {'parameter': 'balcony', 'operator': '=', 'value': True}, '3': {'parameter': 'surface_m2', 'operator': '>=', 'value': 40}}",,True,[]
+qwen-2.5-3b,ollama,qwen2.5:3b,I want something in Friedrichshain with a balcony and at least 40 square meters.,"{
+  ""1"": {""parameter"": ""district"", ""operator"": ""="", ""value"": ""Friedrichshain""},
+  ""2"": {""parameter"": ""balcony"", ""operator"": ""="", ""value"": true},
+  ""3"": {""parameter"": ""surface_m2"", ""operator"": "">="", ""value"": 40}
+}",True,"{'1': {'parameter': 'district', 'operator': '=', 'value': 'Friedrichshain'}, '2': {'parameter': 'balcony', 'operator': '=', 'value': True}, '3': {'parameter': 'surface_m2', 'operator': '>=', 'value': 40}}",,True,[]
+llama-3.2-1b,ollama,llama3.2:1b,"I don't need a balcony, but it should be close to a park in Wedding.","{
+  ""1"": {""parameter"": ""district"", ""operator"": ""="", ""value"": ""Wedding""},
+  ""2"": {""parameter"": ""nearest_park_km"", ""operator"": ""<="", ""value"": 0.5},
+  ""3"": {""parameter"": ""price_euro"", ""operator"": ""<="", ""value"": 1000}
+}",True,"{'1': {'parameter': 'district', 'operator': '=', 'value': 'Wedding'}, '2': {'parameter': 'nearest_park_km', 'operator': '<=', 'value': 0.5}, '3': {'parameter': 'price_euro', 'operator': '<=', 'value': 1000}}",,True,[]
+llama-3.2-3b,ollama,llama3.2:3b,"I don't need a balcony, but it should be close to a park in Wedding.","{
+  ""1"": {""parameter"": ""district"", ""operator"": ""="", ""value"": ""Wedding""},
+  ""2"": {""parameter"": ""nearest_park_km"", ""operator"": ""<="", ""value"": 0.5}
+}",True,"{'1': {'parameter': 'district', 'operator': '=', 'value': 'Wedding'}, '2': {'parameter': 'nearest_park_km', 'operator': '<=', 'value': 0.5}}",,True,[]
+qwen-2.5-3b,ollama,qwen2.5:3b,"I don't need a balcony, but it should be close to a park in Wedding.","{
+  ""1"": {""parameter"": ""district"", ""operator"": ""="", ""value"": ""Wedding""},
+  ""2"": {""parameter"": ""nearest_park_km"", ""operator"": ""<="", ""value"": 0.5},
+  ""3"": {""parameter"": ""balcony"", ""operator"": ""="", ""value"": false}
+}",True,"{'1': {'parameter': 'district', 'operator': '=', 'value': 'Wedding'}, '2': {'parameter': 'nearest_park_km', 'operator': '<=', 'value': 0.5}, '3': {'parameter': 'balcony', 'operator': '=', 'value': False}}",,True,[]
+llama-3.2-1b,ollama,llama3.2:1b,I want something in Mitte with 3 rooms close to a park,"{
+  ""1"": {""parameter"": ""district"", ""operator"": ""="", ""value"": ""Mitte""},
+  ""2"": {""parameter"": ""rooms"", ""operator"": ""="", ""value"": 3},
+  ""3"": {""parameter"": ""nearest_park_km"", ""operator"": ""<="", ""value"": 0.5}
+}",True,"{'1': {'parameter': 'district', 'operator': '=', 'value': 'Mitte'}, '2': {'parameter': 'rooms', 'operator': '=', 'value': 3}, '3': {'parameter': 'nearest_park_km', 'operator': '<=', 'value': 0.5}}",,False,"[""2: invalid operator '=' for parameter 'rooms'""]"
+llama-3.2-3b,ollama,llama3.2:3b,I want something in Mitte with 3 rooms close to a park,"{
+  ""1"": {""parameter"": ""district"", ""operator"": ""="", ""value"": ""Mitte""},
+  ""2"": {""parameter"": ""rooms"", ""operator"": ""="", ""value"": 3},
+  ""3"": {""parameter"": ""nearest_park_km"", ""operator"": ""<="", ""value"": 0.5}
+}",True,"{'1': {'parameter': 'district', 'operator': '=', 'value': 'Mitte'}, '2': {'parameter': 'rooms', 'operator': '=', 'value': 3}, '3': {'parameter': 'nearest_park_km', 'operator': '<=', 'value': 0.5}}",,False,"[""2: invalid operator '=' for parameter 'rooms'""]"
+qwen-2.5-3b,ollama,qwen2.5:3b,I want something in Mitte with 3 rooms close to a park,"{
+  ""1"": {""parameter"": ""district"", ""operator"": ""="", ""value"": ""Mitte""},
+  ""2"": {""parameter"": ""rooms"", ""operator"": ""="", ""value"": 3},
+  ""3"": {""parameter"": ""nearest_park_km"", ""operator"": ""<="", ""value"": 0.5}
+}",True,"{'1': {'parameter': 'district', 'operator': '=', 'value': 'Mitte'}, '2': {'parameter': 'rooms', 'operator': '=', 'value': 3}, '3': {'parameter': 'nearest_park_km', 'operator': '<=', 'value': 0.5}}",,False,"[""2: invalid operator '=' for parameter 'rooms'""]"

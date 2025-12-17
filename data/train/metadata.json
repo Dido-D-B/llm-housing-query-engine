@@ -1,0 +1,99 @@
+{
+  "description": "Index of all few-shot example groups",
+  "groups": {
+    "extraction_basic_v1": {
+      "file": "extraction/basic_v1.json",
+      "description": "Basic extraction examples for v1 prompt",
+      "num_examples": 8,
+      "version": "1.0",
+      "best_for": "Default detailed prompt with clear instructions",
+      "prompt_versions": [
+        "v1"
+      ],
+      "difficulty": "easy"
+    },
+    "extraction_strict_v2": {
+      "file": "extraction/strict_v2.json",
+      "description": "Rule-focused extraction examples for v2 prompt",
+      "num_examples": 5,
+      "version": "1.0",
+      "best_for": "Shorter, rule-focused prompt",
+      "prompt_versions": [
+        "v2"
+      ],
+      "difficulty": "medium"
+    },
+    "extraction_example_heavy_v3": {
+      "file": "extraction/example_heavy_v3.json",
+      "description": "Example-heavy group for v3 prompt (Task #7 integration)",
+      "num_examples": 20,
+      "version": "1.0",
+      "best_for": "Models that learn better from examples than instructions",
+      "prompt_versions": [
+        "v3"
+      ],
+      "difficulty": "mixed",
+      "categories": [
+        "basic",
+        "multi_parameter",
+        "implicit_meaning",
+        "edge_case",
+        "real_world"
+      ]
+    },
+    "extraction_edge_cases": {
+      "file": "extraction/edge_cases.json",
+      "description": "Edge cases and tricky patterns",
+      "num_examples": 7,
+      "version": "1.0",
+      "best_for": "Testing model robustness",
+      "prompt_versions": [
+        "all"
+      ],
+      "difficulty": "hard"
+    },
+    "formatting_basic_v1": {
+      "file": "formatting/basic_v1.json",
+      "description": "Basic JSON formatting examples",
+      "num_examples": 8,
+      "version": "1.0",
+      "best_for": "Standard formatting with normalization",
+      "prompt_versions": [
+        "all"
+      ],
+      "difficulty": "easy"
+    },
+    "formatting_normalization_v2": {
+      "file": "formatting/normalization.json",
+      "description": "Normalization examples for converting extracted parameters into schema-aligned JSON filters (ranges, numeric parsing, booleans).",
+      "num_examples": 8,
+      "version": "2.0",
+      "best_for": "Improving numeric casting, range splitting, and categorical normalization",
+      "prompt_versions": [
+        "all"
+      ],
+      "difficulty": "medium",
+      "categories": [
+        "normalization",
+        "ranges",
+        "numeric_parsing",
+        "booleans",
+        "categorical_normalization"
+      ]
+    },
+    "formatting_operator_focused": {
+      "file": "formatting/operator_focused.json",
+      "description": "Operator mapping examples (under/max/at least/between) to ensure consistent comparison operators.",
+      "num_examples": 4,
+      "version": "1.0",
+      "best_for": "Stabilizing operator choice across models and prompts",
+      "prompt_versions": [
+        "all"
+      ],
+      "difficulty": "easy",
+      "categories": [
+        "operator_mapping"
+      ]
+    }
+  }
+}

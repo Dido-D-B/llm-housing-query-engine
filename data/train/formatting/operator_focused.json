@@ -1,0 +1,65 @@
+{
+    "version": "3.0",
+    "group_id": "operator_focused",
+    "description": "Few-shot examples focusing on correct operator selection and rejecting ambiguous operators.",
+    "num_examples": 4,
+    "use_case": "json_formatting",
+  
+    "examples": [
+  
+      {
+        "id": "operator_01",
+        "extracted": [
+          {"parameter": "price_euro", "raw_value": "under 1500"}
+        ],
+        "expected_json": [
+          {"parameter": "price_euro", "operator": "<=", "value": 1500}
+        ],
+        "category": "operator_mapping",
+        "difficulty": "easy",
+        "notes": "Map `under` to `<=` (inclusive max)."
+      },
+  
+      {
+        "id": "operator_02",
+        "extracted": [
+          {"parameter": "surface_m2", "raw_value": "at least 70 square meters"}
+        ],
+        "expected_json": [
+          {"parameter": "surface_m2", "operator": ">=", "value": 70}
+        ],
+        "category": "operator_mapping",
+        "difficulty": "easy",
+        "notes": "`at least` → `>=`."
+      },
+  
+      {
+        "id": "operator_03",
+        "extracted": [
+          {"parameter": "price_euro", "raw_value": "no more than 2000"}
+        ],
+        "expected_json": [
+          {"parameter": "price_euro", "operator": "<=", "value": 2000}
+        ],
+        "category": "operator_mapping",
+        "difficulty": "medium",
+        "notes": "`no more than` → `<=`."
+      },
+  
+      {
+        "id": "operator_04",
+        "extracted": [
+          {"parameter": "surface_m2", "raw_value": "around 80"},
+          {"parameter": "price_euro", "raw_value": "about 2000"}
+        ],
+        "expected_json": [
+          {"parameter": "surface_m2", "operator": "=", "value": 80},
+          {"parameter": "price_euro", "operator": "=", "value": 2000}
+        ],
+        "category": "ambiguous_terms",
+        "difficulty": "hard",
+        "notes": "Map `around`, `about` to `=` (closest allowed operator) – ignore any forbidden operator symbols."
+      }
+  
+    ]
+  }

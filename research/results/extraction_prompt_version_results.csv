@@ -1,0 +1,833 @@
+step,prompt_version,model_name,resolved_model_id,idx,query,expected_extraction,raw_output,parsed_output,invalid_parameters,listing_type
+extraction,extraction_v1_default,extraction,qwen2.5:3b,0,"I'm looking for a place in Neukölln, close to a park, under 1500 euros","[{'parameter': 'district', 'raw_value': 'Neukölln'}, {'parameter': 'near_park', 'raw_value': 'close to a park'}, {'parameter': 'price_euro', 'raw_value': 'under 1500 euros'}]","district: Neukölln
+near_park: close to a park
+price_euro: under 1500 euros","[{'parameter': 'district', 'raw_value': 'Neukölln'}, {'parameter': 'near_park', 'raw_value': 'close to a park'}, {'parameter': 'price_euro', 'raw_value': 'under 1500 euros'}]",[],long_term
+extraction,extraction_v1_default,extraction,qwen2.5:3b,1,"Affordable studio apartment, maximum 900 per month","[{'parameter': 'rooms', 'raw_value': 'studio'}, {'parameter': 'property_type', 'raw_value': 'studio'}, {'parameter': 'price_euro', 'raw_value': 'maximum 900 per month'}]",price_euro: affordable maximum 900 per month,"[{'parameter': 'price_euro', 'raw_value': 'affordable maximum 900 per month'}]",[],long_term
+extraction,extraction_v1_default,extraction,qwen2.5:3b,2,2 bedroom flat in Friedrichshain with balcony,"[{'parameter': 'rooms', 'raw_value': '2 bedroom'}, {'parameter': 'district', 'raw_value': 'Friedrichshain'}, {'parameter': 'balcony', 'raw_value': 'with balcony'}]","rooms: 2 bedroom
+district: Friedrichshain
+balcony: with balcony","[{'parameter': 'rooms', 'raw_value': '2 bedroom'}, {'parameter': 'district', 'raw_value': 'Friedrichshain'}, {'parameter': 'balcony', 'raw_value': 'with balcony'}]",[],long_term
+extraction,extraction_v1_default,extraction,qwen2.5:3b,3,Large apartment at least 80 square meters,"[{'parameter': 'surface_m2', 'raw_value': 'at least 80 square meters'}]","surface_m2: at least 80 square meters
+property_type: apartment","[{'parameter': 'surface_m2', 'raw_value': 'at least 80 square meters'}, {'parameter': 'property_type', 'raw_value': 'apartment'}]",[],long_term
+extraction,extraction_v1_default,extraction,qwen2.5:3b,4,"3BR in Mitte, budget between 1500 and 2000","[{'parameter': 'rooms', 'raw_value': '3BR'}, {'parameter': 'district', 'raw_value': 'Mitte'}, {'parameter': 'price_euro', 'raw_value': 'budget between 1500 and 2000'}]","listing_type: for rent
+property_type: apartment
+st_property_type: 3BR
+district: Mitte
+price_euro: budget between 1500 and 2000 euros","[{'parameter': 'property_type', 'raw_value': 'apartment'}, {'parameter': 'st_property_type', 'raw_value': '3BR'}, {'parameter': 'district', 'raw_value': 'Mitte'}, {'parameter': 'price_euro', 'raw_value': 'budget between 1500 and 2000 euros'}]","[{'parameter': 'listing_type', 'raw_value': 'for rent'}]",long_term
+extraction,extraction_v1_default,extraction,qwen2.5:3b,5,"Spacious place with balcony, at least 70 sqm","[{'parameter': 'surface_m2', 'raw_value': 'at least 70 sqm'}, {'parameter': 'balcony', 'raw_value': 'with balcony'}]","surface_m2: at least 70 square meters
+balcony: with balcony","[{'parameter': 'surface_m2', 'raw_value': 'at least 70 square meters'}, {'parameter': 'balcony', 'raw_value': 'with balcony'}]",[],long_term
+extraction,extraction_v1_default,extraction,qwen2.5:3b,6,Cheap apartment near public transport,"[{'parameter': 'price_euro', 'raw_value': 'cheap'}, {'parameter': 'near_public_transport', 'raw_value': 'near public transport'}]","price_euro: cheap
+near_public_transport: near public transport","[{'parameter': 'price_euro', 'raw_value': 'cheap'}, {'parameter': 'near_public_transport', 'raw_value': 'near public transport'}]",[],long_term
+extraction,extraction_v1_default,extraction,qwen2.5:3b,7,1-room apartment in Charlottenburg under 1200,"[{'parameter': 'rooms', 'raw_value': '1-room'}, {'parameter': 'district', 'raw_value': 'Charlottenburg'}, {'parameter': 'price_euro', 'raw_value': 'under 1200'}]","rooms: 1-room
+district: Charlottenburg
+price_euro: under 1200","[{'parameter': 'rooms', 'raw_value': '1-room'}, {'parameter': 'district', 'raw_value': 'Charlottenburg'}, {'parameter': 'price_euro', 'raw_value': 'under 1200'}]",[],long_term
+extraction,extraction_v1_default,extraction,qwen2.5:3b,8,Looking for something in Pankow with good public transport connection,"[{'parameter': 'district', 'raw_value': 'Pankow'}, {'parameter': 'near_public_transport', 'raw_value': 'good public transport connection'}]","neighborhood: Pankow
+near_public_transport: good public transport connection","[{'parameter': 'neighborhood', 'raw_value': 'Pankow'}, {'parameter': 'near_public_transport', 'raw_value': 'good public transport connection'}]",[],long_term
+extraction,extraction_v1_default,extraction,qwen2.5:3b,9,"4 rooms, must have balcony, max 2500 euros","[{'parameter': 'rooms', 'raw_value': '4 rooms'}, {'parameter': 'balcony', 'raw_value': 'must have balcony'}, {'parameter': 'price_euro', 'raw_value': 'max 2500 euros'}]","rooms: 4 rooms
+balcony: with balcony
+price_euro: max 2500 euros","[{'parameter': 'rooms', 'raw_value': '4 rooms'}, {'parameter': 'balcony', 'raw_value': 'with balcony'}, {'parameter': 'price_euro', 'raw_value': 'max 2500 euros'}]",[],long_term
+extraction,extraction_v1_default,extraction,qwen2.5:3b,10,Apartment in Tempelhof-Schöneberg without balcony,"[{'parameter': 'district', 'raw_value': 'Tempelhof-Schöneberg'}, {'parameter': 'balcony', 'raw_value': 'without balcony'}]","property_type: apartment
+neighborhood: Tempelhof-Schöneberg
+balcony: without balcony","[{'parameter': 'property_type', 'raw_value': 'apartment'}, {'parameter': 'neighborhood', 'raw_value': 'Tempelhof-Schöneberg'}, {'parameter': 'balcony', 'raw_value': 'without balcony'}]",[],long_term
+extraction,extraction_v1_default,extraction,qwen2.5:3b,11,"Small studio, budget 700 euros","[{'parameter': 'rooms', 'raw_value': 'studio'}, {'parameter': 'property_type', 'raw_value': 'studio'}, {'parameter': 'price_euro', 'raw_value': 'budget 700 euros'}]","property_type: studio
+price_euro: budget 700 euros","[{'parameter': 'property_type', 'raw_value': 'studio'}, {'parameter': 'price_euro', 'raw_value': 'budget 700 euros'}]",[],long_term
+extraction,extraction_v1_default,extraction,qwen2.5:3b,12,"3-bedroom in Kreuzberg, minimum 65 square meters","[{'parameter': 'rooms', 'raw_value': '3-bedroom'}, {'parameter': 'district', 'raw_value': 'Kreuzberg'}, {'parameter': 'surface_m2', 'raw_value': 'minimum 65 square meters'}]","rooms: 3-bedroom
+neighborhood: Kreuzberg
+surface_m2: minimum 65 square meters","[{'parameter': 'rooms', 'raw_value': '3-bedroom'}, {'parameter': 'neighborhood', 'raw_value': 'Kreuzberg'}, {'parameter': 'surface_m2', 'raw_value': 'minimum 65 square meters'}]",[],long_term
+extraction,extraction_v1_default,extraction,qwen2.5:3b,13,Affordable place near green spaces in Neukölln,"[{'parameter': 'price_euro', 'raw_value': 'affordable'}, {'parameter': 'near_park', 'raw_value': 'near green spaces'}, {'parameter': 'district', 'raw_value': 'Neukölln'}]","district: Neukölln
+near_park: near green spaces
+price_euro: affordable","[{'parameter': 'district', 'raw_value': 'Neukölln'}, {'parameter': 'near_park', 'raw_value': 'near green spaces'}, {'parameter': 'price_euro', 'raw_value': 'affordable'}]",[],long_term
+extraction,extraction_v1_default,extraction,qwen2.5:3b,14,"2BR, around 1800 monthly","[{'parameter': 'rooms', 'raw_value': '2BR'}, {'parameter': 'price_euro', 'raw_value': 'around 1800 monthly'}]","property_type: apartment
+st_property_type: studio
+rooms: 2BR
+price_euro: around 1800 monthly","[{'parameter': 'property_type', 'raw_value': 'apartment'}, {'parameter': 'st_property_type', 'raw_value': 'studio'}, {'parameter': 'rooms', 'raw_value': '2BR'}, {'parameter': 'price_euro', 'raw_value': 'around 1800 monthly'}]",[],long_term
+extraction,extraction_v1_default,extraction,qwen2.5:3b,15,"Spacious flat, no price limit, must be in Mitte","[{'parameter': 'district', 'raw_value': 'Mitte'}, {'parameter': 'price_euro', 'raw_value': 'no price limit'}]","property_type: flat
+neighborhood: Mitte
+price_euro: no price limit","[{'parameter': 'property_type', 'raw_value': 'flat'}, {'parameter': 'neighborhood', 'raw_value': 'Mitte'}, {'parameter': 'price_euro', 'raw_value': 'no price limit'}]",[],long_term
+extraction,extraction_v1_default,extraction,qwen2.5:3b,16,"Apartment less than 50 sqm, cheap","[{'parameter': 'surface_m2', 'raw_value': 'less than 50 sqm'}, {'parameter': 'price_euro', 'raw_value': 'cheap'}]","surface_m2: at least 50 square meters
+price_euro: cheap","[{'parameter': 'surface_m2', 'raw_value': 'at least 50 square meters'}, {'parameter': 'price_euro', 'raw_value': 'cheap'}]",[],long_term
+extraction,extraction_v1_default,extraction,qwen2.5:3b,17,I need 60-80 square meters with balcony,"[{'parameter': 'surface_m2', 'raw_value': '60-80 square meters'}, {'parameter': 'balcony', 'raw_value': 'with balcony'}]","surface_m2: at least 60 square meters and over 80 square meters
+balcony: with balcony","[{'parameter': 'surface_m2', 'raw_value': 'at least 60 square meters and over 80 square meters'}, {'parameter': 'balcony', 'raw_value': 'with balcony'}]",[],long_term
+extraction,extraction_v1_default,extraction,qwen2.5:3b,18,Looking for WG room in Friedrichshain under 600,"[{'parameter': 'property_type', 'raw_value': 'WG'}, {'parameter': 'district', 'raw_value': 'Friedrichshain'}, {'parameter': 'price_euro', 'raw_value': 'under 600'}]","listing_type: sublet
+property_type: WG
+neighborhood: Friedrichshain
+price_euro: under 600","[{'parameter': 'property_type', 'raw_value': 'WG'}, {'parameter': 'neighborhood', 'raw_value': 'Friedrichshain'}, {'parameter': 'price_euro', 'raw_value': 'under 600'}]","[{'parameter': 'listing_type', 'raw_value': 'sublet'}]",long_term
+extraction,extraction_v1_default,extraction,qwen2.5:3b,19,Big apartment over 100 square meters in Prenzlauer Berg,"[{'parameter': 'district', 'raw_value': 'Prenzlauer Berg'}, {'parameter': 'surface_m2', 'raw_value': 'over 100 square meters'}]","property_type: apartment
+surface_m2: over 100 square meters
+neighborhood: Prenzlauer Berg","[{'parameter': 'property_type', 'raw_value': 'apartment'}, {'parameter': 'surface_m2', 'raw_value': 'over 100 square meters'}, {'parameter': 'neighborhood', 'raw_value': 'Prenzlauer Berg'}]",[],long_term
+extraction,extraction_v1_default,extraction,qwen2.5:3b,20,"New-build 2-room apartment in 10437 Prenzlauer Berg on the 4th floor, first tenant, with balcony, near a supermarket and pharmacy","[{'parameter': 'rooms', 'raw_value': '2-room'}, {'parameter': 'postal_code', 'raw_value': '10437'}, {'parameter': 'district', 'raw_value': 'Prenzlauer Berg'}, {'parameter': 'floor', 'raw_value': '4th floor'}, {'parameter': 'first_tenant', 'raw_value': 'first tenant'}, {'parameter': 'balcony', 'raw_value': 'with balcony'}, {'parameter': 'near_supermarket', 'raw_value': 'near a supermarket'}, {'parameter': 'near_pharmacy', 'raw_value': 'near a pharmacy'}]","listing_type: long_term
+property_type: apartment
+rooms: 2-room
+postal_code: 10437
+neighborhood: Prenzlauer Berg
+floor: on the 4th floor
+first_tenant: first tenant
+balcony: with balcony
+near_supermarket: near a supermarket
+near_pharmacy: near a pharmacy","[{'parameter': 'property_type', 'raw_value': 'apartment'}, {'parameter': 'rooms', 'raw_value': '2-room'}, {'parameter': 'postal_code', 'raw_value': '10437'}, {'parameter': 'neighborhood', 'raw_value': 'Prenzlauer Berg'}, {'parameter': 'floor', 'raw_value': 'on the 4th floor'}, {'parameter': 'first_tenant', 'raw_value': 'first tenant'}, {'parameter': 'balcony', 'raw_value': 'with balcony'}, {'parameter': 'near_supermarket', 'raw_value': 'near a supermarket'}, {'parameter': 'near_pharmacy', 'raw_value': 'near a pharmacy'}]","[{'parameter': 'listing_type', 'raw_value': 'long_term'}]",long_term
+extraction,extraction_v1_default,extraction,qwen2.5:3b,21,"Family apartment in Wedding, at least 85 square meters, near kindergarten, school and playground, max 2000 euros","[{'parameter': 'district', 'raw_value': 'Wedding'}, {'parameter': 'surface_m2', 'raw_value': 'at least 85 square meters'}, {'parameter': 'near_kindergarten', 'raw_value': 'near kindergarten'}, {'parameter': 'near_school', 'raw_value': 'near school'}, {'parameter': 'near_playground', 'raw_value': 'near playground'}, {'parameter': 'price_euro', 'raw_value': 'max 2000 euros'}]","property_type: family apartment
+neighborhood: Wedding
+surface_m2: at least 85 square meters
+near_kindergarten: near kindergarten
+near_school: near school
+near_playground: near playground
+price_euro: max 2000 euros","[{'parameter': 'property_type', 'raw_value': 'family apartment'}, {'parameter': 'neighborhood', 'raw_value': 'Wedding'}, {'parameter': 'surface_m2', 'raw_value': 'at least 85 square meters'}, {'parameter': 'near_kindergarten', 'raw_value': 'near kindergarten'}, {'parameter': 'near_school', 'raw_value': 'near school'}, {'parameter': 'near_playground', 'raw_value': 'near playground'}, {'parameter': 'price_euro', 'raw_value': 'max 2000 euros'}]",[],long_term
+extraction,extraction_v1_default,extraction,qwen2.5:3b,22,"Gym lover flat in Friedrichshain, close to gym, hospital and public transport, 3 rooms, over 70 square meters","[{'parameter': 'district', 'raw_value': 'Friedrichshain'}, {'parameter': 'rooms', 'raw_value': '3 rooms'}, {'parameter': 'surface_m2', 'raw_value': 'over 70 square meters'}, {'parameter': 'near_gym', 'raw_value': 'close to gym'}, {'parameter': 'near_hospital', 'raw_value': 'close to hospital'}, {'parameter': 'near_public_transport', 'raw_value': 'close to public transport'}]","district: Friedrichshain
+near_gym: close to gym
+near_hospital: hospital
+near_public_transport: public transport
+rooms: 3 rooms
+surface_m2: over 70 square meters","[{'parameter': 'district', 'raw_value': 'Friedrichshain'}, {'parameter': 'near_gym', 'raw_value': 'close to gym'}, {'parameter': 'near_hospital', 'raw_value': 'hospital'}, {'parameter': 'near_public_transport', 'raw_value': 'public transport'}, {'parameter': 'rooms', 'raw_value': '3 rooms'}, {'parameter': 'surface_m2', 'raw_value': 'over 70 square meters'}]",[],long_term
+extraction,extraction_v1_default,extraction,qwen2.5:3b,23,"Short-term entire apartment in Kreuzberg for 2 people, 3-5 nights, around 120 euros per night, with balcony","[{'parameter': 'district', 'raw_value': 'Kreuzberg'}, {'parameter': 'st_property_type', 'raw_value': 'entire apartment'}, {'parameter': 'accommodates', 'raw_value': '2 people'}, {'parameter': 'minimum_nights', 'raw_value': '3 nights'}, {'parameter': 'maximum_nights', 'raw_value': '5 nights'}, {'parameter': 'nightly_price', 'raw_value': 'around 120 euros per night'}, {'parameter': 'balcony', 'raw_value': 'with balcony'}]","listing_type: short_term
+property_type: apartment
+accommodates: 2 people
+minimum_nights: 3-5 nights
+nightly_price: around 120 euros
+balcony: with balcony","[{'parameter': 'property_type', 'raw_value': 'apartment'}, {'parameter': 'accommodates', 'raw_value': '2 people'}, {'parameter': 'minimum_nights', 'raw_value': '3-5 nights'}, {'parameter': 'nightly_price', 'raw_value': 'around 120 euros'}, {'parameter': 'balcony', 'raw_value': 'with balcony'}]","[{'parameter': 'listing_type', 'raw_value': 'short_term'}]",short_term
+extraction,extraction_v1_default,extraction,qwen2.5:3b,24,"Airbnb-style private room in Neukölln for 1 person, at least 2 nights, max 60 euros per night, shared bathroom, near U-Bahn","[{'parameter': 'district', 'raw_value': 'Neukölln'}, {'parameter': 'st_property_type', 'raw_value': 'private room'}, {'parameter': 'accommodates', 'raw_value': '1 person'}, {'parameter': 'minimum_nights', 'raw_value': 'at least 2 nights'}, {'parameter': 'nightly_price', 'raw_value': 'max 60 euros per night'}, {'parameter': 'st_bathrooms', 'raw_value': 'shared bathroom'}, {'parameter': 'near_public_transport', 'raw_value': 'near U-Bahn'}]","listing_type: Airbnb-style
+property_type: private room
+district: Neukölln
+accommodates: 1 person
+minimum_nights: at least 2 nights
+nightly_price: max 60 euros per night
+st_bathrooms: shared bathroom
+near_public_transport: near U-Bahn","[{'parameter': 'property_type', 'raw_value': 'private room'}, {'parameter': 'district', 'raw_value': 'Neukölln'}, {'parameter': 'accommodates', 'raw_value': '1 person'}, {'parameter': 'minimum_nights', 'raw_value': 'at least 2 nights'}, {'parameter': 'nightly_price', 'raw_value': 'max 60 euros per night'}, {'parameter': 'st_bathrooms', 'raw_value': 'shared bathroom'}, {'parameter': 'near_public_transport', 'raw_value': 'near U-Bahn'}]","[{'parameter': 'listing_type', 'raw_value': 'Airbnb-style'}]",short_term
+extraction,extraction_v1_default,extraction,qwen2.5:3b,25,"Family holiday home in Pankow with 3 bedrooms and 2 bathrooms, garden near a park and pool, up to 6 guests, 5-7 nights, nightly budget up to 200 euros","[{'parameter': 'district', 'raw_value': 'Pankow'}, {'parameter': 'st_property_type', 'raw_value': 'holiday home'}, {'parameter': 'st_bedrooms', 'raw_value': '3 bedrooms'}, {'parameter': 'st_bathrooms', 'raw_value': '2 bathrooms'}, {'parameter': 'near_park', 'raw_value': 'near a park'}, {'parameter': 'near_pool', 'raw_value': 'near pool'}, {'parameter': 'accommodates', 'raw_value': 'up to 6 guests'}, {'parameter': 'minimum_nights', 'raw_value': '5 nights'}, {'parameter': 'maximum_nights', 'raw_value': '7 nights'}, {'parameter': 'nightly_price', 'raw_value': 'nightly budget up to 200 euros'}]","property_type: family holiday home
+st_bedrooms: 3 bedrooms
+st_bathrooms: 2 bathrooms
+neighborhood: Pankow
+near_park: garden near a park and pool
+accommodates: up to 6 guests
+minimum_nights: up to 7 nights
+nightly_price: up to 200 euros","[{'parameter': 'property_type', 'raw_value': 'family holiday home'}, {'parameter': 'st_bedrooms', 'raw_value': '3 bedrooms'}, {'parameter': 'st_bathrooms', 'raw_value': '2 bathrooms'}, {'parameter': 'neighborhood', 'raw_value': 'Pankow'}, {'parameter': 'near_park', 'raw_value': 'garden near a park and pool'}, {'parameter': 'accommodates', 'raw_value': 'up to 6 guests'}, {'parameter': 'minimum_nights', 'raw_value': 'up to 7 nights'}, {'parameter': 'nightly_price', 'raw_value': 'up to 200 euros'}]",[],short_term
+extraction,extraction_v1_default,extraction,qwen2.5:3b,26,"I'm looking for a place in Neukölln, close to a park, under 1500 euros","[{'parameter': 'district', 'raw_value': 'Neukölln'}, {'parameter': 'near_park', 'raw_value': 'close to a park'}, {'parameter': 'price_euro', 'raw_value': 'under 1500 euros'}]","district: Neukölln
+near_park: close to a park
+price_euro: under 1500 euros","[{'parameter': 'district', 'raw_value': 'Neukölln'}, {'parameter': 'near_park', 'raw_value': 'close to a park'}, {'parameter': 'price_euro', 'raw_value': 'under 1500 euros'}]",[],long_term
+extraction,extraction_v1_default,extraction,qwen2.5:3b,27,"Affordable studio apartment, maximum 900 per month","[{'parameter': 'rooms', 'raw_value': 'studio'}, {'parameter': 'property_type', 'raw_value': 'studio'}, {'parameter': 'price_euro', 'raw_value': 'maximum 900 per month'}]",price_euro: affordable maximum 900 per month,"[{'parameter': 'price_euro', 'raw_value': 'affordable maximum 900 per month'}]",[],long_term
+extraction,extraction_v1_default,extraction,qwen2.5:3b,28,2 bedroom flat in Friedrichshain with balcony,"[{'parameter': 'rooms', 'raw_value': '2 bedroom'}, {'parameter': 'district', 'raw_value': 'Friedrichshain'}, {'parameter': 'balcony', 'raw_value': 'with balcony'}]","rooms: 2 bedroom
+district: Friedrichshain
+balcony: with balcony","[{'parameter': 'rooms', 'raw_value': '2 bedroom'}, {'parameter': 'district', 'raw_value': 'Friedrichshain'}, {'parameter': 'balcony', 'raw_value': 'with balcony'}]",[],long_term
+extraction,extraction_v1_default,extraction,qwen2.5:3b,29,Large apartment at least 80 square meters,"[{'parameter': 'surface_m2', 'raw_value': 'at least 80 square meters'}]","surface_m2: at least 80 square meters
+property_type: apartment","[{'parameter': 'surface_m2', 'raw_value': 'at least 80 square meters'}, {'parameter': 'property_type', 'raw_value': 'apartment'}]",[],long_term
+extraction,extraction_v1_default,extraction,qwen2.5:3b,30,"3BR in Mitte, budget between 1500 and 2000","[{'parameter': 'rooms', 'raw_value': '3BR'}, {'parameter': 'district', 'raw_value': 'Mitte'}, {'parameter': 'price_euro', 'raw_value': 'budget between 1500 and 2000'}]","listing_type: for rent
+property_type: apartment
+st_property_type: 3BR
+district: Mitte
+price_euro: budget between 1500 and 2000 euros","[{'parameter': 'property_type', 'raw_value': 'apartment'}, {'parameter': 'st_property_type', 'raw_value': '3BR'}, {'parameter': 'district', 'raw_value': 'Mitte'}, {'parameter': 'price_euro', 'raw_value': 'budget between 1500 and 2000 euros'}]","[{'parameter': 'listing_type', 'raw_value': 'for rent'}]",long_term
+extraction,extraction_v1_default,extraction,qwen2.5:3b,31,"Spacious place with balcony, at least 70 sqm","[{'parameter': 'surface_m2', 'raw_value': 'at least 70 sqm'}, {'parameter': 'balcony', 'raw_value': 'with balcony'}]","surface_m2: at least 70 square meters
+balcony: with balcony","[{'parameter': 'surface_m2', 'raw_value': 'at least 70 square meters'}, {'parameter': 'balcony', 'raw_value': 'with balcony'}]",[],long_term
+extraction,extraction_v1_default,extraction,qwen2.5:3b,32,Cheap apartment near public transport,"[{'parameter': 'price_euro', 'raw_value': 'cheap'}, {'parameter': 'near_public_transport', 'raw_value': 'near public transport'}]","price_euro: cheap
+near_public_transport: near public transport","[{'parameter': 'price_euro', 'raw_value': 'cheap'}, {'parameter': 'near_public_transport', 'raw_value': 'near public transport'}]",[],long_term
+extraction,extraction_v1_default,extraction,qwen2.5:3b,33,1-room apartment in Charlottenburg under 1200,"[{'parameter': 'rooms', 'raw_value': '1-room'}, {'parameter': 'district', 'raw_value': 'Charlottenburg'}, {'parameter': 'price_euro', 'raw_value': 'under 1200'}]","rooms: 1-room
+district: Charlottenburg
+price_euro: under 1200","[{'parameter': 'rooms', 'raw_value': '1-room'}, {'parameter': 'district', 'raw_value': 'Charlottenburg'}, {'parameter': 'price_euro', 'raw_value': 'under 1200'}]",[],long_term
+extraction,extraction_v1_default,extraction,qwen2.5:3b,34,Looking for something in Pankow with good public transport connection,"[{'parameter': 'district', 'raw_value': 'Pankow'}, {'parameter': 'near_public_transport', 'raw_value': 'good public transport connection'}]","neighborhood: Pankow
+near_public_transport: good public transport connection","[{'parameter': 'neighborhood', 'raw_value': 'Pankow'}, {'parameter': 'near_public_transport', 'raw_value': 'good public transport connection'}]",[],long_term
+extraction,extraction_v1_default,extraction,qwen2.5:3b,35,"4 rooms, must have balcony, max 2500 euros","[{'parameter': 'rooms', 'raw_value': '4 rooms'}, {'parameter': 'balcony', 'raw_value': 'must have balcony'}, {'parameter': 'price_euro', 'raw_value': 'max 2500 euros'}]","rooms: 4 rooms
+balcony: with balcony
+price_euro: max 2500 euros","[{'parameter': 'rooms', 'raw_value': '4 rooms'}, {'parameter': 'balcony', 'raw_value': 'with balcony'}, {'parameter': 'price_euro', 'raw_value': 'max 2500 euros'}]",[],long_term
+extraction,extraction_v1_default,extraction,qwen2.5:3b,36,Apartment in Tempelhof-Schöneberg without balcony,"[{'parameter': 'district', 'raw_value': 'Tempelhof-Schöneberg'}, {'parameter': 'balcony', 'raw_value': 'without balcony'}]","property_type: apartment
+neighborhood: Tempelhof-Schöneberg
+balcony: without balcony","[{'parameter': 'property_type', 'raw_value': 'apartment'}, {'parameter': 'neighborhood', 'raw_value': 'Tempelhof-Schöneberg'}, {'parameter': 'balcony', 'raw_value': 'without balcony'}]",[],long_term
+extraction,extraction_v1_default,extraction,qwen2.5:3b,37,"Small studio, budget 700 euros","[{'parameter': 'rooms', 'raw_value': 'studio'}, {'parameter': 'property_type', 'raw_value': 'studio'}, {'parameter': 'price_euro', 'raw_value': 'budget 700 euros'}]","property_type: studio
+price_euro: budget 700 euros","[{'parameter': 'property_type', 'raw_value': 'studio'}, {'parameter': 'price_euro', 'raw_value': 'budget 700 euros'}]",[],long_term
+extraction,extraction_v1_default,extraction,qwen2.5:3b,38,"3-bedroom in Kreuzberg, minimum 65 square meters","[{'parameter': 'rooms', 'raw_value': '3-bedroom'}, {'parameter': 'district', 'raw_value': 'Kreuzberg'}, {'parameter': 'surface_m2', 'raw_value': 'minimum 65 square meters'}]","rooms: 3-bedroom
+neighborhood: Kreuzberg
+surface_m2: minimum 65 square meters","[{'parameter': 'rooms', 'raw_value': '3-bedroom'}, {'parameter': 'neighborhood', 'raw_value': 'Kreuzberg'}, {'parameter': 'surface_m2', 'raw_value': 'minimum 65 square meters'}]",[],long_term
+extraction,extraction_v1_default,extraction,qwen2.5:3b,39,Affordable place near green spaces in Neukölln,"[{'parameter': 'price_euro', 'raw_value': 'affordable'}, {'parameter': 'near_park', 'raw_value': 'near green spaces'}, {'parameter': 'district', 'raw_value': 'Neukölln'}]","district: Neukölln
+near_park: near green spaces
+price_euro: affordable","[{'parameter': 'district', 'raw_value': 'Neukölln'}, {'parameter': 'near_park', 'raw_value': 'near green spaces'}, {'parameter': 'price_euro', 'raw_value': 'affordable'}]",[],long_term
+extraction,extraction_v1_default,extraction,qwen2.5:3b,40,"2BR, around 1800 monthly","[{'parameter': 'rooms', 'raw_value': '2BR'}, {'parameter': 'price_euro', 'raw_value': 'around 1800 monthly'}]","property_type: apartment
+st_property_type: for rent
+st_room_type: entire place
+price_euro: around 1800 monthly
+rooms: 2BR","[{'parameter': 'property_type', 'raw_value': 'apartment'}, {'parameter': 'st_property_type', 'raw_value': 'for rent'}, {'parameter': 'st_room_type', 'raw_value': 'entire place'}, {'parameter': 'price_euro', 'raw_value': 'around 1800 monthly'}, {'parameter': 'rooms', 'raw_value': '2BR'}]",[],long_term
+extraction,extraction_v1_default,extraction,qwen2.5:3b,41,"Spacious flat, no price limit, must be in Mitte","[{'parameter': 'district', 'raw_value': 'Mitte'}, {'parameter': 'price_euro', 'raw_value': 'no price limit'}]","property_type: flat
+neighborhood: Mitte
+price_euro: no price limit","[{'parameter': 'property_type', 'raw_value': 'flat'}, {'parameter': 'neighborhood', 'raw_value': 'Mitte'}, {'parameter': 'price_euro', 'raw_value': 'no price limit'}]",[],long_term
+extraction,extraction_v1_default,extraction,qwen2.5:3b,42,"Apartment less than 50 sqm, cheap","[{'parameter': 'surface_m2', 'raw_value': 'less than 50 sqm'}, {'parameter': 'price_euro', 'raw_value': 'cheap'}]","surface_m2: at least 50 square meters
+price_euro: cheap","[{'parameter': 'surface_m2', 'raw_value': 'at least 50 square meters'}, {'parameter': 'price_euro', 'raw_value': 'cheap'}]",[],long_term
+extraction,extraction_v1_default,extraction,qwen2.5:3b,43,I need 60-80 square meters with balcony,"[{'parameter': 'surface_m2', 'raw_value': '60-80 square meters'}, {'parameter': 'balcony', 'raw_value': 'with balcony'}]","surface_m2: at least 60 square meters and over 80 square meters
+balcony: with balcony","[{'parameter': 'surface_m2', 'raw_value': 'at least 60 square meters and over 80 square meters'}, {'parameter': 'balcony', 'raw_value': 'with balcony'}]",[],long_term
+extraction,extraction_v1_default,extraction,qwen2.5:3b,44,Looking for WG room in Friedrichshain under 600,"[{'parameter': 'property_type', 'raw_value': 'WG'}, {'parameter': 'district', 'raw_value': 'Friedrichshain'}, {'parameter': 'price_euro', 'raw_value': 'under 600'}]","listing_type: sublet
+property_type: WG
+neighborhood: Friedrichshain
+price_euro: under 600","[{'parameter': 'property_type', 'raw_value': 'WG'}, {'parameter': 'neighborhood', 'raw_value': 'Friedrichshain'}, {'parameter': 'price_euro', 'raw_value': 'under 600'}]","[{'parameter': 'listing_type', 'raw_value': 'sublet'}]",long_term
+extraction,extraction_v1_default,extraction,qwen2.5:3b,45,Big apartment over 100 square meters in Prenzlauer Berg,"[{'parameter': 'district', 'raw_value': 'Prenzlauer Berg'}, {'parameter': 'surface_m2', 'raw_value': 'over 100 square meters'}]","property_type: apartment
+surface_m2: over 100 square meters
+neighborhood: Prenzlauer Berg","[{'parameter': 'property_type', 'raw_value': 'apartment'}, {'parameter': 'surface_m2', 'raw_value': 'over 100 square meters'}, {'parameter': 'neighborhood', 'raw_value': 'Prenzlauer Berg'}]",[],long_term
+extraction,extraction_v1_default,extraction,qwen2.5:3b,46,"New-build 2-room apartment in 10437 Prenzlauer Berg on the 4th floor, first tenant, with balcony, near a supermarket and pharmacy","[{'parameter': 'rooms', 'raw_value': '2-room'}, {'parameter': 'postal_code', 'raw_value': '10437'}, {'parameter': 'district', 'raw_value': 'Prenzlauer Berg'}, {'parameter': 'floor', 'raw_value': '4th floor'}, {'parameter': 'first_tenant', 'raw_value': 'first tenant'}, {'parameter': 'balcony', 'raw_value': 'with balcony'}, {'parameter': 'near_supermarket', 'raw_value': 'near a supermarket'}, {'parameter': 'near_pharmacy', 'raw_value': 'near a pharmacy'}]","listing_type: long_term
+property_type: apartment
+rooms: 2-room
+postal_code: 10437
+neighborhood: Prenzlauer Berg
+floor: on the 4th floor
+first_tenant: first tenant
+balcony: with balcony
+near_supermarket: near a supermarket
+near_pharmacy: near a pharmacy","[{'parameter': 'property_type', 'raw_value': 'apartment'}, {'parameter': 'rooms', 'raw_value': '2-room'}, {'parameter': 'postal_code', 'raw_value': '10437'}, {'parameter': 'neighborhood', 'raw_value': 'Prenzlauer Berg'}, {'parameter': 'floor', 'raw_value': 'on the 4th floor'}, {'parameter': 'first_tenant', 'raw_value': 'first tenant'}, {'parameter': 'balcony', 'raw_value': 'with balcony'}, {'parameter': 'near_supermarket', 'raw_value': 'near a supermarket'}, {'parameter': 'near_pharmacy', 'raw_value': 'near a pharmacy'}]","[{'parameter': 'listing_type', 'raw_value': 'long_term'}]",long_term
+extraction,extraction_v1_default,extraction,qwen2.5:3b,47,"Family apartment in Wedding, at least 85 square meters, near kindergarten, school and playground, max 2000 euros","[{'parameter': 'district', 'raw_value': 'Wedding'}, {'parameter': 'surface_m2', 'raw_value': 'at least 85 square meters'}, {'parameter': 'near_kindergarten', 'raw_value': 'near kindergarten'}, {'parameter': 'near_school', 'raw_value': 'near school'}, {'parameter': 'near_playground', 'raw_value': 'near playground'}, {'parameter': 'price_euro', 'raw_value': 'max 2000 euros'}]","property_type: family apartment
+neighborhood: Wedding
+surface_m2: at least 85 square meters
+near_kindergarten: near kindergarten
+near_school: near school
+near_playground: near playground
+price_euro: max 2000 euros","[{'parameter': 'property_type', 'raw_value': 'family apartment'}, {'parameter': 'neighborhood', 'raw_value': 'Wedding'}, {'parameter': 'surface_m2', 'raw_value': 'at least 85 square meters'}, {'parameter': 'near_kindergarten', 'raw_value': 'near kindergarten'}, {'parameter': 'near_school', 'raw_value': 'near school'}, {'parameter': 'near_playground', 'raw_value': 'near playground'}, {'parameter': 'price_euro', 'raw_value': 'max 2000 euros'}]",[],long_term
+extraction,extraction_v1_default,extraction,qwen2.5:3b,48,"Gym lover flat in Friedrichshain, close to gym, hospital and public transport, 3 rooms, over 70 square meters","[{'parameter': 'district', 'raw_value': 'Friedrichshain'}, {'parameter': 'rooms', 'raw_value': '3 rooms'}, {'parameter': 'surface_m2', 'raw_value': 'over 70 square meters'}, {'parameter': 'near_gym', 'raw_value': 'close to gym'}, {'parameter': 'near_hospital', 'raw_value': 'close to hospital'}, {'parameter': 'near_public_transport', 'raw_value': 'close to public transport'}]","district: Friedrichshain
+near_gym: close to gym
+near_hospital: hospital
+near_public_transport: public transport
+rooms: 3 rooms
+surface_m2: over 70 square meters","[{'parameter': 'district', 'raw_value': 'Friedrichshain'}, {'parameter': 'near_gym', 'raw_value': 'close to gym'}, {'parameter': 'near_hospital', 'raw_value': 'hospital'}, {'parameter': 'near_public_transport', 'raw_value': 'public transport'}, {'parameter': 'rooms', 'raw_value': '3 rooms'}, {'parameter': 'surface_m2', 'raw_value': 'over 70 square meters'}]",[],long_term
+extraction,extraction_v1_default,extraction,qwen2.5:3b,49,"Short-term entire apartment in Kreuzberg for 2 people, 3-5 nights, around 120 euros per night, with balcony","[{'parameter': 'district', 'raw_value': 'Kreuzberg'}, {'parameter': 'st_property_type', 'raw_value': 'entire apartment'}, {'parameter': 'accommodates', 'raw_value': '2 people'}, {'parameter': 'minimum_nights', 'raw_value': '3 nights'}, {'parameter': 'maximum_nights', 'raw_value': '5 nights'}, {'parameter': 'nightly_price', 'raw_value': 'around 120 euros per night'}, {'parameter': 'balcony', 'raw_value': 'with balcony'}]","listing_type: short_term
+property_type: apartment
+accommodates: 2 people
+minimum_nights: 3-5 nights
+nightly_price: around 120 euros
+balcony: with balcony","[{'parameter': 'property_type', 'raw_value': 'apartment'}, {'parameter': 'accommodates', 'raw_value': '2 people'}, {'parameter': 'minimum_nights', 'raw_value': '3-5 nights'}, {'parameter': 'nightly_price', 'raw_value': 'around 120 euros'}, {'parameter': 'balcony', 'raw_value': 'with balcony'}]","[{'parameter': 'listing_type', 'raw_value': 'short_term'}]",short_term
+extraction,extraction_v1_default,extraction,qwen2.5:3b,50,"Airbnb-style private room in Neukölln for 1 person, at least 2 nights, max 60 euros per night, shared bathroom, near U-Bahn","[{'parameter': 'district', 'raw_value': 'Neukölln'}, {'parameter': 'st_property_type', 'raw_value': 'private room'}, {'parameter': 'accommodates', 'raw_value': '1 person'}, {'parameter': 'minimum_nights', 'raw_value': 'at least 2 nights'}, {'parameter': 'nightly_price', 'raw_value': 'max 60 euros per night'}, {'parameter': 'st_bathrooms', 'raw_value': 'shared bathroom'}, {'parameter': 'near_public_transport', 'raw_value': 'near U-Bahn'}]","listing_type: Airbnb-style
+property_type: private room
+district: Neukölln
+accommodates: 1 person
+minimum_nights: at least 2 nights
+nightly_price: max 60 euros per night
+st_bathrooms: shared bathroom
+near_public_transport: near U-Bahn","[{'parameter': 'property_type', 'raw_value': 'private room'}, {'parameter': 'district', 'raw_value': 'Neukölln'}, {'parameter': 'accommodates', 'raw_value': '1 person'}, {'parameter': 'minimum_nights', 'raw_value': 'at least 2 nights'}, {'parameter': 'nightly_price', 'raw_value': 'max 60 euros per night'}, {'parameter': 'st_bathrooms', 'raw_value': 'shared bathroom'}, {'parameter': 'near_public_transport', 'raw_value': 'near U-Bahn'}]","[{'parameter': 'listing_type', 'raw_value': 'Airbnb-style'}]",short_term
+extraction,extraction_v1_default,extraction,qwen2.5:3b,51,"Family holiday home in Pankow with 3 bedrooms and 2 bathrooms, garden near a park and pool, up to 6 guests, 5-7 nights, nightly budget up to 200 euros","[{'parameter': 'district', 'raw_value': 'Pankow'}, {'parameter': 'st_property_type', 'raw_value': 'holiday home'}, {'parameter': 'st_bedrooms', 'raw_value': '3 bedrooms'}, {'parameter': 'st_bathrooms', 'raw_value': '2 bathrooms'}, {'parameter': 'near_park', 'raw_value': 'near a park'}, {'parameter': 'near_pool', 'raw_value': 'near pool'}, {'parameter': 'accommodates', 'raw_value': 'up to 6 guests'}, {'parameter': 'minimum_nights', 'raw_value': '5 nights'}, {'parameter': 'maximum_nights', 'raw_value': '7 nights'}, {'parameter': 'nightly_price', 'raw_value': 'nightly budget up to 200 euros'}]","property_type: family holiday home
+st_bedrooms: 3 bedrooms
+st_bathrooms: 2 bathrooms
+neighborhood: Pankow
+near_park: near a park
+near_pool: near pool
+accommodates: up to 6 guests
+minimum_nights: up to 7 nights
+nightly_price: up to 200 euros","[{'parameter': 'property_type', 'raw_value': 'family holiday home'}, {'parameter': 'st_bedrooms', 'raw_value': '3 bedrooms'}, {'parameter': 'st_bathrooms', 'raw_value': '2 bathrooms'}, {'parameter': 'neighborhood', 'raw_value': 'Pankow'}, {'parameter': 'near_park', 'raw_value': 'near a park'}, {'parameter': 'near_pool', 'raw_value': 'near pool'}, {'parameter': 'accommodates', 'raw_value': 'up to 6 guests'}, {'parameter': 'minimum_nights', 'raw_value': 'up to 7 nights'}, {'parameter': 'nightly_price', 'raw_value': 'up to 200 euros'}]",[],short_term
+extraction,extraction_v2_strict,extraction,qwen2.5:3b,0,"I'm looking for a place in Neukölln, close to a park, under 1500 euros","[{'parameter': 'district', 'raw_value': 'Neukölln'}, {'parameter': 'near_park', 'raw_value': 'close to a park'}, {'parameter': 'price_euro', 'raw_value': 'under 1500 euros'}]","district: Neukölln
+near_park: close to a park
+price_euro: under 1500 euros","[{'parameter': 'district', 'raw_value': 'Neukölln'}, {'parameter': 'near_park', 'raw_value': 'close to a park'}, {'parameter': 'price_euro', 'raw_value': 'under 1500 euros'}]",[],long_term
+extraction,extraction_v2_strict,extraction,qwen2.5:3b,1,"Affordable studio apartment, maximum 900 per month","[{'parameter': 'rooms', 'raw_value': 'studio'}, {'parameter': 'property_type', 'raw_value': 'studio'}, {'parameter': 'price_euro', 'raw_value': 'maximum 900 per month'}]","price_euro: maximum 900 per month
+listing_type: studio
+price_euro: affordable","[{'parameter': 'price_euro', 'raw_value': 'maximum 900 per month'}, {'parameter': 'price_euro', 'raw_value': 'affordable'}]","[{'parameter': 'listing_type', 'raw_value': 'studio'}]",long_term
+extraction,extraction_v2_strict,extraction,qwen2.5:3b,2,2 bedroom flat in Friedrichshain with balcony,"[{'parameter': 'rooms', 'raw_value': '2 bedroom'}, {'parameter': 'district', 'raw_value': 'Friedrichshain'}, {'parameter': 'balcony', 'raw_value': 'with balcony'}]","property_type: 2 bedroom flat
+district: Friedrichshain
+balcony: with balcony","[{'parameter': 'property_type', 'raw_value': '2 bedroom flat'}, {'parameter': 'district', 'raw_value': 'Friedrichshain'}, {'parameter': 'balcony', 'raw_value': 'with balcony'}]",[],long_term
+extraction,extraction_v2_strict,extraction,qwen2.5:3b,3,Large apartment at least 80 square meters,"[{'parameter': 'surface_m2', 'raw_value': 'at least 80 square meters'}]",surface_m2: at least 80 square meters,"[{'parameter': 'surface_m2', 'raw_value': 'at least 80 square meters'}]",[],long_term
+extraction,extraction_v2_strict,extraction,qwen2.5:3b,4,"3BR in Mitte, budget between 1500 and 2000","[{'parameter': 'rooms', 'raw_value': '3BR'}, {'parameter': 'district', 'raw_value': 'Mitte'}, {'parameter': 'price_euro', 'raw_value': 'budget between 1500 and 2000'}]","property_type: 3BR
+district: Mitte
+price_euro: budget between 1500 and 2000","[{'parameter': 'property_type', 'raw_value': '3BR'}, {'parameter': 'district', 'raw_value': 'Mitte'}, {'parameter': 'price_euro', 'raw_value': 'budget between 1500 and 2000'}]",[],long_term
+extraction,extraction_v2_strict,extraction,qwen2.5:3b,5,"Spacious place with balcony, at least 70 sqm","[{'parameter': 'surface_m2', 'raw_value': 'at least 70 sqm'}, {'parameter': 'balcony', 'raw_value': 'with balcony'}]","surface_m2: at least 70 square meters
+balcony: with balcony","[{'parameter': 'surface_m2', 'raw_value': 'at least 70 square meters'}, {'parameter': 'balcony', 'raw_value': 'with balcony'}]",[],long_term
+extraction,extraction_v2_strict,extraction,qwen2.5:3b,6,Cheap apartment near public transport,"[{'parameter': 'price_euro', 'raw_value': 'cheap'}, {'parameter': 'near_public_transport', 'raw_value': 'near public transport'}]","price_euro: cheap
+near_public_transport: near public transport","[{'parameter': 'price_euro', 'raw_value': 'cheap'}, {'parameter': 'near_public_transport', 'raw_value': 'near public transport'}]",[],long_term
+extraction,extraction_v2_strict,extraction,qwen2.5:3b,7,1-room apartment in Charlottenburg under 1200,"[{'parameter': 'rooms', 'raw_value': '1-room'}, {'parameter': 'district', 'raw_value': 'Charlottenburg'}, {'parameter': 'price_euro', 'raw_value': 'under 1200'}]","listing_type: for rent
+property_type: apartment
+district: Charlottenburg
+price_euro: under 1200 euros","[{'parameter': 'property_type', 'raw_value': 'apartment'}, {'parameter': 'district', 'raw_value': 'Charlottenburg'}, {'parameter': 'price_euro', 'raw_value': 'under 1200 euros'}]","[{'parameter': 'listing_type', 'raw_value': 'for rent'}]",long_term
+extraction,extraction_v2_strict,extraction,qwen2.5:3b,8,Looking for something in Pankow with good public transport connection,"[{'parameter': 'district', 'raw_value': 'Pankow'}, {'parameter': 'near_public_transport', 'raw_value': 'good public transport connection'}]","district: Pankow
+near_public_transport: with good public transport connection","[{'parameter': 'district', 'raw_value': 'Pankow'}, {'parameter': 'near_public_transport', 'raw_value': 'with good public transport connection'}]",[],long_term
+extraction,extraction_v2_strict,extraction,qwen2.5:3b,9,"4 rooms, must have balcony, max 2500 euros","[{'parameter': 'rooms', 'raw_value': '4 rooms'}, {'parameter': 'balcony', 'raw_value': 'must have balcony'}, {'parameter': 'price_euro', 'raw_value': 'max 2500 euros'}]","rooms: 4 rooms
+balcony: must have balcony
+price_euro: max 2500 euros","[{'parameter': 'rooms', 'raw_value': '4 rooms'}, {'parameter': 'balcony', 'raw_value': 'must have balcony'}, {'parameter': 'price_euro', 'raw_value': 'max 2500 euros'}]",[],long_term
+extraction,extraction_v2_strict,extraction,qwen2.5:3b,10,Apartment in Tempelhof-Schöneberg without balcony,"[{'parameter': 'district', 'raw_value': 'Tempelhof-Schöneberg'}, {'parameter': 'balcony', 'raw_value': 'without balcony'}]","property_type: Apartment
+district: Tempelhof-Schöneberg
+balcony: without balcony","[{'parameter': 'property_type', 'raw_value': 'Apartment'}, {'parameter': 'district', 'raw_value': 'Tempelhof-Schöneberg'}, {'parameter': 'balcony', 'raw_value': 'without balcony'}]",[],long_term
+extraction,extraction_v2_strict,extraction,qwen2.5:3b,11,"Small studio, budget 700 euros","[{'parameter': 'rooms', 'raw_value': 'studio'}, {'parameter': 'property_type', 'raw_value': 'studio'}, {'parameter': 'price_euro', 'raw_value': 'budget 700 euros'}]",price_euro: budget 700 euros,"[{'parameter': 'price_euro', 'raw_value': 'budget 700 euros'}]",[],long_term
+extraction,extraction_v2_strict,extraction,qwen2.5:3b,12,"3-bedroom in Kreuzberg, minimum 65 square meters","[{'parameter': 'rooms', 'raw_value': '3-bedroom'}, {'parameter': 'district', 'raw_value': 'Kreuzberg'}, {'parameter': 'surface_m2', 'raw_value': 'minimum 65 square meters'}]","rooms: 3-bedroom
+district: Kreuzberg
+surface_m2: minimum 65 square meters","[{'parameter': 'rooms', 'raw_value': '3-bedroom'}, {'parameter': 'district', 'raw_value': 'Kreuzberg'}, {'parameter': 'surface_m2', 'raw_value': 'minimum 65 square meters'}]",[],long_term
+extraction,extraction_v2_strict,extraction,qwen2.5:3b,13,Affordable place near green spaces in Neukölln,"[{'parameter': 'price_euro', 'raw_value': 'affordable'}, {'parameter': 'near_park', 'raw_value': 'near green spaces'}, {'parameter': 'district', 'raw_value': 'Neukölln'}]","district: Neukölln
+near_park: near green spaces
+price_euro: affordable","[{'parameter': 'district', 'raw_value': 'Neukölln'}, {'parameter': 'near_park', 'raw_value': 'near green spaces'}, {'parameter': 'price_euro', 'raw_value': 'affordable'}]",[],long_term
+extraction,extraction_v2_strict,extraction,qwen2.5:3b,14,"2BR, around 1800 monthly","[{'parameter': 'rooms', 'raw_value': '2BR'}, {'parameter': 'price_euro', 'raw_value': 'around 1800 monthly'}]","property_type: 2BR
+price_euro: around 1800 monthly","[{'parameter': 'property_type', 'raw_value': '2BR'}, {'parameter': 'price_euro', 'raw_value': 'around 1800 monthly'}]",[],long_term
+extraction,extraction_v2_strict,extraction,qwen2.5:3b,15,"Spacious flat, no price limit, must be in Mitte","[{'parameter': 'district', 'raw_value': 'Mitte'}, {'parameter': 'price_euro', 'raw_value': 'no price limit'}]","property_type: flat
+district: Mitte
+price_euro: no price limit","[{'parameter': 'property_type', 'raw_value': 'flat'}, {'parameter': 'district', 'raw_value': 'Mitte'}, {'parameter': 'price_euro', 'raw_value': 'no price limit'}]",[],long_term
+extraction,extraction_v2_strict,extraction,qwen2.5:3b,16,"Apartment less than 50 sqm, cheap","[{'parameter': 'surface_m2', 'raw_value': 'less than 50 sqm'}, {'parameter': 'price_euro', 'raw_value': 'cheap'}]","surface_m2: less than 50 sqm
+price_euro: cheap","[{'parameter': 'surface_m2', 'raw_value': 'less than 50 sqm'}, {'parameter': 'price_euro', 'raw_value': 'cheap'}]",[],long_term
+extraction,extraction_v2_strict,extraction,qwen2.5:3b,17,I need 60-80 square meters with balcony,"[{'parameter': 'surface_m2', 'raw_value': '60-80 square meters'}, {'parameter': 'balcony', 'raw_value': 'with balcony'}]","surface_m2: at least 60 square meters and less than 80 square meters
+balcony: with balcony","[{'parameter': 'surface_m2', 'raw_value': 'at least 60 square meters and less than 80 square meters'}, {'parameter': 'balcony', 'raw_value': 'with balcony'}]",[],long_term
+extraction,extraction_v2_strict,extraction,qwen2.5:3b,18,Looking for WG room in Friedrichshain under 600,"[{'parameter': 'property_type', 'raw_value': 'WG'}, {'parameter': 'district', 'raw_value': 'Friedrichshain'}, {'parameter': 'price_euro', 'raw_value': 'under 600'}]","listing_type: WG room
+district: Friedrichshain
+price_euro: under 600","[{'parameter': 'district', 'raw_value': 'Friedrichshain'}, {'parameter': 'price_euro', 'raw_value': 'under 600'}]","[{'parameter': 'listing_type', 'raw_value': 'WG room'}]",long_term
+extraction,extraction_v2_strict,extraction,qwen2.5:3b,19,Big apartment over 100 square meters in Prenzlauer Berg,"[{'parameter': 'district', 'raw_value': 'Prenzlauer Berg'}, {'parameter': 'surface_m2', 'raw_value': 'over 100 square meters'}]","surface_m2: over 100 square meters
+neighborhood: Prenzlauer Berg","[{'parameter': 'surface_m2', 'raw_value': 'over 100 square meters'}, {'parameter': 'neighborhood', 'raw_value': 'Prenzlauer Berg'}]",[],long_term
+extraction,extraction_v2_strict,extraction,qwen2.5:3b,20,"New-build 2-room apartment in 10437 Prenzlauer Berg on the 4th floor, first tenant, with balcony, near a supermarket and pharmacy","[{'parameter': 'rooms', 'raw_value': '2-room'}, {'parameter': 'postal_code', 'raw_value': '10437'}, {'parameter': 'district', 'raw_value': 'Prenzlauer Berg'}, {'parameter': 'floor', 'raw_value': '4th floor'}, {'parameter': 'first_tenant', 'raw_value': 'first tenant'}, {'parameter': 'balcony', 'raw_value': 'with balcony'}, {'parameter': 'near_supermarket', 'raw_value': 'near a supermarket'}, {'parameter': 'near_pharmacy', 'raw_value': 'near a pharmacy'}]","listing_type: New-build
+property_type: apartment
+district: Prenzlauer Berg
+floor: 4th floor
+first_tenant: first tenant
+st_property_type: apartment
+st_room_type: room
+accommodates: none
+balcony: with balcony
+near_supermarket: near a supermarket
+near_pharmacy: near pharmacy","[{'parameter': 'property_type', 'raw_value': 'apartment'}, {'parameter': 'district', 'raw_value': 'Prenzlauer Berg'}, {'parameter': 'floor', 'raw_value': '4th floor'}, {'parameter': 'first_tenant', 'raw_value': 'first tenant'}, {'parameter': 'st_property_type', 'raw_value': 'apartment'}, {'parameter': 'st_room_type', 'raw_value': 'room'}, {'parameter': 'accommodates', 'raw_value': 'none'}, {'parameter': 'balcony', 'raw_value': 'with balcony'}, {'parameter': 'near_supermarket', 'raw_value': 'near a supermarket'}, {'parameter': 'near_pharmacy', 'raw_value': 'near pharmacy'}]","[{'parameter': 'listing_type', 'raw_value': 'New-build'}]",long_term
+extraction,extraction_v2_strict,extraction,qwen2.5:3b,21,"Family apartment in Wedding, at least 85 square meters, near kindergarten, school and playground, max 2000 euros","[{'parameter': 'district', 'raw_value': 'Wedding'}, {'parameter': 'surface_m2', 'raw_value': 'at least 85 square meters'}, {'parameter': 'near_kindergarten', 'raw_value': 'near kindergarten'}, {'parameter': 'near_school', 'raw_value': 'near school'}, {'parameter': 'near_playground', 'raw_value': 'near playground'}, {'parameter': 'price_euro', 'raw_value': 'max 2000 euros'}]","surface_m2: at least 85 square meters
+district: Wedding
+near_kindergarten: near kindergarten
+near_school: near school
+near_playground: near playground
+price_euro: max 2000 euros","[{'parameter': 'surface_m2', 'raw_value': 'at least 85 square meters'}, {'parameter': 'district', 'raw_value': 'Wedding'}, {'parameter': 'near_kindergarten', 'raw_value': 'near kindergarten'}, {'parameter': 'near_school', 'raw_value': 'near school'}, {'parameter': 'near_playground', 'raw_value': 'near playground'}, {'parameter': 'price_euro', 'raw_value': 'max 2000 euros'}]",[],long_term
+extraction,extraction_v2_strict,extraction,qwen2.5:3b,22,"Gym lover flat in Friedrichshain, close to gym, hospital and public transport, 3 rooms, over 70 square meters","[{'parameter': 'district', 'raw_value': 'Friedrichshain'}, {'parameter': 'rooms', 'raw_value': '3 rooms'}, {'parameter': 'surface_m2', 'raw_value': 'over 70 square meters'}, {'parameter': 'near_gym', 'raw_value': 'close to gym'}, {'parameter': 'near_hospital', 'raw_value': 'close to hospital'}, {'parameter': 'near_public_transport', 'raw_value': 'close to public transport'}]","listing_type: flat
+district: Friedrichshain
+near_gym: close to gym
+near_hospital: near hospital
+near_public_transport: close to public transport
+rooms: 3 rooms
+surface_m2: over 70 square meters","[{'parameter': 'district', 'raw_value': 'Friedrichshain'}, {'parameter': 'near_gym', 'raw_value': 'close to gym'}, {'parameter': 'near_hospital', 'raw_value': 'near hospital'}, {'parameter': 'near_public_transport', 'raw_value': 'close to public transport'}, {'parameter': 'rooms', 'raw_value': '3 rooms'}, {'parameter': 'surface_m2', 'raw_value': 'over 70 square meters'}]","[{'parameter': 'listing_type', 'raw_value': 'flat'}]",long_term
+extraction,extraction_v2_strict,extraction,qwen2.5:3b,23,"Short-term entire apartment in Kreuzberg for 2 people, 3-5 nights, around 120 euros per night, with balcony","[{'parameter': 'district', 'raw_value': 'Kreuzberg'}, {'parameter': 'st_property_type', 'raw_value': 'entire apartment'}, {'parameter': 'accommodates', 'raw_value': '2 people'}, {'parameter': 'minimum_nights', 'raw_value': '3 nights'}, {'parameter': 'maximum_nights', 'raw_value': '5 nights'}, {'parameter': 'nightly_price', 'raw_value': 'around 120 euros per night'}, {'parameter': 'balcony', 'raw_value': 'with balcony'}]","property_type: short_term
+listing_type: entire place
+accommodates: 2 people
+minimum_nights: 3-5 nights
+nightly_price: around 120 euros per night
+balcony: with balcony","[{'parameter': 'property_type', 'raw_value': 'short_term'}, {'parameter': 'accommodates', 'raw_value': '2 people'}, {'parameter': 'minimum_nights', 'raw_value': '3-5 nights'}, {'parameter': 'nightly_price', 'raw_value': 'around 120 euros per night'}, {'parameter': 'balcony', 'raw_value': 'with balcony'}]","[{'parameter': 'listing_type', 'raw_value': 'entire place'}]",short_term
+extraction,extraction_v2_strict,extraction,qwen2.5:3b,24,"Airbnb-style private room in Neukölln for 1 person, at least 2 nights, max 60 euros per night, shared bathroom, near U-Bahn","[{'parameter': 'district', 'raw_value': 'Neukölln'}, {'parameter': 'st_property_type', 'raw_value': 'private room'}, {'parameter': 'accommodates', 'raw_value': '1 person'}, {'parameter': 'minimum_nights', 'raw_value': 'at least 2 nights'}, {'parameter': 'nightly_price', 'raw_value': 'max 60 euros per night'}, {'parameter': 'st_bathrooms', 'raw_value': 'shared bathroom'}, {'parameter': 'near_public_transport', 'raw_value': 'near U-Bahn'}]","listing_type: Airbnb-style private room
+district: Neukölln
+accommodates: 1 person
+minimum_nights: at least 2 nights
+nightly_price: max 60 euros per night
+st_bedrooms: shared
+near_public_transport: near U-Bahn","[{'parameter': 'district', 'raw_value': 'Neukölln'}, {'parameter': 'accommodates', 'raw_value': '1 person'}, {'parameter': 'minimum_nights', 'raw_value': 'at least 2 nights'}, {'parameter': 'nightly_price', 'raw_value': 'max 60 euros per night'}, {'parameter': 'st_bedrooms', 'raw_value': 'shared'}, {'parameter': 'near_public_transport', 'raw_value': 'near U-Bahn'}]","[{'parameter': 'listing_type', 'raw_value': 'Airbnb-style private room'}]",short_term
+extraction,extraction_v2_strict,extraction,qwen2.5:3b,25,"Family holiday home in Pankow with 3 bedrooms and 2 bathrooms, garden near a park and pool, up to 6 guests, 5-7 nights, nightly budget up to 200 euros","[{'parameter': 'district', 'raw_value': 'Pankow'}, {'parameter': 'st_property_type', 'raw_value': 'holiday home'}, {'parameter': 'st_bedrooms', 'raw_value': '3 bedrooms'}, {'parameter': 'st_bathrooms', 'raw_value': '2 bathrooms'}, {'parameter': 'near_park', 'raw_value': 'near a park'}, {'parameter': 'near_pool', 'raw_value': 'near pool'}, {'parameter': 'accommodates', 'raw_value': 'up to 6 guests'}, {'parameter': 'minimum_nights', 'raw_value': '5 nights'}, {'parameter': 'maximum_nights', 'raw_value': '7 nights'}, {'parameter': 'nightly_price', 'raw_value': 'nightly budget up to 200 euros'}]","property_type: family holiday home
+district: Pankow
+st_bedrooms: 3 bedrooms
+st_bathrooms: 2 bathrooms
+near_park: near a park
+near_pool: near pool
+maximum_nights: up to 6 guests
+minimum_nights: 5-7 nights
+nightly_price: nightly budget up to 200 euros","[{'parameter': 'property_type', 'raw_value': 'family holiday home'}, {'parameter': 'district', 'raw_value': 'Pankow'}, {'parameter': 'st_bedrooms', 'raw_value': '3 bedrooms'}, {'parameter': 'st_bathrooms', 'raw_value': '2 bathrooms'}, {'parameter': 'near_park', 'raw_value': 'near a park'}, {'parameter': 'near_pool', 'raw_value': 'near pool'}, {'parameter': 'maximum_nights', 'raw_value': 'up to 6 guests'}, {'parameter': 'minimum_nights', 'raw_value': '5-7 nights'}, {'parameter': 'nightly_price', 'raw_value': 'nightly budget up to 200 euros'}]",[],short_term
+extraction,extraction_v2_strict,extraction,qwen2.5:3b,26,"I'm looking for a place in Neukölln, close to a park, under 1500 euros","[{'parameter': 'district', 'raw_value': 'Neukölln'}, {'parameter': 'near_park', 'raw_value': 'close to a park'}, {'parameter': 'price_euro', 'raw_value': 'under 1500 euros'}]","district: Neukölln
+near_park: close to a park
+price_euro: under 1500 euros","[{'parameter': 'district', 'raw_value': 'Neukölln'}, {'parameter': 'near_park', 'raw_value': 'close to a park'}, {'parameter': 'price_euro', 'raw_value': 'under 1500 euros'}]",[],long_term
+extraction,extraction_v2_strict,extraction,qwen2.5:3b,27,"Affordable studio apartment, maximum 900 per month","[{'parameter': 'rooms', 'raw_value': 'studio'}, {'parameter': 'property_type', 'raw_value': 'studio'}, {'parameter': 'price_euro', 'raw_value': 'maximum 900 per month'}]","price_euro: maximum 900 per month
+listing_type: studio
+price_euro: affordable","[{'parameter': 'price_euro', 'raw_value': 'maximum 900 per month'}, {'parameter': 'price_euro', 'raw_value': 'affordable'}]","[{'parameter': 'listing_type', 'raw_value': 'studio'}]",long_term
+extraction,extraction_v2_strict,extraction,qwen2.5:3b,28,2 bedroom flat in Friedrichshain with balcony,"[{'parameter': 'rooms', 'raw_value': '2 bedroom'}, {'parameter': 'district', 'raw_value': 'Friedrichshain'}, {'parameter': 'balcony', 'raw_value': 'with balcony'}]","property_type: 2 bedroom flat
+district: Friedrichshain
+balcony: with balcony","[{'parameter': 'property_type', 'raw_value': '2 bedroom flat'}, {'parameter': 'district', 'raw_value': 'Friedrichshain'}, {'parameter': 'balcony', 'raw_value': 'with balcony'}]",[],long_term
+extraction,extraction_v2_strict,extraction,qwen2.5:3b,29,Large apartment at least 80 square meters,"[{'parameter': 'surface_m2', 'raw_value': 'at least 80 square meters'}]",surface_m2: at least 80 square meters,"[{'parameter': 'surface_m2', 'raw_value': 'at least 80 square meters'}]",[],long_term
+extraction,extraction_v2_strict,extraction,qwen2.5:3b,30,"3BR in Mitte, budget between 1500 and 2000","[{'parameter': 'rooms', 'raw_value': '3BR'}, {'parameter': 'district', 'raw_value': 'Mitte'}, {'parameter': 'price_euro', 'raw_value': 'budget between 1500 and 2000'}]","property_type: 3BR
+district: Mitte
+price_euro: budget between 1500 and 2000","[{'parameter': 'property_type', 'raw_value': '3BR'}, {'parameter': 'district', 'raw_value': 'Mitte'}, {'parameter': 'price_euro', 'raw_value': 'budget between 1500 and 2000'}]",[],long_term
+extraction,extraction_v2_strict,extraction,qwen2.5:3b,31,"Spacious place with balcony, at least 70 sqm","[{'parameter': 'surface_m2', 'raw_value': 'at least 70 sqm'}, {'parameter': 'balcony', 'raw_value': 'with balcony'}]","surface_m2: at least 70 square meters
+balcony: with balcony","[{'parameter': 'surface_m2', 'raw_value': 'at least 70 square meters'}, {'parameter': 'balcony', 'raw_value': 'with balcony'}]",[],long_term
+extraction,extraction_v2_strict,extraction,qwen2.5:3b,32,Cheap apartment near public transport,"[{'parameter': 'price_euro', 'raw_value': 'cheap'}, {'parameter': 'near_public_transport', 'raw_value': 'near public transport'}]","price_euro: cheap
+near_public_transport: near public transport","[{'parameter': 'price_euro', 'raw_value': 'cheap'}, {'parameter': 'near_public_transport', 'raw_value': 'near public transport'}]",[],long_term
+extraction,extraction_v2_strict,extraction,qwen2.5:3b,33,1-room apartment in Charlottenburg under 1200,"[{'parameter': 'rooms', 'raw_value': '1-room'}, {'parameter': 'district', 'raw_value': 'Charlottenburg'}, {'parameter': 'price_euro', 'raw_value': 'under 1200'}]","listing_type: for rent
+property_type: apartment
+district: Charlottenburg
+price_euro: under 1200 euros","[{'parameter': 'property_type', 'raw_value': 'apartment'}, {'parameter': 'district', 'raw_value': 'Charlottenburg'}, {'parameter': 'price_euro', 'raw_value': 'under 1200 euros'}]","[{'parameter': 'listing_type', 'raw_value': 'for rent'}]",long_term
+extraction,extraction_v2_strict,extraction,qwen2.5:3b,34,Looking for something in Pankow with good public transport connection,"[{'parameter': 'district', 'raw_value': 'Pankow'}, {'parameter': 'near_public_transport', 'raw_value': 'good public transport connection'}]","district: Pankow
+near_public_transport: with good public transport connection","[{'parameter': 'district', 'raw_value': 'Pankow'}, {'parameter': 'near_public_transport', 'raw_value': 'with good public transport connection'}]",[],long_term
+extraction,extraction_v2_strict,extraction,qwen2.5:3b,35,"4 rooms, must have balcony, max 2500 euros","[{'parameter': 'rooms', 'raw_value': '4 rooms'}, {'parameter': 'balcony', 'raw_value': 'must have balcony'}, {'parameter': 'price_euro', 'raw_value': 'max 2500 euros'}]","rooms: 4 rooms
+balcony: must have balcony
+price_euro: max 2500 euros","[{'parameter': 'rooms', 'raw_value': '4 rooms'}, {'parameter': 'balcony', 'raw_value': 'must have balcony'}, {'parameter': 'price_euro', 'raw_value': 'max 2500 euros'}]",[],long_term
+extraction,extraction_v2_strict,extraction,qwen2.5:3b,36,Apartment in Tempelhof-Schöneberg without balcony,"[{'parameter': 'district', 'raw_value': 'Tempelhof-Schöneberg'}, {'parameter': 'balcony', 'raw_value': 'without balcony'}]","property_type: Apartment
+district: Tempelhof-Schöneberg
+balcony: without balcony","[{'parameter': 'property_type', 'raw_value': 'Apartment'}, {'parameter': 'district', 'raw_value': 'Tempelhof-Schöneberg'}, {'parameter': 'balcony', 'raw_value': 'without balcony'}]",[],long_term
+extraction,extraction_v2_strict,extraction,qwen2.5:3b,37,"Small studio, budget 700 euros","[{'parameter': 'rooms', 'raw_value': 'studio'}, {'parameter': 'property_type', 'raw_value': 'studio'}, {'parameter': 'price_euro', 'raw_value': 'budget 700 euros'}]",price_euro: budget 700 euros,"[{'parameter': 'price_euro', 'raw_value': 'budget 700 euros'}]",[],long_term
+extraction,extraction_v2_strict,extraction,qwen2.5:3b,38,"3-bedroom in Kreuzberg, minimum 65 square meters","[{'parameter': 'rooms', 'raw_value': '3-bedroom'}, {'parameter': 'district', 'raw_value': 'Kreuzberg'}, {'parameter': 'surface_m2', 'raw_value': 'minimum 65 square meters'}]","rooms: 3-bedroom
+district: Kreuzberg
+surface_m2: minimum 65 square meters","[{'parameter': 'rooms', 'raw_value': '3-bedroom'}, {'parameter': 'district', 'raw_value': 'Kreuzberg'}, {'parameter': 'surface_m2', 'raw_value': 'minimum 65 square meters'}]",[],long_term
+extraction,extraction_v2_strict,extraction,qwen2.5:3b,39,Affordable place near green spaces in Neukölln,"[{'parameter': 'price_euro', 'raw_value': 'affordable'}, {'parameter': 'near_park', 'raw_value': 'near green spaces'}, {'parameter': 'district', 'raw_value': 'Neukölln'}]","district: Neukölln
+near_park: near green spaces
+price_euro: affordable","[{'parameter': 'district', 'raw_value': 'Neukölln'}, {'parameter': 'near_park', 'raw_value': 'near green spaces'}, {'parameter': 'price_euro', 'raw_value': 'affordable'}]",[],long_term
+extraction,extraction_v2_strict,extraction,qwen2.5:3b,40,"2BR, around 1800 monthly","[{'parameter': 'rooms', 'raw_value': '2BR'}, {'parameter': 'price_euro', 'raw_value': 'around 1800 monthly'}]","property_type: 2BR
+price_euro: around 1800 monthly","[{'parameter': 'property_type', 'raw_value': '2BR'}, {'parameter': 'price_euro', 'raw_value': 'around 1800 monthly'}]",[],long_term
+extraction,extraction_v2_strict,extraction,qwen2.5:3b,41,"Spacious flat, no price limit, must be in Mitte","[{'parameter': 'district', 'raw_value': 'Mitte'}, {'parameter': 'price_euro', 'raw_value': 'no price limit'}]","property_type: flat
+district: Mitte
+price_euro: no price limit","[{'parameter': 'property_type', 'raw_value': 'flat'}, {'parameter': 'district', 'raw_value': 'Mitte'}, {'parameter': 'price_euro', 'raw_value': 'no price limit'}]",[],long_term
+extraction,extraction_v2_strict,extraction,qwen2.5:3b,42,"Apartment less than 50 sqm, cheap","[{'parameter': 'surface_m2', 'raw_value': 'less than 50 sqm'}, {'parameter': 'price_euro', 'raw_value': 'cheap'}]","surface_m2: less than 50 sqm
+price_euro: cheap","[{'parameter': 'surface_m2', 'raw_value': 'less than 50 sqm'}, {'parameter': 'price_euro', 'raw_value': 'cheap'}]",[],long_term
+extraction,extraction_v2_strict,extraction,qwen2.5:3b,43,I need 60-80 square meters with balcony,"[{'parameter': 'surface_m2', 'raw_value': '60-80 square meters'}, {'parameter': 'balcony', 'raw_value': 'with balcony'}]","surface_m2: at least 60 square meters and less than 80 square meters
+balcony: with balcony","[{'parameter': 'surface_m2', 'raw_value': 'at least 60 square meters and less than 80 square meters'}, {'parameter': 'balcony', 'raw_value': 'with balcony'}]",[],long_term
+extraction,extraction_v2_strict,extraction,qwen2.5:3b,44,Looking for WG room in Friedrichshain under 600,"[{'parameter': 'property_type', 'raw_value': 'WG'}, {'parameter': 'district', 'raw_value': 'Friedrichshain'}, {'parameter': 'price_euro', 'raw_value': 'under 600'}]","listing_type: WG room
+district: Friedrichshain
+price_euro: under 600","[{'parameter': 'district', 'raw_value': 'Friedrichshain'}, {'parameter': 'price_euro', 'raw_value': 'under 600'}]","[{'parameter': 'listing_type', 'raw_value': 'WG room'}]",long_term
+extraction,extraction_v2_strict,extraction,qwen2.5:3b,45,Big apartment over 100 square meters in Prenzlauer Berg,"[{'parameter': 'district', 'raw_value': 'Prenzlauer Berg'}, {'parameter': 'surface_m2', 'raw_value': 'over 100 square meters'}]","surface_m2: over 100 square meters
+neighborhood: Prenzlauer Berg","[{'parameter': 'surface_m2', 'raw_value': 'over 100 square meters'}, {'parameter': 'neighborhood', 'raw_value': 'Prenzlauer Berg'}]",[],long_term
+extraction,extraction_v2_strict,extraction,qwen2.5:3b,46,"New-build 2-room apartment in 10437 Prenzlauer Berg on the 4th floor, first tenant, with balcony, near a supermarket and pharmacy","[{'parameter': 'rooms', 'raw_value': '2-room'}, {'parameter': 'postal_code', 'raw_value': '10437'}, {'parameter': 'district', 'raw_value': 'Prenzlauer Berg'}, {'parameter': 'floor', 'raw_value': '4th floor'}, {'parameter': 'first_tenant', 'raw_value': 'first tenant'}, {'parameter': 'balcony', 'raw_value': 'with balcony'}, {'parameter': 'near_supermarket', 'raw_value': 'near a supermarket'}, {'parameter': 'near_pharmacy', 'raw_value': 'near a pharmacy'}]","listing_type: New-build
+property_type: apartment
+district: Prenzlauer Berg
+floor: 4th floor
+st_property_type: apartment
+st_room_type: room
+accommodates: none
+balcony: with balcony
+near_supermarket: near a supermarket
+near_pharmacy: near pharmacy","[{'parameter': 'property_type', 'raw_value': 'apartment'}, {'parameter': 'district', 'raw_value': 'Prenzlauer Berg'}, {'parameter': 'floor', 'raw_value': '4th floor'}, {'parameter': 'st_property_type', 'raw_value': 'apartment'}, {'parameter': 'st_room_type', 'raw_value': 'room'}, {'parameter': 'accommodates', 'raw_value': 'none'}, {'parameter': 'balcony', 'raw_value': 'with balcony'}, {'parameter': 'near_supermarket', 'raw_value': 'near a supermarket'}, {'parameter': 'near_pharmacy', 'raw_value': 'near pharmacy'}]","[{'parameter': 'listing_type', 'raw_value': 'New-build'}]",long_term
+extraction,extraction_v2_strict,extraction,qwen2.5:3b,47,"Family apartment in Wedding, at least 85 square meters, near kindergarten, school and playground, max 2000 euros","[{'parameter': 'district', 'raw_value': 'Wedding'}, {'parameter': 'surface_m2', 'raw_value': 'at least 85 square meters'}, {'parameter': 'near_kindergarten', 'raw_value': 'near kindergarten'}, {'parameter': 'near_school', 'raw_value': 'near school'}, {'parameter': 'near_playground', 'raw_value': 'near playground'}, {'parameter': 'price_euro', 'raw_value': 'max 2000 euros'}]","surface_m2: at least 85 square meters
+district: Wedding
+near_kindergarten: near kindergarten
+near_school: near school
+near_playground: near playground
+price_euro: max 2000 euros","[{'parameter': 'surface_m2', 'raw_value': 'at least 85 square meters'}, {'parameter': 'district', 'raw_value': 'Wedding'}, {'parameter': 'near_kindergarten', 'raw_value': 'near kindergarten'}, {'parameter': 'near_school', 'raw_value': 'near school'}, {'parameter': 'near_playground', 'raw_value': 'near playground'}, {'parameter': 'price_euro', 'raw_value': 'max 2000 euros'}]",[],long_term
+extraction,extraction_v2_strict,extraction,qwen2.5:3b,48,"Gym lover flat in Friedrichshain, close to gym, hospital and public transport, 3 rooms, over 70 square meters","[{'parameter': 'district', 'raw_value': 'Friedrichshain'}, {'parameter': 'rooms', 'raw_value': '3 rooms'}, {'parameter': 'surface_m2', 'raw_value': 'over 70 square meters'}, {'parameter': 'near_gym', 'raw_value': 'close to gym'}, {'parameter': 'near_hospital', 'raw_value': 'close to hospital'}, {'parameter': 'near_public_transport', 'raw_value': 'close to public transport'}]","listing_type: Gym lover flat
+district: Friedrichshain
+near_gym: close to gym
+near_hospital: hospital
+near_public_transport: public transport
+rooms: 3 rooms
+surface_m2: over 70 square meters","[{'parameter': 'district', 'raw_value': 'Friedrichshain'}, {'parameter': 'near_gym', 'raw_value': 'close to gym'}, {'parameter': 'near_hospital', 'raw_value': 'hospital'}, {'parameter': 'near_public_transport', 'raw_value': 'public transport'}, {'parameter': 'rooms', 'raw_value': '3 rooms'}, {'parameter': 'surface_m2', 'raw_value': 'over 70 square meters'}]","[{'parameter': 'listing_type', 'raw_value': 'Gym lover flat'}]",long_term
+extraction,extraction_v2_strict,extraction,qwen2.5:3b,49,"Short-term entire apartment in Kreuzberg for 2 people, 3-5 nights, around 120 euros per night, with balcony","[{'parameter': 'district', 'raw_value': 'Kreuzberg'}, {'parameter': 'st_property_type', 'raw_value': 'entire apartment'}, {'parameter': 'accommodates', 'raw_value': '2 people'}, {'parameter': 'minimum_nights', 'raw_value': '3 nights'}, {'parameter': 'maximum_nights', 'raw_value': '5 nights'}, {'parameter': 'nightly_price', 'raw_value': 'around 120 euros per night'}, {'parameter': 'balcony', 'raw_value': 'with balcony'}]","listing_type: short_term
+property_type: apartment
+accommodates: 2 people
+minimum_nights: 3-5 nights
+nightly_price: around 120 euros per night
+balcony: with balcony","[{'parameter': 'property_type', 'raw_value': 'apartment'}, {'parameter': 'accommodates', 'raw_value': '2 people'}, {'parameter': 'minimum_nights', 'raw_value': '3-5 nights'}, {'parameter': 'nightly_price', 'raw_value': 'around 120 euros per night'}, {'parameter': 'balcony', 'raw_value': 'with balcony'}]","[{'parameter': 'listing_type', 'raw_value': 'short_term'}]",short_term
+extraction,extraction_v2_strict,extraction,qwen2.5:3b,50,"Airbnb-style private room in Neukölln for 1 person, at least 2 nights, max 60 euros per night, shared bathroom, near U-Bahn","[{'parameter': 'district', 'raw_value': 'Neukölln'}, {'parameter': 'st_property_type', 'raw_value': 'private room'}, {'parameter': 'accommodates', 'raw_value': '1 person'}, {'parameter': 'minimum_nights', 'raw_value': 'at least 2 nights'}, {'parameter': 'nightly_price', 'raw_value': 'max 60 euros per night'}, {'parameter': 'st_bathrooms', 'raw_value': 'shared bathroom'}, {'parameter': 'near_public_transport', 'raw_value': 'near U-Bahn'}]","listing_type: Airbnb-style private room
+district: Neukölln
+accommodates: 1 person
+minimum_nights: at least 2 nights
+nightly_price: max 60 euros per night
+st_bedrooms: shared
+near_public_transport: near U-Bahn","[{'parameter': 'district', 'raw_value': 'Neukölln'}, {'parameter': 'accommodates', 'raw_value': '1 person'}, {'parameter': 'minimum_nights', 'raw_value': 'at least 2 nights'}, {'parameter': 'nightly_price', 'raw_value': 'max 60 euros per night'}, {'parameter': 'st_bedrooms', 'raw_value': 'shared'}, {'parameter': 'near_public_transport', 'raw_value': 'near U-Bahn'}]","[{'parameter': 'listing_type', 'raw_value': 'Airbnb-style private room'}]",short_term
+extraction,extraction_v2_strict,extraction,qwen2.5:3b,51,"Family holiday home in Pankow with 3 bedrooms and 2 bathrooms, garden near a park and pool, up to 6 guests, 5-7 nights, nightly budget up to 200 euros","[{'parameter': 'district', 'raw_value': 'Pankow'}, {'parameter': 'st_property_type', 'raw_value': 'holiday home'}, {'parameter': 'st_bedrooms', 'raw_value': '3 bedrooms'}, {'parameter': 'st_bathrooms', 'raw_value': '2 bathrooms'}, {'parameter': 'near_park', 'raw_value': 'near a park'}, {'parameter': 'near_pool', 'raw_value': 'near pool'}, {'parameter': 'accommodates', 'raw_value': 'up to 6 guests'}, {'parameter': 'minimum_nights', 'raw_value': '5 nights'}, {'parameter': 'maximum_nights', 'raw_value': '7 nights'}, {'parameter': 'nightly_price', 'raw_value': 'nightly budget up to 200 euros'}]","property_type: family holiday home
+district: Pankow
+st_bedrooms: 3 bedrooms
+st_bathrooms: 2 bathrooms
+near_park: near a park
+near_pool: near pool
+maximum_nights: up to 6 guests
+minimum_nights: 5-7 nights
+nightly_price: nightly budget up to 200 euros","[{'parameter': 'property_type', 'raw_value': 'family holiday home'}, {'parameter': 'district', 'raw_value': 'Pankow'}, {'parameter': 'st_bedrooms', 'raw_value': '3 bedrooms'}, {'parameter': 'st_bathrooms', 'raw_value': '2 bathrooms'}, {'parameter': 'near_park', 'raw_value': 'near a park'}, {'parameter': 'near_pool', 'raw_value': 'near pool'}, {'parameter': 'maximum_nights', 'raw_value': 'up to 6 guests'}, {'parameter': 'minimum_nights', 'raw_value': '5-7 nights'}, {'parameter': 'nightly_price', 'raw_value': 'nightly budget up to 200 euros'}]",[],short_term
+extraction,extraction_v3_fewshot_heavy,extraction,qwen2.5:3b,0,"I'm looking for a place in Neukölln, close to a park, under 1500 euros","[{'parameter': 'district', 'raw_value': 'Neukölln'}, {'parameter': 'near_park', 'raw_value': 'close to a park'}, {'parameter': 'price_euro', 'raw_value': 'under 1500 euros'}]","district: Neukölln
+near_park: close to a park
+price_euro: under 1500 euros","[{'parameter': 'district', 'raw_value': 'Neukölln'}, {'parameter': 'near_park', 'raw_value': 'close to a park'}, {'parameter': 'price_euro', 'raw_value': 'under 1500 euros'}]",[],long_term
+extraction,extraction_v3_fewshot_heavy,extraction,qwen2.5:3b,1,"Affordable studio apartment, maximum 900 per month","[{'parameter': 'rooms', 'raw_value': 'studio'}, {'parameter': 'property_type', 'raw_value': 'studio'}, {'parameter': 'price_euro', 'raw_value': 'maximum 900 per month'}]","property_type: studio
+price_euro: affordable, max 900 euros","[{'parameter': 'property_type', 'raw_value': 'studio'}, {'parameter': 'price_euro', 'raw_value': 'affordable, max 900 euros'}]",[],long_term
+extraction,extraction_v3_fewshot_heavy,extraction,qwen2.5:3b,2,2 bedroom flat in Friedrichshain with balcony,"[{'parameter': 'rooms', 'raw_value': '2 bedroom'}, {'parameter': 'district', 'raw_value': 'Friedrichshain'}, {'parameter': 'balcony', 'raw_value': 'with balcony'}]","property_type: apartment
+st_property_type: flat
+bedrooms: 2 bedroom
+floor: none
+balcony: balcony","[{'parameter': 'property_type', 'raw_value': 'apartment'}, {'parameter': 'st_property_type', 'raw_value': 'flat'}, {'parameter': 'floor', 'raw_value': 'none'}, {'parameter': 'balcony', 'raw_value': 'balcony'}]","[{'parameter': 'bedrooms', 'raw_value': '2 bedroom'}]",long_term
+extraction,extraction_v3_fewshot_heavy,extraction,qwen2.5:3b,3,Large apartment at least 80 square meters,"[{'parameter': 'surface_m2', 'raw_value': 'at least 80 square meters'}]",surface_m2: at least 80 square meters,"[{'parameter': 'surface_m2', 'raw_value': 'at least 80 square meters'}]",[],long_term
+extraction,extraction_v3_fewshot_heavy,extraction,qwen2.5:3b,4,"3BR in Mitte, budget between 1500 and 2000","[{'parameter': 'rooms', 'raw_value': '3BR'}, {'parameter': 'district', 'raw_value': 'Mitte'}, {'parameter': 'price_euro', 'raw_value': 'budget between 1500 and 2000'}]","property_type: apartment
+st_property_type: holiday home
+district: Mitte
+price_euro: budget between 1500 and 2000","[{'parameter': 'property_type', 'raw_value': 'apartment'}, {'parameter': 'st_property_type', 'raw_value': 'holiday home'}, {'parameter': 'district', 'raw_value': 'Mitte'}, {'parameter': 'price_euro', 'raw_value': 'budget between 1500 and 2000'}]",[],long_term
+extraction,extraction_v3_fewshot_heavy,extraction,qwen2.5:3b,5,"Spacious place with balcony, at least 70 sqm","[{'parameter': 'surface_m2', 'raw_value': 'at least 70 sqm'}, {'parameter': 'balcony', 'raw_value': 'with balcony'}]","surface_m2: spacious, at least 70 sqm
+balcony: balcony","[{'parameter': 'surface_m2', 'raw_value': 'spacious, at least 70 sqm'}, {'parameter': 'balcony', 'raw_value': 'balcony'}]",[],long_term
+extraction,extraction_v3_fewshot_heavy,extraction,qwen2.5:3b,6,Cheap apartment near public transport,"[{'parameter': 'price_euro', 'raw_value': 'cheap'}, {'parameter': 'near_public_transport', 'raw_value': 'near public transport'}]","near_public_transport: near public transport
+price_euro: cheap","[{'parameter': 'near_public_transport', 'raw_value': 'near public transport'}, {'parameter': 'price_euro', 'raw_value': 'cheap'}]",[],long_term
+extraction,extraction_v3_fewshot_heavy,extraction,qwen2.5:3b,7,1-room apartment in Charlottenburg under 1200,"[{'parameter': 'rooms', 'raw_value': '1-room'}, {'parameter': 'district', 'raw_value': 'Charlottenburg'}, {'parameter': 'price_euro', 'raw_value': 'under 1200'}]","property_type: studio
+st_property_type: studio
+rooms: 1-room
+district: Charlottenburg
+price_euro: under 1200","[{'parameter': 'property_type', 'raw_value': 'studio'}, {'parameter': 'st_property_type', 'raw_value': 'studio'}, {'parameter': 'rooms', 'raw_value': '1-room'}, {'parameter': 'district', 'raw_value': 'Charlottenburg'}, {'parameter': 'price_euro', 'raw_value': 'under 1200'}]",[],long_term
+extraction,extraction_v3_fewshot_heavy,extraction,qwen2.5:3b,8,Looking for something in Pankow with good public transport connection,"[{'parameter': 'district', 'raw_value': 'Pankow'}, {'parameter': 'near_public_transport', 'raw_value': 'good public transport connection'}]",near_public_transport: with good public transport connection,"[{'parameter': 'near_public_transport', 'raw_value': 'with good public transport connection'}]",[],long_term
+extraction,extraction_v3_fewshot_heavy,extraction,qwen2.5:3b,9,"4 rooms, must have balcony, max 2500 euros","[{'parameter': 'rooms', 'raw_value': '4 rooms'}, {'parameter': 'balcony', 'raw_value': 'must have balcony'}, {'parameter': 'price_euro', 'raw_value': 'max 2500 euros'}]","accommodates: 4 rooms
+balcony: yes
+maximum_nights: max 2500 euros","[{'parameter': 'accommodates', 'raw_value': '4 rooms'}, {'parameter': 'balcony', 'raw_value': 'yes'}, {'parameter': 'maximum_nights', 'raw_value': 'max 2500 euros'}]",[],long_term
+extraction,extraction_v3_fewshot_heavy,extraction,qwen2.5:3b,10,Apartment in Tempelhof-Schöneberg without balcony,"[{'parameter': 'district', 'raw_value': 'Tempelhof-Schöneberg'}, {'parameter': 'balcony', 'raw_value': 'without balcony'}]","property_type: apartment
+floor: none
+balcony: none
+district: Tempelhofer Schanze
+near_doctor: none
+near_gym: none
+near_hospital: none
+near_kindergarten: none
+near_park: none
+near_pharmacy: none
+near_playground: none
+near_pool: none
+near_school: none
+near_supermarket: none","[{'parameter': 'property_type', 'raw_value': 'apartment'}, {'parameter': 'floor', 'raw_value': 'none'}, {'parameter': 'balcony', 'raw_value': 'none'}, {'parameter': 'district', 'raw_value': 'Tempelhofer Schanze'}, {'parameter': 'near_doctor', 'raw_value': 'none'}, {'parameter': 'near_gym', 'raw_value': 'none'}, {'parameter': 'near_hospital', 'raw_value': 'none'}, {'parameter': 'near_kindergarten', 'raw_value': 'none'}, {'parameter': 'near_park', 'raw_value': 'none'}, {'parameter': 'near_pharmacy', 'raw_value': 'none'}, {'parameter': 'near_playground', 'raw_value': 'none'}, {'parameter': 'near_pool', 'raw_value': 'none'}, {'parameter': 'near_school', 'raw_value': 'none'}, {'parameter': 'near_supermarket', 'raw_value': 'none'}]",[],long_term
+extraction,extraction_v3_fewshot_heavy,extraction,qwen2.5:3b,11,"Small studio, budget 700 euros","[{'parameter': 'rooms', 'raw_value': 'studio'}, {'parameter': 'property_type', 'raw_value': 'studio'}, {'parameter': 'price_euro', 'raw_value': 'budget 700 euros'}]","property_type: studio
+price_euro: budget 700 euros","[{'parameter': 'property_type', 'raw_value': 'studio'}, {'parameter': 'price_euro', 'raw_value': 'budget 700 euros'}]",[],long_term
+extraction,extraction_v3_fewshot_heavy,extraction,qwen2.5:3b,12,"3-bedroom in Kreuzberg, minimum 65 square meters","[{'parameter': 'rooms', 'raw_value': '3-bedroom'}, {'parameter': 'district', 'raw_value': 'Kreuzberg'}, {'parameter': 'surface_m2', 'raw_value': 'minimum 65 square meters'}]","st_property_type: apartment
+st_bedrooms: 3-bedroom
+neighborhood: Kreuzberg
+surface_m2: minimum 65 square meters","[{'parameter': 'st_property_type', 'raw_value': 'apartment'}, {'parameter': 'st_bedrooms', 'raw_value': '3-bedroom'}, {'parameter': 'neighborhood', 'raw_value': 'Kreuzberg'}, {'parameter': 'surface_m2', 'raw_value': 'minimum 65 square meters'}]",[],long_term
+extraction,extraction_v3_fewshot_heavy,extraction,qwen2.5:3b,13,Affordable place near green spaces in Neukölln,"[{'parameter': 'price_euro', 'raw_value': 'affordable'}, {'parameter': 'near_park', 'raw_value': 'near green spaces'}, {'parameter': 'district', 'raw_value': 'Neukölln'}]","near_park: near green spaces
+price_euro: affordable","[{'parameter': 'near_park', 'raw_value': 'near green spaces'}, {'parameter': 'price_euro', 'raw_value': 'affordable'}]",[],long_term
+extraction,extraction_v3_fewshot_heavy,extraction,qwen2.5:3b,14,"2BR, around 1800 monthly","[{'parameter': 'rooms', 'raw_value': '2BR'}, {'parameter': 'price_euro', 'raw_value': 'around 1800 monthly'}]","property_type: apartment
+price_euro: around 1800 monthly","[{'parameter': 'property_type', 'raw_value': 'apartment'}, {'parameter': 'price_euro', 'raw_value': 'around 1800 monthly'}]",[],long_term
+extraction,extraction_v3_fewshot_heavy,extraction,qwen2.5:3b,15,"Spacious flat, no price limit, must be in Mitte","[{'parameter': 'district', 'raw_value': 'Mitte'}, {'parameter': 'price_euro', 'raw_value': 'no price limit'}]","property_type: apartment
+district: Mitte
+price_euro: no price limit","[{'parameter': 'property_type', 'raw_value': 'apartment'}, {'parameter': 'district', 'raw_value': 'Mitte'}, {'parameter': 'price_euro', 'raw_value': 'no price limit'}]",[],long_term
+extraction,extraction_v3_fewshot_heavy,extraction,qwen2.5:3b,16,"Apartment less than 50 sqm, cheap","[{'parameter': 'surface_m2', 'raw_value': 'less than 50 sqm'}, {'parameter': 'price_euro', 'raw_value': 'cheap'}]","surface_m2: less than 50 sqm
+price_euro: cheap","[{'parameter': 'surface_m2', 'raw_value': 'less than 50 sqm'}, {'parameter': 'price_euro', 'raw_value': 'cheap'}]",[],long_term
+extraction,extraction_v3_fewshot_heavy,extraction,qwen2.5:3b,17,I need 60-80 square meters with balcony,"[{'parameter': 'surface_m2', 'raw_value': '60-80 square meters'}, {'parameter': 'balcony', 'raw_value': 'with balcony'}]","surface_m2: 60-80
+balcony: yes","[{'parameter': 'surface_m2', 'raw_value': '60-80'}, {'parameter': 'balcony', 'raw_value': 'yes'}]",[],long_term
+extraction,extraction_v3_fewshot_heavy,extraction,qwen2.5:3b,18,Looking for WG room in Friedrichshain under 600,"[{'parameter': 'property_type', 'raw_value': 'WG'}, {'parameter': 'district', 'raw_value': 'Friedrichshain'}, {'parameter': 'price_euro', 'raw_value': 'under 600'}]","property_type: WG room
+neighborhood: Friedrichshain
+price_euro: under 600","[{'parameter': 'property_type', 'raw_value': 'WG room'}, {'parameter': 'neighborhood', 'raw_value': 'Friedrichshain'}, {'parameter': 'price_euro', 'raw_value': 'under 600'}]",[],long_term
+extraction,extraction_v3_fewshot_heavy,extraction,qwen2.5:3b,19,Big apartment over 100 square meters in Prenzlauer Berg,"[{'parameter': 'district', 'raw_value': 'Prenzlauer Berg'}, {'parameter': 'surface_m2', 'raw_value': 'over 100 square meters'}]","property_type: apartment
+surface_m2: over 100 square meters
+neighborhood: Prenzlauer Berg","[{'parameter': 'property_type', 'raw_value': 'apartment'}, {'parameter': 'surface_m2', 'raw_value': 'over 100 square meters'}, {'parameter': 'neighborhood', 'raw_value': 'Prenzlauer Berg'}]",[],long_term
+extraction,extraction_v3_fewshot_heavy,extraction,qwen2.5:3b,20,"New-build 2-room apartment in 10437 Prenzlauer Berg on the 4th floor, first tenant, with balcony, near a supermarket and pharmacy","[{'parameter': 'rooms', 'raw_value': '2-room'}, {'parameter': 'postal_code', 'raw_value': '10437'}, {'parameter': 'district', 'raw_value': 'Prenzlauer Berg'}, {'parameter': 'floor', 'raw_value': '4th floor'}, {'parameter': 'first_tenant', 'raw_value': 'first tenant'}, {'parameter': 'balcony', 'raw_value': 'with balcony'}, {'parameter': 'near_supermarket', 'raw_value': 'near a supermarket'}, {'parameter': 'near_pharmacy', 'raw_value': 'near a pharmacy'}]","listing_type: New-build 2-room apartment
+floor: 4th floor
+first_tenant: first tenant
+balcony: balcony
+near_supermarket: near a supermarket
+near_pharmacy: near a pharmacy
+postal_code: 10437
+neighborhood: Prenzlauer Berg","[{'parameter': 'floor', 'raw_value': '4th floor'}, {'parameter': 'first_tenant', 'raw_value': 'first tenant'}, {'parameter': 'balcony', 'raw_value': 'balcony'}, {'parameter': 'near_supermarket', 'raw_value': 'near a supermarket'}, {'parameter': 'near_pharmacy', 'raw_value': 'near a pharmacy'}, {'parameter': 'postal_code', 'raw_value': '10437'}, {'parameter': 'neighborhood', 'raw_value': 'Prenzlauer Berg'}]","[{'parameter': 'listing_type', 'raw_value': 'New-build 2-room apartment'}]",long_term
+extraction,extraction_v3_fewshot_heavy,extraction,qwen2.5:3b,21,"Family apartment in Wedding, at least 85 square meters, near kindergarten, school and playground, max 2000 euros","[{'parameter': 'district', 'raw_value': 'Wedding'}, {'parameter': 'surface_m2', 'raw_value': 'at least 85 square meters'}, {'parameter': 'near_kindergarten', 'raw_value': 'near kindergarten'}, {'parameter': 'near_school', 'raw_value': 'near school'}, {'parameter': 'near_playground', 'raw_value': 'near playground'}, {'parameter': 'price_euro', 'raw_value': 'max 2000 euros'}]","property_type: family apartment
+neighborhood: Wedding
+near_kindergarten: near kindergarten
+near_school: near school
+near_playground: near playground
+price_euro: max 2000 euros
+surface_m2: at least 85 square meters","[{'parameter': 'property_type', 'raw_value': 'family apartment'}, {'parameter': 'neighborhood', 'raw_value': 'Wedding'}, {'parameter': 'near_kindergarten', 'raw_value': 'near kindergarten'}, {'parameter': 'near_school', 'raw_value': 'near school'}, {'parameter': 'near_playground', 'raw_value': 'near playground'}, {'parameter': 'price_euro', 'raw_value': 'max 2000 euros'}, {'parameter': 'surface_m2', 'raw_value': 'at least 85 square meters'}]",[],long_term
+extraction,extraction_v3_fewshot_heavy,extraction,qwen2.5:3b,22,"Gym lover flat in Friedrichshain, close to gym, hospital and public transport, 3 rooms, over 70 square meters","[{'parameter': 'district', 'raw_value': 'Friedrichshain'}, {'parameter': 'rooms', 'raw_value': '3 rooms'}, {'parameter': 'surface_m2', 'raw_value': 'over 70 square meters'}, {'parameter': 'near_gym', 'raw_value': 'close to gym'}, {'parameter': 'near_hospital', 'raw_value': 'close to hospital'}, {'parameter': 'near_public_transport', 'raw_value': 'close to public transport'}]","property_type: flat
+district: Friedrichshain
+near_gym: close to gym
+near_hospital: near hospital
+near_public_transport: close to public transport
+rooms: 3 rooms
+surface_m2: over 70 square meters","[{'parameter': 'property_type', 'raw_value': 'flat'}, {'parameter': 'district', 'raw_value': 'Friedrichshain'}, {'parameter': 'near_gym', 'raw_value': 'close to gym'}, {'parameter': 'near_hospital', 'raw_value': 'near hospital'}, {'parameter': 'near_public_transport', 'raw_value': 'close to public transport'}, {'parameter': 'rooms', 'raw_value': '3 rooms'}, {'parameter': 'surface_m2', 'raw_value': 'over 70 square meters'}]",[],long_term
+extraction,extraction_v3_fewshot_heavy,extraction,qwen2.5:3b,23,"Short-term entire apartment in Kreuzberg for 2 people, 3-5 nights, around 120 euros per night, with balcony","[{'parameter': 'district', 'raw_value': 'Kreuzberg'}, {'parameter': 'st_property_type', 'raw_value': 'entire apartment'}, {'parameter': 'accommodates', 'raw_value': '2 people'}, {'parameter': 'minimum_nights', 'raw_value': '3 nights'}, {'parameter': 'maximum_nights', 'raw_value': '5 nights'}, {'parameter': 'nightly_price', 'raw_value': 'around 120 euros per night'}, {'parameter': 'balcony', 'raw_value': 'with balcony'}]","accommodates: 2 people
+floor: none
+district: Kreuzberg
+first_tenant: none
+near_doctor: none
+near_gym: none
+near_hospital: none
+near_kindergarten: none
+near_park: none
+near_pharmacy: none
+near_playground: none
+near_pool: none
+near_public_transport: none
+near_school: none
+near_supermarket: none
+neighborhood: Kreuzberg
+nightly_price: around 120 euros per night
+property_type: apartment
+st_property_type: apartment
+st_room_type: entire
+surface_m2: none
+balcony: balcony","[{'parameter': 'accommodates', 'raw_value': '2 people'}, {'parameter': 'floor', 'raw_value': 'none'}, {'parameter': 'district', 'raw_value': 'Kreuzberg'}, {'parameter': 'first_tenant', 'raw_value': 'none'}, {'parameter': 'near_doctor', 'raw_value': 'none'}, {'parameter': 'near_gym', 'raw_value': 'none'}, {'parameter': 'near_hospital', 'raw_value': 'none'}, {'parameter': 'near_kindergarten', 'raw_value': 'none'}, {'parameter': 'near_park', 'raw_value': 'none'}, {'parameter': 'near_pharmacy', 'raw_value': 'none'}, {'parameter': 'near_playground', 'raw_value': 'none'}, {'parameter': 'near_pool', 'raw_value': 'none'}, {'parameter': 'near_public_transport', 'raw_value': 'none'}, {'parameter': 'near_school', 'raw_value': 'none'}, {'parameter': 'near_supermarket', 'raw_value': 'none'}, {'parameter': 'neighborhood', 'raw_value': 'Kreuzberg'}, {'parameter': 'nightly_price', 'raw_value': 'around 120 euros per night'}, {'parameter': 'property_type', 'raw_value': 'apartment'}, {'parameter': 'st_property_type', 'raw_value': 'apartment'}, {'parameter': 'st_room_type', 'raw_value': 'entire'}, {'parameter': 'surface_m2', 'raw_value': 'none'}, {'parameter': 'balcony', 'raw_value': 'balcony'}]",[],short_term
+extraction,extraction_v3_fewshot_heavy,extraction,qwen2.5:3b,24,"Airbnb-style private room in Neukölln for 1 person, at least 2 nights, max 60 euros per night, shared bathroom, near U-Bahn","[{'parameter': 'district', 'raw_value': 'Neukölln'}, {'parameter': 'st_property_type', 'raw_value': 'private room'}, {'parameter': 'accommodates', 'raw_value': '1 person'}, {'parameter': 'minimum_nights', 'raw_value': 'at least 2 nights'}, {'parameter': 'nightly_price', 'raw_value': 'max 60 euros per night'}, {'parameter': 'st_bathrooms', 'raw_value': 'shared bathroom'}, {'parameter': 'near_public_transport', 'raw_value': 'near U-Bahn'}]","accommodates: 1 person
+district: Neukölln
+near_public_transport: near U-Bahn
+st_bedrooms: shared bathroom
+nightly_price: max 60 euros per night
+st_bathrooms: shared bathroom
+st_room_type: private room
+st_property_type: apartment","[{'parameter': 'accommodates', 'raw_value': '1 person'}, {'parameter': 'district', 'raw_value': 'Neukölln'}, {'parameter': 'near_public_transport', 'raw_value': 'near U-Bahn'}, {'parameter': 'st_bedrooms', 'raw_value': 'shared bathroom'}, {'parameter': 'nightly_price', 'raw_value': 'max 60 euros per night'}, {'parameter': 'st_bathrooms', 'raw_value': 'shared bathroom'}, {'parameter': 'st_room_type', 'raw_value': 'private room'}, {'parameter': 'st_property_type', 'raw_value': 'apartment'}]",[],short_term
+extraction,extraction_v3_fewshot_heavy,extraction,qwen2.5:3b,25,"Family holiday home in Pankow with 3 bedrooms and 2 bathrooms, garden near a park and pool, up to 6 guests, 5-7 nights, nightly budget up to 200 euros","[{'parameter': 'district', 'raw_value': 'Pankow'}, {'parameter': 'st_property_type', 'raw_value': 'holiday home'}, {'parameter': 'st_bedrooms', 'raw_value': '3 bedrooms'}, {'parameter': 'st_bathrooms', 'raw_value': '2 bathrooms'}, {'parameter': 'near_park', 'raw_value': 'near a park'}, {'parameter': 'near_pool', 'raw_value': 'near pool'}, {'parameter': 'accommodates', 'raw_value': 'up to 6 guests'}, {'parameter': 'minimum_nights', 'raw_value': '5 nights'}, {'parameter': 'maximum_nights', 'raw_value': '7 nights'}, {'parameter': 'nightly_price', 'raw_value': 'nightly budget up to 200 euros'}]","property_type: family holiday home
+st_bedrooms: 3 bedrooms
+st_bathrooms: 2 bathrooms
+near_park: near a park
+near_pool: near pool
+accommodates: up to 6 guests
+minimum_nights: 5-7 nights
+nightly_price: up to 200 euros","[{'parameter': 'property_type', 'raw_value': 'family holiday home'}, {'parameter': 'st_bedrooms', 'raw_value': '3 bedrooms'}, {'parameter': 'st_bathrooms', 'raw_value': '2 bathrooms'}, {'parameter': 'near_park', 'raw_value': 'near a park'}, {'parameter': 'near_pool', 'raw_value': 'near pool'}, {'parameter': 'accommodates', 'raw_value': 'up to 6 guests'}, {'parameter': 'minimum_nights', 'raw_value': '5-7 nights'}, {'parameter': 'nightly_price', 'raw_value': 'up to 200 euros'}]",[],short_term
+extraction,extraction_v3_fewshot_heavy,extraction,qwen2.5:3b,26,"I'm looking for a place in Neukölln, close to a park, under 1500 euros","[{'parameter': 'district', 'raw_value': 'Neukölln'}, {'parameter': 'near_park', 'raw_value': 'close to a park'}, {'parameter': 'price_euro', 'raw_value': 'under 1500 euros'}]","district: Neukölln
+near_park: close to a park
+price_euro: under 1500 euros","[{'parameter': 'district', 'raw_value': 'Neukölln'}, {'parameter': 'near_park', 'raw_value': 'close to a park'}, {'parameter': 'price_euro', 'raw_value': 'under 1500 euros'}]",[],long_term
+extraction,extraction_v3_fewshot_heavy,extraction,qwen2.5:3b,27,"Affordable studio apartment, maximum 900 per month","[{'parameter': 'rooms', 'raw_value': 'studio'}, {'parameter': 'property_type', 'raw_value': 'studio'}, {'parameter': 'price_euro', 'raw_value': 'maximum 900 per month'}]","property_type: studio
+price_euro: affordable, max 900 euros","[{'parameter': 'property_type', 'raw_value': 'studio'}, {'parameter': 'price_euro', 'raw_value': 'affordable, max 900 euros'}]",[],long_term
+extraction,extraction_v3_fewshot_heavy,extraction,qwen2.5:3b,28,2 bedroom flat in Friedrichshain with balcony,"[{'parameter': 'rooms', 'raw_value': '2 bedroom'}, {'parameter': 'district', 'raw_value': 'Friedrichshain'}, {'parameter': 'balcony', 'raw_value': 'with balcony'}]","property_type: apartment
+st_property_type: flat
+bedrooms: 2 bedroom
+floor: none
+balcony: balcony","[{'parameter': 'property_type', 'raw_value': 'apartment'}, {'parameter': 'st_property_type', 'raw_value': 'flat'}, {'parameter': 'floor', 'raw_value': 'none'}, {'parameter': 'balcony', 'raw_value': 'balcony'}]","[{'parameter': 'bedrooms', 'raw_value': '2 bedroom'}]",long_term
+extraction,extraction_v3_fewshot_heavy,extraction,qwen2.5:3b,29,Large apartment at least 80 square meters,"[{'parameter': 'surface_m2', 'raw_value': 'at least 80 square meters'}]",surface_m2: at least 80 square meters,"[{'parameter': 'surface_m2', 'raw_value': 'at least 80 square meters'}]",[],long_term
+extraction,extraction_v3_fewshot_heavy,extraction,qwen2.5:3b,30,"3BR in Mitte, budget between 1500 and 2000","[{'parameter': 'rooms', 'raw_value': '3BR'}, {'parameter': 'district', 'raw_value': 'Mitte'}, {'parameter': 'price_euro', 'raw_value': 'budget between 1500 and 2000'}]","property_type: apartment
+st_property_type: holiday home
+district: Mitte
+price_euro: budget between 1500 and 2000","[{'parameter': 'property_type', 'raw_value': 'apartment'}, {'parameter': 'st_property_type', 'raw_value': 'holiday home'}, {'parameter': 'district', 'raw_value': 'Mitte'}, {'parameter': 'price_euro', 'raw_value': 'budget between 1500 and 2000'}]",[],long_term
+extraction,extraction_v3_fewshot_heavy,extraction,qwen2.5:3b,31,"Spacious place with balcony, at least 70 sqm","[{'parameter': 'surface_m2', 'raw_value': 'at least 70 sqm'}, {'parameter': 'balcony', 'raw_value': 'with balcony'}]","surface_m2: spacious at least 70 sqm
+balcony: balcony","[{'parameter': 'surface_m2', 'raw_value': 'spacious at least 70 sqm'}, {'parameter': 'balcony', 'raw_value': 'balcony'}]",[],long_term
+extraction,extraction_v3_fewshot_heavy,extraction,qwen2.5:3b,32,Cheap apartment near public transport,"[{'parameter': 'price_euro', 'raw_value': 'cheap'}, {'parameter': 'near_public_transport', 'raw_value': 'near public transport'}]","near_public_transport: near public transport
+price_euro: cheap","[{'parameter': 'near_public_transport', 'raw_value': 'near public transport'}, {'parameter': 'price_euro', 'raw_value': 'cheap'}]",[],long_term
+extraction,extraction_v3_fewshot_heavy,extraction,qwen2.5:3b,33,1-room apartment in Charlottenburg under 1200,"[{'parameter': 'rooms', 'raw_value': '1-room'}, {'parameter': 'district', 'raw_value': 'Charlottenburg'}, {'parameter': 'price_euro', 'raw_value': 'under 1200'}]","property_type: studio
+st_property_type: studio
+rooms: 1-room
+district: Charlottenburg
+price_euro: under 1200","[{'parameter': 'property_type', 'raw_value': 'studio'}, {'parameter': 'st_property_type', 'raw_value': 'studio'}, {'parameter': 'rooms', 'raw_value': '1-room'}, {'parameter': 'district', 'raw_value': 'Charlottenburg'}, {'parameter': 'price_euro', 'raw_value': 'under 1200'}]",[],long_term
+extraction,extraction_v3_fewshot_heavy,extraction,qwen2.5:3b,34,Looking for something in Pankow with good public transport connection,"[{'parameter': 'district', 'raw_value': 'Pankow'}, {'parameter': 'near_public_transport', 'raw_value': 'good public transport connection'}]",near_public_transport: with good public transport connection,"[{'parameter': 'near_public_transport', 'raw_value': 'with good public transport connection'}]",[],long_term
+extraction,extraction_v3_fewshot_heavy,extraction,qwen2.5:3b,35,"4 rooms, must have balcony, max 2500 euros","[{'parameter': 'rooms', 'raw_value': '4 rooms'}, {'parameter': 'balcony', 'raw_value': 'must have balcony'}, {'parameter': 'price_euro', 'raw_value': 'max 2500 euros'}]","accommodates: 4 rooms
+balcony: yes
+maximum_nights: max 2500 euros","[{'parameter': 'accommodates', 'raw_value': '4 rooms'}, {'parameter': 'balcony', 'raw_value': 'yes'}, {'parameter': 'maximum_nights', 'raw_value': 'max 2500 euros'}]",[],long_term
+extraction,extraction_v3_fewshot_heavy,extraction,qwen2.5:3b,36,Apartment in Tempelhof-Schöneberg without balcony,"[{'parameter': 'district', 'raw_value': 'Tempelhof-Schöneberg'}, {'parameter': 'balcony', 'raw_value': 'without balcony'}]","property_type: apartment
+floor: none
+balcony: none
+district: Tempelhofer Schanze
+near_doctor: none
+near_gym: none
+near_hospital: none
+near_kindergarten: none
+near_park: none
+near_pharmacy: none
+near_playground: none
+near_pool: none
+near_school: none
+near_supermarket: none","[{'parameter': 'property_type', 'raw_value': 'apartment'}, {'parameter': 'floor', 'raw_value': 'none'}, {'parameter': 'balcony', 'raw_value': 'none'}, {'parameter': 'district', 'raw_value': 'Tempelhofer Schanze'}, {'parameter': 'near_doctor', 'raw_value': 'none'}, {'parameter': 'near_gym', 'raw_value': 'none'}, {'parameter': 'near_hospital', 'raw_value': 'none'}, {'parameter': 'near_kindergarten', 'raw_value': 'none'}, {'parameter': 'near_park', 'raw_value': 'none'}, {'parameter': 'near_pharmacy', 'raw_value': 'none'}, {'parameter': 'near_playground', 'raw_value': 'none'}, {'parameter': 'near_pool', 'raw_value': 'none'}, {'parameter': 'near_school', 'raw_value': 'none'}, {'parameter': 'near_supermarket', 'raw_value': 'none'}]",[],long_term
+extraction,extraction_v3_fewshot_heavy,extraction,qwen2.5:3b,37,"Small studio, budget 700 euros","[{'parameter': 'rooms', 'raw_value': 'studio'}, {'parameter': 'property_type', 'raw_value': 'studio'}, {'parameter': 'price_euro', 'raw_value': 'budget 700 euros'}]","property_type: studio
+price_euro: budget 700 euros","[{'parameter': 'property_type', 'raw_value': 'studio'}, {'parameter': 'price_euro', 'raw_value': 'budget 700 euros'}]",[],long_term
+extraction,extraction_v3_fewshot_heavy,extraction,qwen2.5:3b,38,"3-bedroom in Kreuzberg, minimum 65 square meters","[{'parameter': 'rooms', 'raw_value': '3-bedroom'}, {'parameter': 'district', 'raw_value': 'Kreuzberg'}, {'parameter': 'surface_m2', 'raw_value': 'minimum 65 square meters'}]","st_property_type: apartment
+st_bedrooms: 3-bedroom
+neighborhood: Kreuzberg
+surface_m2: minimum 65 square meters","[{'parameter': 'st_property_type', 'raw_value': 'apartment'}, {'parameter': 'st_bedrooms', 'raw_value': '3-bedroom'}, {'parameter': 'neighborhood', 'raw_value': 'Kreuzberg'}, {'parameter': 'surface_m2', 'raw_value': 'minimum 65 square meters'}]",[],long_term
+extraction,extraction_v3_fewshot_heavy,extraction,qwen2.5:3b,39,Affordable place near green spaces in Neukölln,"[{'parameter': 'price_euro', 'raw_value': 'affordable'}, {'parameter': 'near_park', 'raw_value': 'near green spaces'}, {'parameter': 'district', 'raw_value': 'Neukölln'}]","near_park: near green spaces
+price_euro: affordable","[{'parameter': 'near_park', 'raw_value': 'near green spaces'}, {'parameter': 'price_euro', 'raw_value': 'affordable'}]",[],long_term
+extraction,extraction_v3_fewshot_heavy,extraction,qwen2.5:3b,40,"2BR, around 1800 monthly","[{'parameter': 'rooms', 'raw_value': '2BR'}, {'parameter': 'price_euro', 'raw_value': 'around 1800 monthly'}]","property_type: apartment
+price_euro: around 1800 monthly","[{'parameter': 'property_type', 'raw_value': 'apartment'}, {'parameter': 'price_euro', 'raw_value': 'around 1800 monthly'}]",[],long_term
+extraction,extraction_v3_fewshot_heavy,extraction,qwen2.5:3b,41,"Spacious flat, no price limit, must be in Mitte","[{'parameter': 'district', 'raw_value': 'Mitte'}, {'parameter': 'price_euro', 'raw_value': 'no price limit'}]","property_type: apartment
+district: Mitte
+price_euro: no price limit","[{'parameter': 'property_type', 'raw_value': 'apartment'}, {'parameter': 'district', 'raw_value': 'Mitte'}, {'parameter': 'price_euro', 'raw_value': 'no price limit'}]",[],long_term
+extraction,extraction_v3_fewshot_heavy,extraction,qwen2.5:3b,42,"Apartment less than 50 sqm, cheap","[{'parameter': 'surface_m2', 'raw_value': 'less than 50 sqm'}, {'parameter': 'price_euro', 'raw_value': 'cheap'}]","surface_m2: less than 50 sqm
+price_euro: cheap","[{'parameter': 'surface_m2', 'raw_value': 'less than 50 sqm'}, {'parameter': 'price_euro', 'raw_value': 'cheap'}]",[],long_term
+extraction,extraction_v3_fewshot_heavy,extraction,qwen2.5:3b,43,I need 60-80 square meters with balcony,"[{'parameter': 'surface_m2', 'raw_value': '60-80 square meters'}, {'parameter': 'balcony', 'raw_value': 'with balcony'}]","surface_m2: 60-80
+balcony: yes","[{'parameter': 'surface_m2', 'raw_value': '60-80'}, {'parameter': 'balcony', 'raw_value': 'yes'}]",[],long_term
+extraction,extraction_v3_fewshot_heavy,extraction,qwen2.5:3b,44,Looking for WG room in Friedrichshain under 600,"[{'parameter': 'property_type', 'raw_value': 'WG'}, {'parameter': 'district', 'raw_value': 'Friedrichshain'}, {'parameter': 'price_euro', 'raw_value': 'under 600'}]","property_type: WG room
+neighborhood: Friedrichshain
+price_euro: under 600","[{'parameter': 'property_type', 'raw_value': 'WG room'}, {'parameter': 'neighborhood', 'raw_value': 'Friedrichshain'}, {'parameter': 'price_euro', 'raw_value': 'under 600'}]",[],long_term
+extraction,extraction_v3_fewshot_heavy,extraction,qwen2.5:3b,45,Big apartment over 100 square meters in Prenzlauer Berg,"[{'parameter': 'district', 'raw_value': 'Prenzlauer Berg'}, {'parameter': 'surface_m2', 'raw_value': 'over 100 square meters'}]","property_type: apartment
+surface_m2: over 100 square meters
+neighborhood: Prenzlauer Berg","[{'parameter': 'property_type', 'raw_value': 'apartment'}, {'parameter': 'surface_m2', 'raw_value': 'over 100 square meters'}, {'parameter': 'neighborhood', 'raw_value': 'Prenzlauer Berg'}]",[],long_term
+extraction,extraction_v3_fewshot_heavy,extraction,qwen2.5:3b,46,"New-build 2-room apartment in 10437 Prenzlauer Berg on the 4th floor, first tenant, with balcony, near a supermarket and pharmacy","[{'parameter': 'rooms', 'raw_value': '2-room'}, {'parameter': 'postal_code', 'raw_value': '10437'}, {'parameter': 'district', 'raw_value': 'Prenzlauer Berg'}, {'parameter': 'floor', 'raw_value': '4th floor'}, {'parameter': 'first_tenant', 'raw_value': 'first tenant'}, {'parameter': 'balcony', 'raw_value': 'with balcony'}, {'parameter': 'near_supermarket', 'raw_value': 'near a supermarket'}, {'parameter': 'near_pharmacy', 'raw_value': 'near a pharmacy'}]","listing_type: New-build 2-room apartment
+floor: 4th floor
+first_tenant: first tenant
+balcony: balcony
+near_supermarket: near a supermarket
+near_pharmacy: near a pharmacy
+postal_code: 10437
+neighborhood: Prenzlauer Berg","[{'parameter': 'floor', 'raw_value': '4th floor'}, {'parameter': 'first_tenant', 'raw_value': 'first tenant'}, {'parameter': 'balcony', 'raw_value': 'balcony'}, {'parameter': 'near_supermarket', 'raw_value': 'near a supermarket'}, {'parameter': 'near_pharmacy', 'raw_value': 'near a pharmacy'}, {'parameter': 'postal_code', 'raw_value': '10437'}, {'parameter': 'neighborhood', 'raw_value': 'Prenzlauer Berg'}]","[{'parameter': 'listing_type', 'raw_value': 'New-build 2-room apartment'}]",long_term
+extraction,extraction_v3_fewshot_heavy,extraction,qwen2.5:3b,47,"Family apartment in Wedding, at least 85 square meters, near kindergarten, school and playground, max 2000 euros","[{'parameter': 'district', 'raw_value': 'Wedding'}, {'parameter': 'surface_m2', 'raw_value': 'at least 85 square meters'}, {'parameter': 'near_kindergarten', 'raw_value': 'near kindergarten'}, {'parameter': 'near_school', 'raw_value': 'near school'}, {'parameter': 'near_playground', 'raw_value': 'near playground'}, {'parameter': 'price_euro', 'raw_value': 'max 2000 euros'}]","property_type: family apartment
+neighborhood: Wedding
+near_kindergarten: near kindergarten
+near_school: near school
+near_playground: near playground
+price_euro: max 2000 euros
+surface_m2: at least 85 square meters","[{'parameter': 'property_type', 'raw_value': 'family apartment'}, {'parameter': 'neighborhood', 'raw_value': 'Wedding'}, {'parameter': 'near_kindergarten', 'raw_value': 'near kindergarten'}, {'parameter': 'near_school', 'raw_value': 'near school'}, {'parameter': 'near_playground', 'raw_value': 'near playground'}, {'parameter': 'price_euro', 'raw_value': 'max 2000 euros'}, {'parameter': 'surface_m2', 'raw_value': 'at least 85 square meters'}]",[],long_term
+extraction,extraction_v3_fewshot_heavy,extraction,qwen2.5:3b,48,"Gym lover flat in Friedrichshain, close to gym, hospital and public transport, 3 rooms, over 70 square meters","[{'parameter': 'district', 'raw_value': 'Friedrichshain'}, {'parameter': 'rooms', 'raw_value': '3 rooms'}, {'parameter': 'surface_m2', 'raw_value': 'over 70 square meters'}, {'parameter': 'near_gym', 'raw_value': 'close to gym'}, {'parameter': 'near_hospital', 'raw_value': 'close to hospital'}, {'parameter': 'near_public_transport', 'raw_value': 'close to public transport'}]","property_type: flat
+district: Friedrichshain
+near_gym: close to gym
+near_hospital: near hospital
+near_public_transport: close to public transport
+rooms: 3 rooms
+surface_m2: over 70 square meters","[{'parameter': 'property_type', 'raw_value': 'flat'}, {'parameter': 'district', 'raw_value': 'Friedrichshain'}, {'parameter': 'near_gym', 'raw_value': 'close to gym'}, {'parameter': 'near_hospital', 'raw_value': 'near hospital'}, {'parameter': 'near_public_transport', 'raw_value': 'close to public transport'}, {'parameter': 'rooms', 'raw_value': '3 rooms'}, {'parameter': 'surface_m2', 'raw_value': 'over 70 square meters'}]",[],long_term
+extraction,extraction_v3_fewshot_heavy,extraction,qwen2.5:3b,49,"Short-term entire apartment in Kreuzberg for 2 people, 3-5 nights, around 120 euros per night, with balcony","[{'parameter': 'district', 'raw_value': 'Kreuzberg'}, {'parameter': 'st_property_type', 'raw_value': 'entire apartment'}, {'parameter': 'accommodates', 'raw_value': '2 people'}, {'parameter': 'minimum_nights', 'raw_value': '3 nights'}, {'parameter': 'maximum_nights', 'raw_value': '5 nights'}, {'parameter': 'nightly_price', 'raw_value': 'around 120 euros per night'}, {'parameter': 'balcony', 'raw_value': 'with balcony'}]","accommodates: 2 people
+floor: none
+first_tenant: none
+near_doctor: none
+near_gym: none
+near_hospital: none
+near_kindergarten: none
+near_park: none
+near_pharmacy: none
+near_playground: none
+near_pool: none
+near_public_transport: none
+near_school: none
+near_supermarket: none
+neighborhood: Kreuzberg
+nightly_price: around 120 euros per night
+property_type: apartment
+st_property_type: apartment
+surface_m2: none
+st_room_type: none
+st_bedrooms: none
+st_bathrooms: none
+st_property_type: apartment
+st_room_type: none
+st_bedrooms: none
+st_bathrooms: none
+price_euro: around 120 euros per night
+property_type: apartment
+surface_m2: none","[{'parameter': 'accommodates', 'raw_value': '2 people'}, {'parameter': 'floor', 'raw_value': 'none'}, {'parameter': 'first_tenant', 'raw_value': 'none'}, {'parameter': 'near_doctor', 'raw_value': 'none'}, {'parameter': 'near_gym', 'raw_value': 'none'}, {'parameter': 'near_hospital', 'raw_value': 'none'}, {'parameter': 'near_kindergarten', 'raw_value': 'none'}, {'parameter': 'near_park', 'raw_value': 'none'}, {'parameter': 'near_pharmacy', 'raw_value': 'none'}, {'parameter': 'near_playground', 'raw_value': 'none'}, {'parameter': 'near_pool', 'raw_value': 'none'}, {'parameter': 'near_public_transport', 'raw_value': 'none'}, {'parameter': 'near_school', 'raw_value': 'none'}, {'parameter': 'near_supermarket', 'raw_value': 'none'}, {'parameter': 'neighborhood', 'raw_value': 'Kreuzberg'}, {'parameter': 'nightly_price', 'raw_value': 'around 120 euros per night'}, {'parameter': 'property_type', 'raw_value': 'apartment'}, {'parameter': 'st_property_type', 'raw_value': 'apartment'}, {'parameter': 'surface_m2', 'raw_value': 'none'}, {'parameter': 'st_room_type', 'raw_value': 'none'}, {'parameter': 'st_bedrooms', 'raw_value': 'none'}, {'parameter': 'st_bathrooms', 'raw_value': 'none'}, {'parameter': 'st_property_type', 'raw_value': 'apartment'}, {'parameter': 'st_room_type', 'raw_value': 'none'}, {'parameter': 'st_bedrooms', 'raw_value': 'none'}, {'parameter': 'st_bathrooms', 'raw_value': 'none'}, {'parameter': 'price_euro', 'raw_value': 'around 120 euros per night'}, {'parameter': 'property_type', 'raw_value': 'apartment'}, {'parameter': 'surface_m2', 'raw_value': 'none'}]",[],short_term
+extraction,extraction_v3_fewshot_heavy,extraction,qwen2.5:3b,50,"Airbnb-style private room in Neukölln for 1 person, at least 2 nights, max 60 euros per night, shared bathroom, near U-Bahn","[{'parameter': 'district', 'raw_value': 'Neukölln'}, {'parameter': 'st_property_type', 'raw_value': 'private room'}, {'parameter': 'accommodates', 'raw_value': '1 person'}, {'parameter': 'minimum_nights', 'raw_value': 'at least 2 nights'}, {'parameter': 'nightly_price', 'raw_value': 'max 60 euros per night'}, {'parameter': 'st_bathrooms', 'raw_value': 'shared bathroom'}, {'parameter': 'near_public_transport', 'raw_value': 'near U-Bahn'}]","accommodates: 1 person
+district: Neukölln
+near_public_transport: near U-Bahn
+st_bedrooms: shared bathroom
+nightly_price: max 60 euros per night
+st_bathrooms: shared bathroom
+st_room_type: private room
+st_property_type: apartment","[{'parameter': 'accommodates', 'raw_value': '1 person'}, {'parameter': 'district', 'raw_value': 'Neukölln'}, {'parameter': 'near_public_transport', 'raw_value': 'near U-Bahn'}, {'parameter': 'st_bedrooms', 'raw_value': 'shared bathroom'}, {'parameter': 'nightly_price', 'raw_value': 'max 60 euros per night'}, {'parameter': 'st_bathrooms', 'raw_value': 'shared bathroom'}, {'parameter': 'st_room_type', 'raw_value': 'private room'}, {'parameter': 'st_property_type', 'raw_value': 'apartment'}]",[],short_term
+extraction,extraction_v3_fewshot_heavy,extraction,qwen2.5:3b,51,"Family holiday home in Pankow with 3 bedrooms and 2 bathrooms, garden near a park and pool, up to 6 guests, 5-7 nights, nightly budget up to 200 euros","[{'parameter': 'district', 'raw_value': 'Pankow'}, {'parameter': 'st_property_type', 'raw_value': 'holiday home'}, {'parameter': 'st_bedrooms', 'raw_value': '3 bedrooms'}, {'parameter': 'st_bathrooms', 'raw_value': '2 bathrooms'}, {'parameter': 'near_park', 'raw_value': 'near a park'}, {'parameter': 'near_pool', 'raw_value': 'near pool'}, {'parameter': 'accommodates', 'raw_value': 'up to 6 guests'}, {'parameter': 'minimum_nights', 'raw_value': '5 nights'}, {'parameter': 'maximum_nights', 'raw_value': '7 nights'}, {'parameter': 'nightly_price', 'raw_value': 'nightly budget up to 200 euros'}]","property_type: family holiday home
+st_bedrooms: 3 bedrooms
+st_bathrooms: 2 bathrooms
+near_park: near a park
+near_pool: near pool
+accommodates: up to 6 guests
+minimum_nights: 5-7 nights
+nightly_price: up to 200 euros","[{'parameter': 'property_type', 'raw_value': 'family holiday home'}, {'parameter': 'st_bedrooms', 'raw_value': '3 bedrooms'}, {'parameter': 'st_bathrooms', 'raw_value': '2 bathrooms'}, {'parameter': 'near_park', 'raw_value': 'near a park'}, {'parameter': 'near_pool', 'raw_value': 'near pool'}, {'parameter': 'accommodates', 'raw_value': 'up to 6 guests'}, {'parameter': 'minimum_nights', 'raw_value': '5-7 nights'}, {'parameter': 'nightly_price', 'raw_value': 'up to 200 euros'}]",[],short_term
+extraction,extraction_v4_hybrid,extraction,qwen2.5:3b,0,"I'm looking for a place in Neukölln, close to a park, under 1500 euros","[{'parameter': 'district', 'raw_value': 'Neukölln'}, {'parameter': 'near_park', 'raw_value': 'close to a park'}, {'parameter': 'price_euro', 'raw_value': 'under 1500 euros'}]","district: Neukölln
+near_park: close to a park
+price_euro: under 1500 euros","[{'parameter': 'district', 'raw_value': 'Neukölln'}, {'parameter': 'near_park', 'raw_value': 'close to a park'}, {'parameter': 'price_euro', 'raw_value': 'under 1500 euros'}]",[],long_term
+extraction,extraction_v4_hybrid,extraction,qwen2.5:3b,1,"Affordable studio apartment, maximum 900 per month","[{'parameter': 'rooms', 'raw_value': 'studio'}, {'parameter': 'property_type', 'raw_value': 'studio'}, {'parameter': 'price_euro', 'raw_value': 'maximum 900 per month'}]","property_type: studio
+price_euro: affordable, max 900 per month","[{'parameter': 'property_type', 'raw_value': 'studio'}, {'parameter': 'price_euro', 'raw_value': 'affordable, max 900 per month'}]",[],long_term
+extraction,extraction_v4_hybrid,extraction,qwen2.5:3b,2,2 bedroom flat in Friedrichshain with balcony,"[{'parameter': 'rooms', 'raw_value': '2 bedroom'}, {'parameter': 'district', 'raw_value': 'Friedrichshain'}, {'parameter': 'balcony', 'raw_value': 'with balcony'}]","property_type: 2 bedroom flat
+balcony: with balcony","[{'parameter': 'property_type', 'raw_value': '2 bedroom flat'}, {'parameter': 'balcony', 'raw_value': 'with balcony'}]",[],long_term
+extraction,extraction_v4_hybrid,extraction,qwen2.5:3b,3,Large apartment at least 80 square meters,"[{'parameter': 'surface_m2', 'raw_value': 'at least 80 square meters'}]",surface_m2: Large apartment at least 80 square meters,"[{'parameter': 'surface_m2', 'raw_value': 'Large apartment at least 80 square meters'}]",[],long_term
+extraction,extraction_v4_hybrid,extraction,qwen2.5:3b,4,"3BR in Mitte, budget between 1500 and 2000","[{'parameter': 'rooms', 'raw_value': '3BR'}, {'parameter': 'district', 'raw_value': 'Mitte'}, {'parameter': 'price_euro', 'raw_value': 'budget between 1500 and 2000'}]","property_type: 3BR
+price_euro: budget between 1500 and 2000","[{'parameter': 'property_type', 'raw_value': '3BR'}, {'parameter': 'price_euro', 'raw_value': 'budget between 1500 and 2000'}]",[],long_term
+extraction,extraction_v4_hybrid,extraction,qwen2.5:3b,5,"Spacious place with balcony, at least 70 sqm","[{'parameter': 'surface_m2', 'raw_value': 'at least 70 sqm'}, {'parameter': 'balcony', 'raw_value': 'with balcony'}]","surface_m2: 70-∞
+property_type: spacious
+balcony: balcony","[{'parameter': 'surface_m2', 'raw_value': '70-∞'}, {'parameter': 'property_type', 'raw_value': 'spacious'}, {'parameter': 'balcony', 'raw_value': 'balcony'}]",[],long_term
+extraction,extraction_v4_hybrid,extraction,qwen2.5:3b,6,Cheap apartment near public transport,"[{'parameter': 'price_euro', 'raw_value': 'cheap'}, {'parameter': 'near_public_transport', 'raw_value': 'near public transport'}]","property_type: cheap apartment
+near_public_transport: near public transport","[{'parameter': 'property_type', 'raw_value': 'cheap apartment'}, {'parameter': 'near_public_transport', 'raw_value': 'near public transport'}]",[],long_term
+extraction,extraction_v4_hybrid,extraction,qwen2.5:3b,7,1-room apartment in Charlottenburg under 1200,"[{'parameter': 'rooms', 'raw_value': '1-room'}, {'parameter': 'district', 'raw_value': 'Charlottenburg'}, {'parameter': 'price_euro', 'raw_value': 'under 1200'}]","property_type: 1-room
+district: Charlottenburg
+price_euro: under 1200","[{'parameter': 'property_type', 'raw_value': '1-room'}, {'parameter': 'district', 'raw_value': 'Charlottenburg'}, {'parameter': 'price_euro', 'raw_value': 'under 1200'}]",[],long_term
+extraction,extraction_v4_hybrid,extraction,qwen2.5:3b,8,Looking for something in Pankow with good public transport connection,"[{'parameter': 'district', 'raw_value': 'Pankow'}, {'parameter': 'near_public_transport', 'raw_value': 'good public transport connection'}]","district: Pankow
+near_public_transport: good public transport connection","[{'parameter': 'district', 'raw_value': 'Pankow'}, {'parameter': 'near_public_transport', 'raw_value': 'good public transport connection'}]",[],long_term
+extraction,extraction_v4_hybrid,extraction,qwen2.5:3b,9,"4 rooms, must have balcony, max 2500 euros","[{'parameter': 'rooms', 'raw_value': '4 rooms'}, {'parameter': 'balcony', 'raw_value': 'must have balcony'}, {'parameter': 'price_euro', 'raw_value': 'max 2500 euros'}]","rooms: 4 rooms
+balcony: must have balcony
+price_euro: max 2500 euros","[{'parameter': 'rooms', 'raw_value': '4 rooms'}, {'parameter': 'balcony', 'raw_value': 'must have balcony'}, {'parameter': 'price_euro', 'raw_value': 'max 2500 euros'}]",[],long_term
+extraction,extraction_v4_hybrid,extraction,qwen2.5:3b,10,Apartment in Tempelhof-Schöneberg without balcony,"[{'parameter': 'district', 'raw_value': 'Tempelhof-Schöneberg'}, {'parameter': 'balcony', 'raw_value': 'without balcony'}]","property_type: Apartment
+district: Tempelhof-Schöneberg
+balcony: without balcony","[{'parameter': 'property_type', 'raw_value': 'Apartment'}, {'parameter': 'district', 'raw_value': 'Tempelhof-Schöneberg'}, {'parameter': 'balcony', 'raw_value': 'without balcony'}]",[],long_term
+extraction,extraction_v4_hybrid,extraction,qwen2.5:3b,11,"Small studio, budget 700 euros","[{'parameter': 'rooms', 'raw_value': 'studio'}, {'parameter': 'property_type', 'raw_value': 'studio'}, {'parameter': 'price_euro', 'raw_value': 'budget 700 euros'}]","property_type: small studio
+price_euro: budget 700 euros","[{'parameter': 'property_type', 'raw_value': 'small studio'}, {'parameter': 'price_euro', 'raw_value': 'budget 700 euros'}]",[],long_term
+extraction,extraction_v4_hybrid,extraction,qwen2.5:3b,12,"3-bedroom in Kreuzberg, minimum 65 square meters","[{'parameter': 'rooms', 'raw_value': '3-bedroom'}, {'parameter': 'district', 'raw_value': 'Kreuzberg'}, {'parameter': 'surface_m2', 'raw_value': 'minimum 65 square meters'}]","rooms: 3-bedroom
+surface_m2: minimum 65 square meters","[{'parameter': 'rooms', 'raw_value': '3-bedroom'}, {'parameter': 'surface_m2', 'raw_value': 'minimum 65 square meters'}]",[],long_term
+extraction,extraction_v4_hybrid,extraction,qwen2.5:3b,13,Affordable place near green spaces in Neukölln,"[{'parameter': 'price_euro', 'raw_value': 'affordable'}, {'parameter': 'near_park', 'raw_value': 'near green spaces'}, {'parameter': 'district', 'raw_value': 'Neukölln'}]",district: Neukölln,"[{'parameter': 'district', 'raw_value': 'Neukölln'}]",[],long_term
+extraction,extraction_v4_hybrid,extraction,qwen2.5:3b,14,"2BR, around 1800 monthly","[{'parameter': 'rooms', 'raw_value': '2BR'}, {'parameter': 'price_euro', 'raw_value': 'around 1800 monthly'}]","property_type: 2BR
+price_euro: around 1800 monthly","[{'parameter': 'property_type', 'raw_value': '2BR'}, {'parameter': 'price_euro', 'raw_value': 'around 1800 monthly'}]",[],long_term
+extraction,extraction_v4_hybrid,extraction,qwen2.5:3b,15,"Spacious flat, no price limit, must be in Mitte","[{'parameter': 'district', 'raw_value': 'Mitte'}, {'parameter': 'price_euro', 'raw_value': 'no price limit'}]","property_type: flat
+district: Mitte
+price_euro: no price limit","[{'parameter': 'property_type', 'raw_value': 'flat'}, {'parameter': 'district', 'raw_value': 'Mitte'}, {'parameter': 'price_euro', 'raw_value': 'no price limit'}]",[],long_term
+extraction,extraction_v4_hybrid,extraction,qwen2.5:3b,16,"Apartment less than 50 sqm, cheap","[{'parameter': 'surface_m2', 'raw_value': 'less than 50 sqm'}, {'parameter': 'price_euro', 'raw_value': 'cheap'}]","surface_m2: less than 50 sqm
+price_euro: cheap","[{'parameter': 'surface_m2', 'raw_value': 'less than 50 sqm'}, {'parameter': 'price_euro', 'raw_value': 'cheap'}]",[],long_term
+extraction,extraction_v4_hybrid,extraction,qwen2.5:3b,17,I need 60-80 square meters with balcony,"[{'parameter': 'surface_m2', 'raw_value': '60-80 square meters'}, {'parameter': 'balcony', 'raw_value': 'with balcony'}]","surface_m2: 60-80 sqm
+balcony: balcony","[{'parameter': 'surface_m2', 'raw_value': '60-80 sqm'}, {'parameter': 'balcony', 'raw_value': 'balcony'}]",[],long_term
+extraction,extraction_v4_hybrid,extraction,qwen2.5:3b,18,Looking for WG room in Friedrichshain under 600,"[{'parameter': 'property_type', 'raw_value': 'WG'}, {'parameter': 'district', 'raw_value': 'Friedrichshain'}, {'parameter': 'price_euro', 'raw_value': 'under 600'}]","property_type: WG
+st_room_type: room
+price_euro: under 600","[{'parameter': 'property_type', 'raw_value': 'WG'}, {'parameter': 'st_room_type', 'raw_value': 'room'}, {'parameter': 'price_euro', 'raw_value': 'under 600'}]",[],long_term
+extraction,extraction_v4_hybrid,extraction,qwen2.5:3b,19,Big apartment over 100 square meters in Prenzlauer Berg,"[{'parameter': 'district', 'raw_value': 'Prenzlauer Berg'}, {'parameter': 'surface_m2', 'raw_value': 'over 100 square meters'}]","surface_m2: over 100 square meters
+district: Prenzlauer Berg","[{'parameter': 'surface_m2', 'raw_value': 'over 100 square meters'}, {'parameter': 'district', 'raw_value': 'Prenzlauer Berg'}]",[],long_term
+extraction,extraction_v4_hybrid,extraction,qwen2.5:3b,20,"New-build 2-room apartment in 10437 Prenzlauer Berg on the 4th floor, first tenant, with balcony, near a supermarket and pharmacy","[{'parameter': 'rooms', 'raw_value': '2-room'}, {'parameter': 'postal_code', 'raw_value': '10437'}, {'parameter': 'district', 'raw_value': 'Prenzlauer Berg'}, {'parameter': 'floor', 'raw_value': '4th floor'}, {'parameter': 'first_tenant', 'raw_value': 'first tenant'}, {'parameter': 'balcony', 'raw_value': 'with balcony'}, {'parameter': 'near_supermarket', 'raw_value': 'near a supermarket'}, {'parameter': 'near_pharmacy', 'raw_value': 'near a pharmacy'}]","listing_type: New-build 2-room apartment
+district: Prenzlauer Berg
+floor: 4th floor
+first_tenant: yes
+balcony: yes
+near_supermarket: near a supermarket
+near_pharmacy: near a pharmacy","[{'parameter': 'district', 'raw_value': 'Prenzlauer Berg'}, {'parameter': 'floor', 'raw_value': '4th floor'}, {'parameter': 'first_tenant', 'raw_value': 'yes'}, {'parameter': 'balcony', 'raw_value': 'yes'}, {'parameter': 'near_supermarket', 'raw_value': 'near a supermarket'}, {'parameter': 'near_pharmacy', 'raw_value': 'near a pharmacy'}]","[{'parameter': 'listing_type', 'raw_value': 'New-build 2-room apartment'}]",long_term
+extraction,extraction_v4_hybrid,extraction,qwen2.5:3b,21,"Family apartment in Wedding, at least 85 square meters, near kindergarten, school and playground, max 2000 euros","[{'parameter': 'district', 'raw_value': 'Wedding'}, {'parameter': 'surface_m2', 'raw_value': 'at least 85 square meters'}, {'parameter': 'near_kindergarten', 'raw_value': 'near kindergarten'}, {'parameter': 'near_school', 'raw_value': 'near school'}, {'parameter': 'near_playground', 'raw_value': 'near playground'}, {'parameter': 'price_euro', 'raw_value': 'max 2000 euros'}]","property_type: family apartment
+district: Wedding
+surface_m2: 85-100 square meters (implied from ""at least 85 square meters"")
+near_kindergarten: near kindergarten
+near_school: near school
+near_playground: near playground
+price_euro: max 2000 euros","[{'parameter': 'property_type', 'raw_value': 'family apartment'}, {'parameter': 'district', 'raw_value': 'Wedding'}, {'parameter': 'surface_m2', 'raw_value': '85-100 square meters (implied from ""at least 85 square meters"")'}, {'parameter': 'near_kindergarten', 'raw_value': 'near kindergarten'}, {'parameter': 'near_school', 'raw_value': 'near school'}, {'parameter': 'near_playground', 'raw_value': 'near playground'}, {'parameter': 'price_euro', 'raw_value': 'max 2000 euros'}]",[],long_term
+extraction,extraction_v4_hybrid,extraction,qwen2.5:3b,22,"Gym lover flat in Friedrichshain, close to gym, hospital and public transport, 3 rooms, over 70 square meters","[{'parameter': 'district', 'raw_value': 'Friedrichshain'}, {'parameter': 'rooms', 'raw_value': '3 rooms'}, {'parameter': 'surface_m2', 'raw_value': 'over 70 square meters'}, {'parameter': 'near_gym', 'raw_value': 'close to gym'}, {'parameter': 'near_hospital', 'raw_value': 'close to hospital'}, {'parameter': 'near_public_transport', 'raw_value': 'close to public transport'}]","property_type: flat
+district: Friedrichshain
+near_gym: close to gym
+near_hospital: close to hospital
+near_public_transport: close to public transport
+rooms: 3 rooms
+surface_m2: over 70 square meters","[{'parameter': 'property_type', 'raw_value': 'flat'}, {'parameter': 'district', 'raw_value': 'Friedrichshain'}, {'parameter': 'near_gym', 'raw_value': 'close to gym'}, {'parameter': 'near_hospital', 'raw_value': 'close to hospital'}, {'parameter': 'near_public_transport', 'raw_value': 'close to public transport'}, {'parameter': 'rooms', 'raw_value': '3 rooms'}, {'parameter': 'surface_m2', 'raw_value': 'over 70 square meters'}]",[],long_term
+extraction,extraction_v4_hybrid,extraction,qwen2.5:3b,23,"Short-term entire apartment in Kreuzberg for 2 people, 3-5 nights, around 120 euros per night, with balcony","[{'parameter': 'district', 'raw_value': 'Kreuzberg'}, {'parameter': 'st_property_type', 'raw_value': 'entire apartment'}, {'parameter': 'accommodates', 'raw_value': '2 people'}, {'parameter': 'minimum_nights', 'raw_value': '3 nights'}, {'parameter': 'maximum_nights', 'raw_value': '5 nights'}, {'parameter': 'nightly_price', 'raw_value': 'around 120 euros per night'}, {'parameter': 'balcony', 'raw_value': 'with balcony'}]","listing_type: short_term
+property_type: apartment
+accommodates: 2 people
+minimum_nights: 3-5 nights
+nightly_price: around 120 euros
+floor: Kreuzberg
+balcony: with balcony","[{'parameter': 'property_type', 'raw_value': 'apartment'}, {'parameter': 'accommodates', 'raw_value': '2 people'}, {'parameter': 'minimum_nights', 'raw_value': '3-5 nights'}, {'parameter': 'nightly_price', 'raw_value': 'around 120 euros'}, {'parameter': 'floor', 'raw_value': 'Kreuzberg'}, {'parameter': 'balcony', 'raw_value': 'with balcony'}]","[{'parameter': 'listing_type', 'raw_value': 'short_term'}]",short_term
+extraction,extraction_v4_hybrid,extraction,qwen2.5:3b,24,"Airbnb-style private room in Neukölln for 1 person, at least 2 nights, max 60 euros per night, shared bathroom, near U-Bahn","[{'parameter': 'district', 'raw_value': 'Neukölln'}, {'parameter': 'st_property_type', 'raw_value': 'private room'}, {'parameter': 'accommodates', 'raw_value': '1 person'}, {'parameter': 'minimum_nights', 'raw_value': 'at least 2 nights'}, {'parameter': 'nightly_price', 'raw_value': 'max 60 euros per night'}, {'parameter': 'st_bathrooms', 'raw_value': 'shared bathroom'}, {'parameter': 'near_public_transport', 'raw_value': 'near U-Bahn'}]","listing_type: Airbnb-style
+st_room_type: private room
+district: Neukölln
+accommodates: 1 person
+minimum_nights: at least 2 nights
+nightly_price: max 60 euros per night
+st_bathrooms: shared bathroom
+near_public_transport: near U-Bahn","[{'parameter': 'st_room_type', 'raw_value': 'private room'}, {'parameter': 'district', 'raw_value': 'Neukölln'}, {'parameter': 'accommodates', 'raw_value': '1 person'}, {'parameter': 'minimum_nights', 'raw_value': 'at least 2 nights'}, {'parameter': 'nightly_price', 'raw_value': 'max 60 euros per night'}, {'parameter': 'st_bathrooms', 'raw_value': 'shared bathroom'}, {'parameter': 'near_public_transport', 'raw_value': 'near U-Bahn'}]","[{'parameter': 'listing_type', 'raw_value': 'Airbnb-style'}]",short_term
+extraction,extraction_v4_hybrid,extraction,qwen2.5:3b,25,"Family holiday home in Pankow with 3 bedrooms and 2 bathrooms, garden near a park and pool, up to 6 guests, 5-7 nights, nightly budget up to 200 euros","[{'parameter': 'district', 'raw_value': 'Pankow'}, {'parameter': 'st_property_type', 'raw_value': 'holiday home'}, {'parameter': 'st_bedrooms', 'raw_value': '3 bedrooms'}, {'parameter': 'st_bathrooms', 'raw_value': '2 bathrooms'}, {'parameter': 'near_park', 'raw_value': 'near a park'}, {'parameter': 'near_pool', 'raw_value': 'near pool'}, {'parameter': 'accommodates', 'raw_value': 'up to 6 guests'}, {'parameter': 'minimum_nights', 'raw_value': '5 nights'}, {'parameter': 'maximum_nights', 'raw_value': '7 nights'}, {'parameter': 'nightly_price', 'raw_value': 'nightly budget up to 200 euros'}]","property_type: family holiday home
+st_property_type: apartment
+st_room_type: room
+st_bathrooms: 2
+st_bedrooms: 3
+near_park: near a park
+near_pool: near pool
+maximum_nights: 7 nights
+minimum_nights: 5 nights
+nightly_price: up to 200 euros","[{'parameter': 'property_type', 'raw_value': 'family holiday home'}, {'parameter': 'st_property_type', 'raw_value': 'apartment'}, {'parameter': 'st_room_type', 'raw_value': 'room'}, {'parameter': 'st_bathrooms', 'raw_value': '2'}, {'parameter': 'st_bedrooms', 'raw_value': '3'}, {'parameter': 'near_park', 'raw_value': 'near a park'}, {'parameter': 'near_pool', 'raw_value': 'near pool'}, {'parameter': 'maximum_nights', 'raw_value': '7 nights'}, {'parameter': 'minimum_nights', 'raw_value': '5 nights'}, {'parameter': 'nightly_price', 'raw_value': 'up to 200 euros'}]",[],short_term
+extraction,extraction_v4_hybrid,extraction,qwen2.5:3b,26,"I'm looking for a place in Neukölln, close to a park, under 1500 euros","[{'parameter': 'district', 'raw_value': 'Neukölln'}, {'parameter': 'near_park', 'raw_value': 'close to a park'}, {'parameter': 'price_euro', 'raw_value': 'under 1500 euros'}]","district: Neukölln
+near_park: close to a park
+price_euro: under 1500 euros","[{'parameter': 'district', 'raw_value': 'Neukölln'}, {'parameter': 'near_park', 'raw_value': 'close to a park'}, {'parameter': 'price_euro', 'raw_value': 'under 1500 euros'}]",[],long_term
+extraction,extraction_v4_hybrid,extraction,qwen2.5:3b,27,"Affordable studio apartment, maximum 900 per month","[{'parameter': 'rooms', 'raw_value': 'studio'}, {'parameter': 'property_type', 'raw_value': 'studio'}, {'parameter': 'price_euro', 'raw_value': 'maximum 900 per month'}]","property_type: studio
+price_euro: affordable, max 900 per month","[{'parameter': 'property_type', 'raw_value': 'studio'}, {'parameter': 'price_euro', 'raw_value': 'affordable, max 900 per month'}]",[],long_term
+extraction,extraction_v4_hybrid,extraction,qwen2.5:3b,28,2 bedroom flat in Friedrichshain with balcony,"[{'parameter': 'rooms', 'raw_value': '2 bedroom'}, {'parameter': 'district', 'raw_value': 'Friedrichshain'}, {'parameter': 'balcony', 'raw_value': 'with balcony'}]","property_type: 2 bedroom flat
+balcony: balcony","[{'parameter': 'property_type', 'raw_value': '2 bedroom flat'}, {'parameter': 'balcony', 'raw_value': 'balcony'}]",[],long_term
+extraction,extraction_v4_hybrid,extraction,qwen2.5:3b,29,Large apartment at least 80 square meters,"[{'parameter': 'surface_m2', 'raw_value': 'at least 80 square meters'}]",surface_m2: Large apartment at least 80 square meters,"[{'parameter': 'surface_m2', 'raw_value': 'Large apartment at least 80 square meters'}]",[],long_term
+extraction,extraction_v4_hybrid,extraction,qwen2.5:3b,30,"3BR in Mitte, budget between 1500 and 2000","[{'parameter': 'rooms', 'raw_value': '3BR'}, {'parameter': 'district', 'raw_value': 'Mitte'}, {'parameter': 'price_euro', 'raw_value': 'budget between 1500 and 2000'}]","property_type: 3BR
+price_euro: budget between 1500 and 2000","[{'parameter': 'property_type', 'raw_value': '3BR'}, {'parameter': 'price_euro', 'raw_value': 'budget between 1500 and 2000'}]",[],long_term
+extraction,extraction_v4_hybrid,extraction,qwen2.5:3b,31,"Spacious place with balcony, at least 70 sqm","[{'parameter': 'surface_m2', 'raw_value': 'at least 70 sqm'}, {'parameter': 'balcony', 'raw_value': 'with balcony'}]","surface_m2: 70-∞
+property_type: spacious
+balcony: balcony","[{'parameter': 'surface_m2', 'raw_value': '70-∞'}, {'parameter': 'property_type', 'raw_value': 'spacious'}, {'parameter': 'balcony', 'raw_value': 'balcony'}]",[],long_term
+extraction,extraction_v4_hybrid,extraction,qwen2.5:3b,32,Cheap apartment near public transport,"[{'parameter': 'price_euro', 'raw_value': 'cheap'}, {'parameter': 'near_public_transport', 'raw_value': 'near public transport'}]","property_type: cheap apartment
+near_public_transport: near public transport","[{'parameter': 'property_type', 'raw_value': 'cheap apartment'}, {'parameter': 'near_public_transport', 'raw_value': 'near public transport'}]",[],long_term
+extraction,extraction_v4_hybrid,extraction,qwen2.5:3b,33,1-room apartment in Charlottenburg under 1200,"[{'parameter': 'rooms', 'raw_value': '1-room'}, {'parameter': 'district', 'raw_value': 'Charlottenburg'}, {'parameter': 'price_euro', 'raw_value': 'under 1200'}]","property_type: 1-room
+district: Charlottenburg
+price_euro: under 1200","[{'parameter': 'property_type', 'raw_value': '1-room'}, {'parameter': 'district', 'raw_value': 'Charlottenburg'}, {'parameter': 'price_euro', 'raw_value': 'under 1200'}]",[],long_term
+extraction,extraction_v4_hybrid,extraction,qwen2.5:3b,34,Looking for something in Pankow with good public transport connection,"[{'parameter': 'district', 'raw_value': 'Pankow'}, {'parameter': 'near_public_transport', 'raw_value': 'good public transport connection'}]","district: Pankow
+near_public_transport: good public transport connection","[{'parameter': 'district', 'raw_value': 'Pankow'}, {'parameter': 'near_public_transport', 'raw_value': 'good public transport connection'}]",[],long_term
+extraction,extraction_v4_hybrid,extraction,qwen2.5:3b,35,"4 rooms, must have balcony, max 2500 euros","[{'parameter': 'rooms', 'raw_value': '4 rooms'}, {'parameter': 'balcony', 'raw_value': 'must have balcony'}, {'parameter': 'price_euro', 'raw_value': 'max 2500 euros'}]","rooms: 4 rooms
+balcony: must have balcony
+price_euro: max 2500 euros","[{'parameter': 'rooms', 'raw_value': '4 rooms'}, {'parameter': 'balcony', 'raw_value': 'must have balcony'}, {'parameter': 'price_euro', 'raw_value': 'max 2500 euros'}]",[],long_term
+extraction,extraction_v4_hybrid,extraction,qwen2.5:3b,36,Apartment in Tempelhof-Schöneberg without balcony,"[{'parameter': 'district', 'raw_value': 'Tempelhof-Schöneberg'}, {'parameter': 'balcony', 'raw_value': 'without balcony'}]","property_type: Apartment
+district: Tempelhof-Schöneberg
+balcony: without balcony","[{'parameter': 'property_type', 'raw_value': 'Apartment'}, {'parameter': 'district', 'raw_value': 'Tempelhof-Schöneberg'}, {'parameter': 'balcony', 'raw_value': 'without balcony'}]",[],long_term
+extraction,extraction_v4_hybrid,extraction,qwen2.5:3b,37,"Small studio, budget 700 euros","[{'parameter': 'rooms', 'raw_value': 'studio'}, {'parameter': 'property_type', 'raw_value': 'studio'}, {'parameter': 'price_euro', 'raw_value': 'budget 700 euros'}]","property_type: small studio
+price_euro: budget 700 euros","[{'parameter': 'property_type', 'raw_value': 'small studio'}, {'parameter': 'price_euro', 'raw_value': 'budget 700 euros'}]",[],long_term
+extraction,extraction_v4_hybrid,extraction,qwen2.5:3b,38,"3-bedroom in Kreuzberg, minimum 65 square meters","[{'parameter': 'rooms', 'raw_value': '3-bedroom'}, {'parameter': 'district', 'raw_value': 'Kreuzberg'}, {'parameter': 'surface_m2', 'raw_value': 'minimum 65 square meters'}]","rooms: 3-bedroom
+district: Kreuzberg
+minimum_nights: minimum 65 square meters","[{'parameter': 'rooms', 'raw_value': '3-bedroom'}, {'parameter': 'district', 'raw_value': 'Kreuzberg'}, {'parameter': 'minimum_nights', 'raw_value': 'minimum 65 square meters'}]",[],long_term
+extraction,extraction_v4_hybrid,extraction,qwen2.5:3b,39,Affordable place near green spaces in Neukölln,"[{'parameter': 'price_euro', 'raw_value': 'affordable'}, {'parameter': 'near_park', 'raw_value': 'near green spaces'}, {'parameter': 'district', 'raw_value': 'Neukölln'}]",district: Neukölln,"[{'parameter': 'district', 'raw_value': 'Neukölln'}]",[],long_term
+extraction,extraction_v4_hybrid,extraction,qwen2.5:3b,40,"2BR, around 1800 monthly","[{'parameter': 'rooms', 'raw_value': '2BR'}, {'parameter': 'price_euro', 'raw_value': 'around 1800 monthly'}]","property_type: 2BR
+price_euro: around 1800 monthly","[{'parameter': 'property_type', 'raw_value': '2BR'}, {'parameter': 'price_euro', 'raw_value': 'around 1800 monthly'}]",[],long_term
+extraction,extraction_v4_hybrid,extraction,qwen2.5:3b,41,"Spacious flat, no price limit, must be in Mitte","[{'parameter': 'district', 'raw_value': 'Mitte'}, {'parameter': 'price_euro', 'raw_value': 'no price limit'}]","property_type: flat
+district: Mitte
+price_euro: no price limit","[{'parameter': 'property_type', 'raw_value': 'flat'}, {'parameter': 'district', 'raw_value': 'Mitte'}, {'parameter': 'price_euro', 'raw_value': 'no price limit'}]",[],long_term
+extraction,extraction_v4_hybrid,extraction,qwen2.5:3b,42,"Apartment less than 50 sqm, cheap","[{'parameter': 'surface_m2', 'raw_value': 'less than 50 sqm'}, {'parameter': 'price_euro', 'raw_value': 'cheap'}]","surface_m2: less than 50 sqm
+price_euro: cheap","[{'parameter': 'surface_m2', 'raw_value': 'less than 50 sqm'}, {'parameter': 'price_euro', 'raw_value': 'cheap'}]",[],long_term
+extraction,extraction_v4_hybrid,extraction,qwen2.5:3b,43,I need 60-80 square meters with balcony,"[{'parameter': 'surface_m2', 'raw_value': '60-80 square meters'}, {'parameter': 'balcony', 'raw_value': 'with balcony'}]","surface_m2: 60-80 sqm
+balcony: balcony","[{'parameter': 'surface_m2', 'raw_value': '60-80 sqm'}, {'parameter': 'balcony', 'raw_value': 'balcony'}]",[],long_term
+extraction,extraction_v4_hybrid,extraction,qwen2.5:3b,44,Looking for WG room in Friedrichshain under 600,"[{'parameter': 'property_type', 'raw_value': 'WG'}, {'parameter': 'district', 'raw_value': 'Friedrichshain'}, {'parameter': 'price_euro', 'raw_value': 'under 600'}]","property_type: WG
+st_room_type: room
+price_euro: under 600","[{'parameter': 'property_type', 'raw_value': 'WG'}, {'parameter': 'st_room_type', 'raw_value': 'room'}, {'parameter': 'price_euro', 'raw_value': 'under 600'}]",[],long_term
+extraction,extraction_v4_hybrid,extraction,qwen2.5:3b,45,Big apartment over 100 square meters in Prenzlauer Berg,"[{'parameter': 'district', 'raw_value': 'Prenzlauer Berg'}, {'parameter': 'surface_m2', 'raw_value': 'over 100 square meters'}]","surface_m2: over 100 square meters
+district: Prenzlauer Berg","[{'parameter': 'surface_m2', 'raw_value': 'over 100 square meters'}, {'parameter': 'district', 'raw_value': 'Prenzlauer Berg'}]",[],long_term
+extraction,extraction_v4_hybrid,extraction,qwen2.5:3b,46,"New-build 2-room apartment in 10437 Prenzlauer Berg on the 4th floor, first tenant, with balcony, near a supermarket and pharmacy","[{'parameter': 'rooms', 'raw_value': '2-room'}, {'parameter': 'postal_code', 'raw_value': '10437'}, {'parameter': 'district', 'raw_value': 'Prenzlauer Berg'}, {'parameter': 'floor', 'raw_value': '4th floor'}, {'parameter': 'first_tenant', 'raw_value': 'first tenant'}, {'parameter': 'balcony', 'raw_value': 'with balcony'}, {'parameter': 'near_supermarket', 'raw_value': 'near a supermarket'}, {'parameter': 'near_pharmacy', 'raw_value': 'near a pharmacy'}]","listing_type: New-build 2-room apartment
+district: Prenzlauer Berg
+floor: 4th floor
+first_tenant: yes
+balcony: yes
+near_supermarket: near a supermarket
+near_pharmacy: near a pharmacy","[{'parameter': 'district', 'raw_value': 'Prenzlauer Berg'}, {'parameter': 'floor', 'raw_value': '4th floor'}, {'parameter': 'first_tenant', 'raw_value': 'yes'}, {'parameter': 'balcony', 'raw_value': 'yes'}, {'parameter': 'near_supermarket', 'raw_value': 'near a supermarket'}, {'parameter': 'near_pharmacy', 'raw_value': 'near a pharmacy'}]","[{'parameter': 'listing_type', 'raw_value': 'New-build 2-room apartment'}]",long_term
+extraction,extraction_v4_hybrid,extraction,qwen2.5:3b,47,"Family apartment in Wedding, at least 85 square meters, near kindergarten, school and playground, max 2000 euros","[{'parameter': 'district', 'raw_value': 'Wedding'}, {'parameter': 'surface_m2', 'raw_value': 'at least 85 square meters'}, {'parameter': 'near_kindergarten', 'raw_value': 'near kindergarten'}, {'parameter': 'near_school', 'raw_value': 'near school'}, {'parameter': 'near_playground', 'raw_value': 'near playground'}, {'parameter': 'price_euro', 'raw_value': 'max 2000 euros'}]","property_type: family apartment
+district: Wedding
+surface_m2: 85-100 square meters (implied from ""at least 85 square meters"")
+near_kindergarten: near kindergarten
+near_school: near school
+near_playground: near playground
+price_euro: max 2000 euros","[{'parameter': 'property_type', 'raw_value': 'family apartment'}, {'parameter': 'district', 'raw_value': 'Wedding'}, {'parameter': 'surface_m2', 'raw_value': '85-100 square meters (implied from ""at least 85 square meters"")'}, {'parameter': 'near_kindergarten', 'raw_value': 'near kindergarten'}, {'parameter': 'near_school', 'raw_value': 'near school'}, {'parameter': 'near_playground', 'raw_value': 'near playground'}, {'parameter': 'price_euro', 'raw_value': 'max 2000 euros'}]",[],long_term
+extraction,extraction_v4_hybrid,extraction,qwen2.5:3b,48,"Gym lover flat in Friedrichshain, close to gym, hospital and public transport, 3 rooms, over 70 square meters","[{'parameter': 'district', 'raw_value': 'Friedrichshain'}, {'parameter': 'rooms', 'raw_value': '3 rooms'}, {'parameter': 'surface_m2', 'raw_value': 'over 70 square meters'}, {'parameter': 'near_gym', 'raw_value': 'close to gym'}, {'parameter': 'near_hospital', 'raw_value': 'close to hospital'}, {'parameter': 'near_public_transport', 'raw_value': 'close to public transport'}]","property_type: flat
+district: Friedrichshain
+near_gym: close to gym
+near_hospital: close to hospital
+near_public_transport: close to public transport
+rooms: 3 rooms
+surface_m2: over 70 square meters","[{'parameter': 'property_type', 'raw_value': 'flat'}, {'parameter': 'district', 'raw_value': 'Friedrichshain'}, {'parameter': 'near_gym', 'raw_value': 'close to gym'}, {'parameter': 'near_hospital', 'raw_value': 'close to hospital'}, {'parameter': 'near_public_transport', 'raw_value': 'close to public transport'}, {'parameter': 'rooms', 'raw_value': '3 rooms'}, {'parameter': 'surface_m2', 'raw_value': 'over 70 square meters'}]",[],long_term
+extraction,extraction_v4_hybrid,extraction,qwen2.5:3b,49,"Short-term entire apartment in Kreuzberg for 2 people, 3-5 nights, around 120 euros per night, with balcony","[{'parameter': 'district', 'raw_value': 'Kreuzberg'}, {'parameter': 'st_property_type', 'raw_value': 'entire apartment'}, {'parameter': 'accommodates', 'raw_value': '2 people'}, {'parameter': 'minimum_nights', 'raw_value': '3 nights'}, {'parameter': 'maximum_nights', 'raw_value': '5 nights'}, {'parameter': 'nightly_price', 'raw_value': 'around 120 euros per night'}, {'parameter': 'balcony', 'raw_value': 'with balcony'}]","listing_type: short_term
+property_type: apartment
+accommodates: 2 people
+minimum_nights: 3-5 nights
+nightly_price: around 120 euros
+floor: balcony","[{'parameter': 'property_type', 'raw_value': 'apartment'}, {'parameter': 'accommodates', 'raw_value': '2 people'}, {'parameter': 'minimum_nights', 'raw_value': '3-5 nights'}, {'parameter': 'nightly_price', 'raw_value': 'around 120 euros'}, {'parameter': 'floor', 'raw_value': 'balcony'}]","[{'parameter': 'listing_type', 'raw_value': 'short_term'}]",short_term
+extraction,extraction_v4_hybrid,extraction,qwen2.5:3b,50,"Airbnb-style private room in Neukölln for 1 person, at least 2 nights, max 60 euros per night, shared bathroom, near U-Bahn","[{'parameter': 'district', 'raw_value': 'Neukölln'}, {'parameter': 'st_property_type', 'raw_value': 'private room'}, {'parameter': 'accommodates', 'raw_value': '1 person'}, {'parameter': 'minimum_nights', 'raw_value': 'at least 2 nights'}, {'parameter': 'nightly_price', 'raw_value': 'max 60 euros per night'}, {'parameter': 'st_bathrooms', 'raw_value': 'shared bathroom'}, {'parameter': 'near_public_transport', 'raw_value': 'near U-Bahn'}]","listing_type: Airbnb-style
+st_room_type: private room
+district: Neukölln
+accommodates: 1 person
+minimum_nights: at least 2 nights
+nightly_price: max 60 euros per night
+st_bathrooms: shared bathroom
+near_public_transport: near U-Bahn","[{'parameter': 'st_room_type', 'raw_value': 'private room'}, {'parameter': 'district', 'raw_value': 'Neukölln'}, {'parameter': 'accommodates', 'raw_value': '1 person'}, {'parameter': 'minimum_nights', 'raw_value': 'at least 2 nights'}, {'parameter': 'nightly_price', 'raw_value': 'max 60 euros per night'}, {'parameter': 'st_bathrooms', 'raw_value': 'shared bathroom'}, {'parameter': 'near_public_transport', 'raw_value': 'near U-Bahn'}]","[{'parameter': 'listing_type', 'raw_value': 'Airbnb-style'}]",short_term
+extraction,extraction_v4_hybrid,extraction,qwen2.5:3b,51,"Family holiday home in Pankow with 3 bedrooms and 2 bathrooms, garden near a park and pool, up to 6 guests, 5-7 nights, nightly budget up to 200 euros","[{'parameter': 'district', 'raw_value': 'Pankow'}, {'parameter': 'st_property_type', 'raw_value': 'holiday home'}, {'parameter': 'st_bedrooms', 'raw_value': '3 bedrooms'}, {'parameter': 'st_bathrooms', 'raw_value': '2 bathrooms'}, {'parameter': 'near_park', 'raw_value': 'near a park'}, {'parameter': 'near_pool', 'raw_value': 'near pool'}, {'parameter': 'accommodates', 'raw_value': 'up to 6 guests'}, {'parameter': 'minimum_nights', 'raw_value': '5 nights'}, {'parameter': 'maximum_nights', 'raw_value': '7 nights'}, {'parameter': 'nightly_price', 'raw_value': 'nightly budget up to 200 euros'}]","property_type: family holiday home
+st_property_type: apartment
+st_room_type: room
+st_bathrooms: 2
+st_bedrooms: 3
+near_park: near a park
+near_pool: near pool
+maximum_nights: 7 nights
+minimum_nights: 5 nights
+nightly_price: up to 200 euros","[{'parameter': 'property_type', 'raw_value': 'family holiday home'}, {'parameter': 'st_property_type', 'raw_value': 'apartment'}, {'parameter': 'st_room_type', 'raw_value': 'room'}, {'parameter': 'st_bathrooms', 'raw_value': '2'}, {'parameter': 'st_bedrooms', 'raw_value': '3'}, {'parameter': 'near_park', 'raw_value': 'near a park'}, {'parameter': 'near_pool', 'raw_value': 'near pool'}, {'parameter': 'maximum_nights', 'raw_value': '7 nights'}, {'parameter': 'minimum_nights', 'raw_value': '5 nights'}, {'parameter': 'nightly_price', 'raw_value': 'up to 200 euros'}]",[],short_term

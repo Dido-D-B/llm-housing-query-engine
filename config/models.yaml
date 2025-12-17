@@ -1,0 +1,21 @@
+# This file centralizes all model and prompt settings for easy configuration
+
+extraction:
+  model: "qwen2.5:3b"
+  role: "semantic recall"
+  temperature: 0.1
+  max_tokens: 512
+  description: "Parameter extraction from natural language queries"
+  # Available prompts in `src/prompts/extraction`: 
+  # extraction_v1_default, extraction_v2_strict, extraction_v3_fewshot_heavy, extraction_v4_hybrid
+  prompt: "extraction_v1_default"
+  
+formatting:
+  model: "llama3.2:3b"
+  role: "schema enforcement"
+  temperature: 0.1
+  max_tokens: 700
+  description: "JSON formatting and normalization"
+  # Available prompts in `src/prompts/formatting`: 
+  # formatting_v1_default, formatting_v2_operator_strict, formatting_v3_normalization_friendly, formatting_v4_hybrid
+  prompt:  "formatting_v4_hybrid" 

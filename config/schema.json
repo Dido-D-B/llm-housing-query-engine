@@ -1,0 +1,251 @@
+{
+  "listing_type": {
+    "type": "category",
+    "allowed_values": ["short_term", "long_term"],
+    "internal_only": true,
+    "scope": "shared",
+    "allowed_operators": ["="]
+  },
+
+  "property_type": {
+    "type": "category",
+    "allowed_values": [
+      "Wohnung",
+      "Maisonette",
+      "Studio",
+      "WG",
+      "Haus",
+      "Bungalow",
+      "Loft"
+    ],
+    "scope": "long_term",
+    "allowed_operators": ["="]
+  },
+
+  "price_euro": {
+    "type": "number",
+    "allowed_operators": ["<", "<=", ">", ">=", "="],
+    "scope": "long_term",
+    "example_values": [600, 1200, 1800]
+  },
+
+  "surface_m2": {
+    "type": "number",
+    "allowed_operators": ["<", "<=", ">", ">=", "="],
+    "scope": "long_term",
+    "example_values": [40, 60, 80, 100]
+  },
+
+  "rooms": {
+    "type": "number",
+    "allowed_operators": ["=", ">=", "<="],
+    "scope": "long_term",
+    "natural_language_hints": ["studio", "1-room", "2-room", "2BR", "bedroom", "bedrooms"],
+    "example_values": [1, 2, 3, 4]
+  },
+
+  "floor": {
+    "type": "number",
+    "allowed_operators": [">=", "<=", "=", ">", "<"],
+    "scope": "long_term"
+  },
+
+  "balcony": {
+    "type": "boolean",
+    "allowed_operators": ["="],
+    "scope": "long_term"
+  },
+
+  "first_tenant": {
+    "type": "boolean",
+    "scope": "long_term",
+    "allowed_operators": ["="]
+  },
+
+  "postal_code": {
+    "type": "number",
+    "allowed_operators": ["="],
+    "scope": "long_term"
+  },
+
+  "st_property_type": {
+    "type": "category",
+    "scope": "short_term",
+    "allowed_operators": ["="]
+  },
+
+  "st_room_type": {
+    "type": "category",
+    "scope": "short_term",
+    "allowed_operators": ["="]
+  },
+
+  "accommodates": {
+    "type": "number",
+    "allowed_operators": [">=", "<=", "="],
+    "scope": "short_term"
+  },
+
+  "st_bedrooms": {
+    "type": "number",
+    "allowed_operators": [">=", "<=", "="],
+    "scope": "short_term"
+  },
+
+  "st_bathrooms": {
+    "type": "number",
+    "allowed_operators": [">=", "<=", "="],
+    "scope": "short_term"
+  },
+
+  "minimum_nights": {
+    "type": "number",
+    "allowed_operators": [">=", "<=", "="],
+    "scope": "short_term"
+  },
+
+  "maximum_nights": {
+    "type": "number",
+    "allowed_operators": [">=", "<=", "="],
+    "scope": "short_term"
+  },
+
+  "nightly_price": {
+    "type": "number",
+    "allowed_operators": ["<", "<=", ">", ">=", "="],
+    "scope": "short_term",
+    "example_values": [600, 1200, 1800]
+  },
+
+  "district": {
+    "type": "category",
+    "scope": "shared",
+    "allowed_operators": ["="]
+  },
+
+  "neighborhood": {
+    "type": "category",
+    "scope": "shared",
+    "allowed_operators": ["="]
+  },
+
+  "near_park": {
+    "type": "proximity",
+    "distance_defaults": {
+      "close": 800,
+      "very_close": 500,
+      "default": 800
+    },
+    "scope": "shared",
+    "natural_language_hints": ["park", "green space", "near a park"],
+    "allowed_operators": ["="]
+  },
+
+  "near_public_transport": {
+    "type": "proximity",
+    "distance_defaults": {
+      "close": 400,
+      "very_close": 250,
+      "default": 400
+    },
+    "scope": "shared",
+    "natural_language_hints": ["U-Bahn", "S-Bahn", "tram", "bus", "public transport"],
+    "allowed_operators": ["="]
+  },
+
+  "near_supermarket": {
+    "type": "proximity",
+    "distance_defaults": {
+      "close": 600,
+      "very_close": 400,
+      "default": 600
+    },
+    "scope": "shared",
+    "natural_language_hints": ["supermarket", "grocery store", "food market"],
+    "allowed_operators": ["="]
+  },
+
+  "near_pharmacy": {
+    "type": "proximity",
+    "distance_defaults": {
+      "close": 600,
+      "very_close": 400,
+      "default": 600
+    },
+    "scope": "shared",
+    "natural_language_hints": ["pharmacy", "drugstore"],
+    "allowed_operators": ["="]
+  },
+
+  "near_school": {
+    "type": "proximity",
+    "distance_defaults": {
+      "close": 1000,
+      "very_close": 600,
+      "default": 1000
+    },
+    "scope": "shared",
+    "natural_language_hints": ["school", "education", "near a school"],
+    "allowed_operators": ["="]
+  },
+
+  "near_kindergarten": {
+    "type": "proximity",
+    "distance_defaults": {
+      "close": 800,
+      "very_close": 500,
+      "default": 800
+    },
+    "scope": "shared",
+    "natural_language_hints": ["kindergarten", "daycare", "preschool"],
+    "allowed_operators": ["="]
+  },
+
+  "near_playground": {
+    "type": "proximity",
+    "distance_defaults": {
+      "close": 600,
+      "very_close": 400,
+      "default": 600
+    },
+    "scope": "shared",
+    "natural_language_hints": ["playground", "children's play area", "park with playground"],
+    "allowed_operators": ["="]
+  },
+
+  "near_gym": {
+    "type": "proximity",
+    "distance_defaults": {
+      "close": 800,
+      "very_close": 500,
+      "default": 800
+    },
+    "scope": "shared",
+    "natural_language_hints": ["gym", "fitness center", "workout"],
+    "allowed_operators": ["="]
+  },
+
+  "near_hospital": {
+    "type": "proximity",
+    "distance_defaults": {
+      "close": 2000,
+      "very_close": 1000,
+      "default": 2000
+    },
+    "scope": "shared",
+    "natural_language_hints": ["hospital", "medical center", "emergency room"],
+    "allowed_operators": ["="]
+  },
+
+  "near_pool": {
+    "type": "proximity",
+    "distance_defaults": {
+      "close": 1500,
+      "very_close": 800,
+      "default": 1500
+    },
+    "scope": "shared",
+    "natural_language_hints": ["swimming pool", "pool", "near a pool"],
+    "allowed_operators": ["="]
+  }
+}

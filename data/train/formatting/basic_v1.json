@@ -1,0 +1,287 @@
+{
+  "version": "1.0",
+  "group_id": "formatting_basic_v1",
+  "description": "Basic JSON formatting examples",
+  "num_examples": 8,
+  "use_case": "Standard formatting with normalization",
+  "examples": [
+    {
+      "id": "format_basic_01",
+      "extracted": [
+        {
+          "parameter": "district",
+          "raw_value": "Neukölln"
+        },
+        {
+          "parameter": "near_park",
+          "raw_value": "close to a park"
+        },
+        {
+          "parameter": "price_euro",
+          "raw_value": "under 1500 euros"
+        }
+      ],
+      "expected_json": [
+        {
+          "parameter": "district",
+          "operator": "=",
+          "value": "Neukölln"
+        },
+        {
+          "parameter": "near_park",
+          "operator": "<=",
+          "value": 0.5
+        },
+        {
+          "parameter": "price_euro",
+          "operator": "<=",
+          "value": 1500
+        }
+      ],
+      "category": "basic",
+      "difficulty": "easy",
+      "notes": "From EXTENDED_TEST_SET[0]"
+    },
+    {
+      "id": "format_basic_02",
+      "extracted": [
+        {
+          "parameter": "rooms",
+          "raw_value": "studio"
+        },
+        {
+          "parameter": "property_type",
+          "raw_value": "studio"
+        },
+        {
+          "parameter": "price_euro",
+          "raw_value": "maximum 900 per month"
+        }
+      ],
+      "expected_json": [
+        {
+          "parameter": "rooms",
+          "operator": "=",
+          "value": 1
+        },
+        {
+          "parameter": "property_type",
+          "operator": "=",
+          "value": "Studio"
+        },
+        {
+          "parameter": "price_euro",
+          "operator": "<=",
+          "value": 900
+        }
+      ],
+      "category": "basic",
+      "difficulty": "easy",
+      "notes": "From EXTENDED_TEST_SET[1]"
+    },
+    {
+      "id": "format_basic_03",
+      "extracted": [
+        {
+          "parameter": "rooms",
+          "raw_value": "2 bedroom"
+        },
+        {
+          "parameter": "district",
+          "raw_value": "Friedrichshain"
+        },
+        {
+          "parameter": "balcony",
+          "raw_value": "with balcony"
+        }
+      ],
+      "expected_json": [
+        {
+          "parameter": "rooms",
+          "operator": "=",
+          "value": 2
+        },
+        {
+          "parameter": "district",
+          "operator": "=",
+          "value": "Friedrichshain"
+        },
+        {
+          "parameter": "balcony",
+          "operator": "=",
+          "value": true
+        }
+      ],
+      "category": "basic",
+      "difficulty": "easy",
+      "notes": "From EXTENDED_TEST_SET[2]"
+    },
+    {
+      "id": "format_basic_04",
+      "extracted": [
+        {
+          "parameter": "surface_m2",
+          "raw_value": "at least 70 sqm"
+        },
+        {
+          "parameter": "balcony",
+          "raw_value": "with balcony"
+        }
+      ],
+      "expected_json": [
+        {
+          "parameter": "surface_m2",
+          "operator": ">=",
+          "value": 70
+        },
+        {
+          "parameter": "balcony",
+          "operator": "=",
+          "value": true
+        }
+      ],
+      "category": "basic",
+      "difficulty": "easy",
+      "notes": "From EXTENDED_TEST_SET[5]"
+    },
+    {
+      "id": "format_basic_05",
+      "extracted": [
+        {
+          "parameter": "rooms",
+          "raw_value": "1-room"
+        },
+        {
+          "parameter": "district",
+          "raw_value": "Charlottenburg"
+        },
+        {
+          "parameter": "price_euro",
+          "raw_value": "under 1200"
+        }
+      ],
+      "expected_json": [
+        {
+          "parameter": "rooms",
+          "operator": "=",
+          "value": 1
+        },
+        {
+          "parameter": "district",
+          "operator": "=",
+          "value": "Charlottenburg"
+        },
+        {
+          "parameter": "price_euro",
+          "operator": "<",
+          "value": 1200
+        }
+      ],
+      "category": "basic",
+      "difficulty": "easy",
+      "notes": "From EXTENDED_TEST_SET[7]"
+    },
+    {
+      "id": "format_basic_06",
+      "extracted": [
+        {
+          "parameter": "rooms",
+          "raw_value": "4 rooms"
+        },
+        {
+          "parameter": "balcony",
+          "raw_value": "must have balcony"
+        },
+        {
+          "parameter": "price_euro",
+          "raw_value": "max 2500 euros"
+        }
+      ],
+      "expected_json": [
+        {
+          "parameter": "rooms",
+          "operator": "=",
+          "value": 4
+        },
+        {
+          "parameter": "balcony",
+          "operator": "=",
+          "value": true
+        },
+        {
+          "parameter": "price_euro",
+          "operator": "<=",
+          "value": 2500
+        }
+      ],
+      "category": "basic",
+      "difficulty": "easy",
+      "notes": "From EXTENDED_TEST_SET[9]"
+    },
+    {
+      "id": "format_basic_07",
+      "extracted": [
+        {
+          "parameter": "rooms",
+          "raw_value": "studio"
+        },
+        {
+          "parameter": "property_type",
+          "raw_value": "studio"
+        },
+        {
+          "parameter": "price_euro",
+          "raw_value": "budget 700 euros"
+        }
+      ],
+      "expected_json": [
+        {
+          "parameter": "rooms",
+          "operator": "=",
+          "value": 1
+        },
+        {
+          "parameter": "property_type",
+          "operator": "=",
+          "value": "Studio"
+        },
+        {
+          "parameter": "price_euro",
+          "operator": "=",
+          "value": 700
+        }
+      ],
+      "category": "basic",
+      "difficulty": "easy",
+      "notes": "From EXTENDED_TEST_SET[11]"
+    },
+    {
+      "id": "format_basic_08",
+      "extracted": [
+        {
+          "parameter": "rooms",
+          "raw_value": "2BR"
+        },
+        {
+          "parameter": "price_euro",
+          "raw_value": "around 1800 monthly"
+        }
+      ],
+      "expected_json": [
+        {
+          "parameter": "rooms",
+          "operator": "=",
+          "value": 2
+        },
+        {
+          "parameter": "price_euro",
+          "operator": "=",
+          "value": 1800
+        }
+      ],
+      "category": "basic",
+      "difficulty": "easy",
+      "notes": "From EXTENDED_TEST_SET[14]"
+    }
+  ]
+}

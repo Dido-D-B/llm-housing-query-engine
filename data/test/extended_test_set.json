@@ -1,0 +1,720 @@
+
+[
+  {
+    "query": "Affordable studio apartment, maximum 900 per month",
+    "expected_extraction": [
+      {"parameter": "property_type", "raw_value": "studio"},
+      {"parameter": "price_euro", "raw_value": "maximum 900 per month"}
+    ],
+    "golden_json": {
+      "2": {"parameter": "property_type", "operator": "=", "value": "Studio"},
+      "3": {"parameter": "price_euro", "operator": "<=", "value": 900}
+    }
+  },
+  {
+    "query": "2 bedroom flat in Friedrichshain with balcony",
+    "expected_extraction": [
+      {"parameter": "rooms", "raw_value": "2 bedroom"},
+      {"parameter": "district", "raw_value": "Friedrichshain"},
+      {"parameter": "balcony", "raw_value": "with balcony"}
+    ],
+    "golden_json": {
+      "1": {"parameter": "rooms", "operator": "=", "value": 2},
+      "2": {"parameter": "district", "operator": "=", "value": "Friedrichshain"},
+      "3": {"parameter": "balcony", "operator": "=", "value": true}
+    }
+  },
+  {
+    "query": "Large apartment at least 80 square meters",
+    "expected_extraction": [
+      {"parameter": "surface_m2", "raw_value": "at least 80 square meters"}
+    ],
+    "golden_json": {
+      "1": {"parameter": "surface_m2", "operator": ">=", "value": 80}
+    }
+  },
+  {
+    "query": "3BR in Mitte, budget between 1500 and 2000",
+    "expected_extraction": [
+      {"parameter": "rooms", "raw_value": "3BR"},
+      {"parameter": "district", "raw_value": "Mitte"},
+      {"parameter": "price_euro", "raw_value": "budget between 1500 and 2000"}
+    ],
+    "golden_json": {
+      "1": {"parameter": "rooms", "operator": "=", "value": 3},
+      "2": {"parameter": "district", "operator": "=", "value": "Mitte"},
+      "3": {"parameter": "price_euro", "operator": ">=", "value": 1500},
+      "4": {"parameter": "price_euro", "operator": "<=", "value": 2000}
+    }
+  },
+  {
+    "query": "Spacious place with balcony, at least 70 sqm",
+    "expected_extraction": [
+      {"parameter": "surface_m2", "raw_value": "at least 70 sqm"},
+      {"parameter": "balcony", "raw_value": "with balcony"}
+    ],
+    "golden_json": {
+      "1": {"parameter": "surface_m2", "operator": ">=", "value": 70},
+      "2": {"parameter": "balcony", "operator": "=", "value": true}
+    }
+  },
+  {
+    "query": "Cheap apartment near public transport",
+    "expected_extraction": [
+      {"parameter": "price_euro", "raw_value": "cheap"},
+      {"parameter": "near_public_transport", "raw_value": "near public transport"}
+    ],
+    "golden_json": {
+      "1": {"parameter": "price_euro", "operator": "<=", "value": 1000},
+      "2": {"parameter": "near_public_transport", "operator": "<=", "value": 0.5}
+    }
+  },
+  {
+    "query": "1-room apartment in Charlottenburg under 1200",
+    "expected_extraction": [
+      {"parameter": "rooms", "raw_value": "1-room"},
+      {"parameter": "district", "raw_value": "Charlottenburg"},
+      {"parameter": "price_euro", "raw_value": "under 1200"}
+    ],
+    "golden_json": {
+      "1": {"parameter": "rooms", "operator": "=", "value": 1},
+      "2": {"parameter": "district", "operator": "=", "value": "Charlottenburg"},
+      "3": {"parameter": "price_euro", "operator": "<=", "value": 1200}
+    }
+  },
+  {
+    "query": "Looking for something in Pankow with good public transport connection",
+    "expected_extraction": [
+      {"parameter": "district", "raw_value": "Pankow"},
+      {"parameter": "near_public_transport", "raw_value": "good public transport connection"}
+    ],
+    "golden_json": {
+      "1": {"parameter": "district", "operator": "=", "value": "Pankow"},
+      "2": {"parameter": "near_public_transport", "operator": "<=", "value": 0.5}
+    }
+  },
+  {
+    "query": "4 rooms, must have balcony, max 2500 euros",
+    "expected_extraction": [
+      {"parameter": "rooms", "raw_value": "4 rooms"},
+      {"parameter": "balcony", "raw_value": "must have balcony"},
+      {"parameter": "price_euro", "raw_value": "max 2500 euros"}
+    ],
+    "golden_json": {
+      "1": {"parameter": "rooms", "operator": "=", "value": 4},
+      "2": {"parameter": "balcony", "operator": "=", "value": true},
+      "3": {"parameter": "price_euro", "operator": "<=", "value": 2500}
+    }
+  },
+  {
+    "query": "Apartment in Tempelhof-Schöneberg without balcony",
+    "expected_extraction": [
+      {"parameter": "district", "raw_value": "Tempelhof-Schöneberg"},
+      {"parameter": "balcony", "raw_value": "without balcony"}
+    ],
+    "golden_json": {
+      "1": {"parameter": "district", "operator": "=", "value": "Tempelhof-Schöneberg"},
+      "2": {"parameter": "balcony", "operator": "=", "value": false}
+    }
+  },
+  {
+    "query": "Small studio, budget 700 euros",
+    "expected_extraction": [
+      {"parameter": "property_type", "raw_value": "studio"},
+      {"parameter": "price_euro", "raw_value": "budget 700 euros"}
+    ],
+    "golden_json": {
+      "1": {"parameter": "property_type", "operator": "=", "value": "Studio"},
+      "2": {"parameter": "price_euro", "operator": "<=", "value": 700}
+    }
+  },
+  {
+    "query": "3-bedroom in Kreuzberg, minimum 65 square meters",
+    "expected_extraction": [
+      {"parameter": "rooms", "raw_value": "3-bedroom"},
+      {"parameter": "district", "raw_value": "Kreuzberg"},
+      {"parameter": "surface_m2", "raw_value": "minimum 65 square meters"}
+    ],
+    "golden_json": {
+      "1": {"parameter": "rooms", "operator": "=", "value": 3},
+      "2": {"parameter": "district", "operator": "=", "value": "Kreuzberg"},
+      "3": {"parameter": "surface_m2", "operator": ">=", "value": 65}
+    }
+  },
+  {
+    "query": "Affordable place near green spaces in Neukölln",
+    "expected_extraction": [
+      {"parameter": "price_euro", "raw_value": "affordable"},
+      {"parameter": "near_park", "raw_value": "near green spaces"},
+      {"parameter": "district", "raw_value": "Neukölln"}
+    ],
+    "golden_json": {
+      "1": {"parameter": "price_euro", "operator": "<=", "value": 1200},
+      "2": {"parameter": "near_park", "operator": "<=", "value": 0.5},
+      "3": {"parameter": "district", "operator": "=", "value": "Neukölln"}
+    }
+  },
+  {
+    "query": "2BR, around 1800 monthly",
+    "expected_extraction": [
+      {"parameter": "rooms", "raw_value": "2BR"},
+      {"parameter": "price_euro", "raw_value": "around 1800 monthly"}
+    ],
+    "golden_json": {
+      "1": {"parameter": "rooms", "operator": "=", "value": 2},
+      "2": {"parameter": "price_euro", "operator": "=", "value": 1800}
+    }
+  },
+  {
+    "query": "Spacious flat, no price limit, must be in Mitte",
+    "expected_extraction": [
+      {"parameter": "district", "raw_value": "Mitte"},
+      {"parameter": "price_euro", "raw_value": "no price limit"}
+    ],
+    "golden_json": {
+      "1": {"parameter": "district", "operator": "=", "value": "Mitte"}
+    }
+  },
+  {
+    "query": "Apartment less than 50 sqm, cheap",
+    "expected_extraction": [
+      {"parameter": "surface_m2", "raw_value": "less than 50 sqm"},
+      {"parameter": "price_euro", "raw_value": "cheap"}
+    ],
+    "golden_json": {
+      "1": {"parameter": "surface_m2", "operator": "<", "value": 50},
+      "2": {"parameter": "price_euro", "operator": "<=", "value": 1000}
+    }
+  },
+  {
+    "query": "I need 60-80 square meters with balcony",
+    "expected_extraction": [
+      {"parameter": "surface_m2", "raw_value": "60-80 square meters"},
+      {"parameter": "balcony", "raw_value": "with balcony"}
+    ],
+    "golden_json": {
+      "1": {"parameter": "surface_m2", "operator": ">=", "value": 60},
+      "2": {"parameter": "surface_m2", "operator": "<=", "value": 80},
+      "3": {"parameter": "balcony", "operator": "=", "value": true}
+    }
+  },
+  {
+    "query": "Looking for WG room in Friedrichshain under 600",
+    "expected_extraction": [
+      {"parameter": "property_type", "raw_value": "WG"},
+      {"parameter": "district", "raw_value": "Friedrichshain"},
+      {"parameter": "price_euro", "raw_value": "under 600"}
+    ],
+    "golden_json": {
+      "1": {"parameter": "property_type", "operator": "=", "value": "WG"},
+      "2": {"parameter": "district", "operator": "=", "value": "Friedrichshain"},
+      "3": {"parameter": "price_euro", "operator": "<=", "value": 600}
+    }
+  },
+  {
+    "query": "Big apartment over 100 square meters in Prenzlauer Berg",
+    "expected_extraction": [
+      {"parameter": "district", "raw_value": "Prenzlauer Berg"},
+      {"parameter": "surface_m2", "raw_value": "over 100 square meters"}
+    ],
+    "golden_json": {
+      "1": {"parameter": "surface_m2", "operator": ">", "value": 100},
+      "2": {"parameter": "district", "operator": "=", "value": "Prenzlauer Berg"}
+    }
+  },
+  {
+    "query": "New-build 2-room apartment in 10437 Prenzlauer Berg on the 4th floor, first tenant, with balcony, near a supermarket and pharmacy",
+    "expected_extraction": [
+      {"parameter": "rooms", "raw_value": "2-room"},
+      {"parameter": "postal_code", "raw_value": "10437"},
+      {"parameter": "district", "raw_value": "Prenzlauer Berg"},
+      {"parameter": "floor", "raw_value": "4th floor"},
+      {"parameter": "first_tenant", "raw_value": "first tenant"},
+      {"parameter": "balcony", "raw_value": "with balcony"},
+      {"parameter": "near_supermarket", "raw_value": "near a supermarket"},
+      {"parameter": "near_pharmacy", "raw_value": "near a pharmacy"}
+    ],
+    "golden_json": {
+      "1": {"parameter": "rooms", "operator": "=", "value": 2},
+      "2": {"parameter": "postal_code", "operator": "=", "value": 10437},
+      "3": {"parameter": "district", "operator": "=", "value": "Prenzlauer Berg"},
+      "4": {"parameter": "floor", "operator": "=", "value": 4},
+      "5": {"parameter": "first_tenant", "operator": "=", "value": true},
+      "6": {"parameter": "balcony", "operator": "=", "value": true},
+      "7": {"parameter": "near_supermarket", "operator": "<=", "value": 0.5},
+      "8": {"parameter": "near_pharmacy", "operator": "<=", "value": 0.5}
+    }
+  },
+  {
+    "query": "Family apartment in Wedding, at least 85 square meters, near kindergarten, school and playground, max 2000 euros",
+    "expected_extraction": [
+      {"parameter": "district", "raw_value": "Wedding"},
+      {"parameter": "surface_m2", "raw_value": "at least 85 square meters"},
+      {"parameter": "near_kindergarten", "raw_value": "near kindergarten"},
+      {"parameter": "near_school", "raw_value": "near school"},
+      {"parameter": "near_playground", "raw_value": "near playground"},
+      {"parameter": "price_euro", "raw_value": "max 2000 euros"}
+    ],
+    "golden_json": {
+      "1": {"parameter": "district", "operator": "=", "value": "Wedding"},
+      "2": {"parameter": "surface_m2", "operator": ">=", "value": 85},
+      "3": {"parameter": "near_kindergarten", "operator": "<=", "value": 0.5},
+      "4": {"parameter": "near_school", "operator": "<=", "value": 0.5},
+      "5": {"parameter": "near_playground", "operator": "<=", "value": 0.5},
+      "6": {"parameter": "price_euro", "operator": "<=", "value": 2000}
+    }
+  },
+  {
+    "query": "Gym lover flat in Friedrichshain, close to gym, hospital and public transport, 3 rooms, over 70 square meters",
+    "expected_extraction": [
+      {"parameter": "district", "raw_value": "Friedrichshain"},
+      {"parameter": "rooms", "raw_value": "3 rooms"},
+      {"parameter": "surface_m2", "raw_value": "over 70 square meters"},
+      {"parameter": "near_gym", "raw_value": "close to gym"},
+      {"parameter": "near_hospital", "raw_value": "close to hospital"},
+      {"parameter": "near_public_transport", "raw_value": "close to public transport"}
+    ],
+    "golden_json": {
+      "1": {"parameter": "district", "operator": "=", "value": "Friedrichshain"},
+      "2": {"parameter": "rooms", "operator": "=", "value": 3},
+      "3": {"parameter": "surface_m2", "operator": ">", "value": 70},
+      "4": {"parameter": "near_gym", "operator": "<=", "value": 0.5},
+      "5": {"parameter": "near_hospital", "operator": "<=", "value": 0.5},
+      "6": {"parameter": "near_public_transport", "operator": "<=", "value": 0.5}
+    }
+  },
+  {
+    "query": "Short-term entire apartment in Kreuzberg for 2 people, 3-5 nights, around 120 euros per night, with balcony",
+    "expected_extraction": [
+      {"parameter": "district", "raw_value": "Kreuzberg"},
+      {"parameter": "st_property_type", "raw_value": "entire apartment"},
+      {"parameter": "accommodates", "raw_value": "2 people"},
+      {"parameter": "minimum_nights", "raw_value": "3 nights"},
+      {"parameter": "maximum_nights", "raw_value": "5 nights"},
+      {"parameter": "nightly_price", "raw_value": "around 120 euros per night"},
+      {"parameter": "balcony", "raw_value": "with balcony"}
+    ],
+    "golden_json": {
+      "1": {"parameter": "district", "operator": "=", "value": "Kreuzberg"},
+      "2": {"parameter": "st_property_type", "operator": "=", "value": "entire apartment"},
+      "3": {"parameter": "accommodates", "operator": "=", "value": 2},
+      "4": {"parameter": "minimum_nights", "operator": ">=", "value": 3},
+      "5": {"parameter": "maximum_nights", "operator": "<=", "value": 5},
+      "6": {"parameter": "nightly_price", "operator": "=", "value": 120},
+      "7": {"parameter": "balcony", "operator": "=", "value": true}
+    }
+  },
+  {
+    "query": "Airbnb-style private room in Neukölln for 1 person, at least 2 nights, max 60 euros per night, shared bathroom, near U-Bahn",
+    "expected_extraction": [
+      {"parameter": "district", "raw_value": "Neukölln"},
+      {"parameter": "st_property_type", "raw_value": "private room"},
+      {"parameter": "accommodates", "raw_value": "1 person"},
+      {"parameter": "minimum_nights", "raw_value": "at least 2 nights"},
+      {"parameter": "nightly_price", "raw_value": "max 60 euros per night"},
+      {"parameter": "st_bathrooms", "raw_value": "shared bathroom"},
+      {"parameter": "near_public_transport", "raw_value": "near U-Bahn"}
+    ],
+    "golden_json": {
+      "1": {"parameter": "district", "operator": "=", "value": "Neukölln"},
+      "2": {"parameter": "st_property_type", "operator": "=", "value": "private room"},
+      "3": {"parameter": "accommodates", "operator": "=", "value": 1},
+      "4": {"parameter": "minimum_nights", "operator": ">=", "value": 2},
+      "5": {"parameter": "nightly_price", "operator": "<=", "value": 60},
+      "6": {"parameter": "st_bathrooms", "operator": "=", "value": "shared"},
+      "7": {"parameter": "near_public_transport", "operator": "<=", "value": 0.5}
+    }
+  },
+  {
+    "query": "Family holiday home in Pankow with 3 bedrooms and 2 bathrooms, garden near a park and pool, up to 6 guests, 5-7 nights, nightly budget up to 200 euros",
+    "expected_extraction": [
+      {"parameter": "district", "raw_value": "Pankow"},
+      {"parameter": "st_property_type", "raw_value": "holiday home"},
+      {"parameter": "st_bedrooms", "raw_value": "3 bedrooms"},
+      {"parameter": "st_bathrooms", "raw_value": "2 bathrooms"},
+      {"parameter": "near_park", "raw_value": "near a park"},
+      {"parameter": "near_pool", "raw_value": "near pool"},
+      {"parameter": "accommodates", "raw_value": "up to 6 guests"},
+      {"parameter": "minimum_nights", "raw_value": "5 nights"},
+      {"parameter": "maximum_nights", "raw_value": "7 nights"},
+      {"parameter": "nightly_price", "raw_value": "nightly budget up to 200 euros"}
+    ],
+    "golden_json": {
+      "1": {"parameter": "district", "operator": "=", "value": "Pankow"},
+      "2": {"parameter": "st_property_type", "operator": "=", "value": "holiday home"},
+      "3": {"parameter": "st_bedrooms", "operator": "=", "value": 3},
+      "4": {"parameter": "st_bathrooms", "operator": "=", "value": 2},
+      "5": {"parameter": "near_park", "operator": "<=", "value": 0.5},
+      "6": {"parameter": "near_pool", "operator": "<=", "value": 0.5},
+      "7": {"parameter": "accommodates", "operator": "<=", "value": 6},
+      "8": {"parameter": "minimum_nights", "operator": ">=", "value": 5},
+      "9": {"parameter": "maximum_nights", "operator": "<=", "value": 7},
+      "10": {"parameter": "nightly_price", "operator": "<=", "value": 200}
+    }
+  },
+  {
+    "query": "Karlshorst: 2 rooms, max 1350 euros, near a park and public transport",
+    "expected_extraction": [
+      {"parameter": "district", "raw_value": "Karlshorst"},
+      {"parameter": "rooms", "raw_value": "2 rooms"},
+      {"parameter": "price_euro", "raw_value": "max 1350 euros"},
+      {"parameter": "near_park", "raw_value": "near a park"},
+      {"parameter": "near_public_transport", "raw_value": "near public transport"}
+    ],
+    "golden_json": {
+      "1": {"parameter": "district", "operator": "=", "value": "Karlshorst"},
+      "2": {"parameter": "rooms", "operator": "=", "value": 2},
+      "3": {"parameter": "price_euro", "operator": "<=", "value": 1350},
+      "4": {"parameter": "near_park", "operator": "<=", "value": 0.5},
+      "5": {"parameter": "near_public_transport", "operator": "<=", "value": 0.5}
+    }
+  },
+  {
+    "query": "Studio in Mariendorf, under 820 euros, no balcony",
+    "expected_extraction": [
+      {"parameter": "district", "raw_value": "Mariendorf"},
+      {"parameter": "property_type", "raw_value": "studio"},
+      {"parameter": "price_euro", "raw_value": "under 820 euros"},
+      {"parameter": "balcony", "raw_value": "no balcony"}
+    ],
+    "golden_json": {
+      "1": {"parameter": "district", "operator": "=", "value": "Mariendorf"},
+      "2": {"parameter": "property_type", "operator": "=", "value": "Studio"},
+      "3": {"parameter": "price_euro", "operator": "<=", "value": 820},
+      "4": {"parameter": "balcony", "operator": "=", "value": false}
+    }
+  },
+  {
+    "query": "Alt-Treptow: at least 60 sqm, budget between 1400 and 1900",
+    "expected_extraction": [
+      {"parameter": "district", "raw_value": "Alt-Treptow"},
+      {"parameter": "surface_m2", "raw_value": "at least 60 sqm"},
+      {"parameter": "price_euro", "raw_value": "budget between 1400 and 1900"}
+    ],
+    "golden_json": {
+      "1": {"parameter": "district", "operator": "=", "value": "Alt-Treptow"},
+      "2": {"parameter": "surface_m2", "operator": ">=", "value": 60},
+      "3": {"parameter": "price_euro", "operator": ">=", "value": 1400},
+      "4": {"parameter": "price_euro", "operator": "<=", "value": 1900}
+    }
+  },
+  {
+    "query": "Hellersdorf: less than 45 sqm, cheap (max 950 euros)",
+    "expected_extraction": [
+      {"parameter": "district", "raw_value": "Hellersdorf"},
+      {"parameter": "surface_m2", "raw_value": "less than 45 sqm"},
+      {"parameter": "price_euro", "raw_value": "max 950 euros"}
+    ],
+    "golden_json": {
+      "1": {"parameter": "district", "operator": "=", "value": "Hellersdorf"},
+      "2": {"parameter": "surface_m2", "operator": "<", "value": 45},
+      "3": {"parameter": "price_euro", "operator": "<=", "value": 950}
+    }
+  },
+  {
+    "query": "3 rooms in Britz, minimum 70 sqm, with balcony",
+    "expected_extraction": [
+      {"parameter": "district", "raw_value": "Britz"},
+      {"parameter": "rooms", "raw_value": "3 rooms"},
+      {"parameter": "surface_m2", "raw_value": "minimum 70 sqm"},
+      {"parameter": "balcony", "raw_value": "with balcony"}
+    ],
+    "golden_json": {
+      "1": {"parameter": "district", "operator": "=", "value": "Britz"},
+      "2": {"parameter": "rooms", "operator": "=", "value": 3},
+      "3": {"parameter": "surface_m2", "operator": ">=", "value": 70},
+      "4": {"parameter": "balcony", "operator": "=", "value": true}
+    }
+  },
+  {
+    "query": "Rummelsburg: around 1500 euros, close to a pharmacy and supermarket",
+    "expected_extraction": [
+      {"parameter": "district", "raw_value": "Rummelsburg"},
+      {"parameter": "price_euro", "raw_value": "around 1500 euros"},
+      {"parameter": "near_pharmacy", "raw_value": "close to a pharmacy"},
+      {"parameter": "near_supermarket", "raw_value": "close to a supermarket"}
+    ],
+    "golden_json": {
+      "1": {"parameter": "district", "operator": "=", "value": "Rummelsburg"},
+      "2": {"parameter": "price_euro", "operator": "=", "value": 1500},
+      "3": {"parameter": "near_pharmacy", "operator": "<=", "value": 0.5},
+      "4": {"parameter": "near_supermarket", "operator": "<=", "value": 0.5}
+    }
+  },
+  {
+    "query": "Falkensee area is too far—only within Berlin: looking in Frohnau for 2 rooms under 1550",
+    "expected_extraction": [
+      {"parameter": "district", "raw_value": "Frohnau"},
+      {"parameter": "rooms", "raw_value": "2 rooms"},
+      {"parameter": "price_euro", "raw_value": "under 1550"}
+    ],
+    "golden_json": {
+      "1": {"parameter": "district", "operator": "=", "value": "Frohnau"},
+      "2": {"parameter": "rooms", "operator": "=", "value": 2},
+      "3": {"parameter": "price_euro", "operator": "<=", "value": 1550}
+    }
+  },
+  {
+    "query": "Postal code 12163, 1-room, third floor",
+    "expected_extraction": [
+      {"parameter": "postal_code", "raw_value": "12163"},
+      {"parameter": "rooms", "raw_value": "1-room"},
+      {"parameter": "floor", "raw_value": "third floor"}
+    ],
+    "golden_json": {
+      "1": {"parameter": "postal_code", "operator": "=", "value": 12163},
+      "2": {"parameter": "rooms", "operator": "=", "value": 1},
+      "3": {"parameter": "floor", "operator": "=", "value": 3}
+    }
+  },
+  {
+    "query": "Bohnsdorf: 4 rooms, max 2600 euros, near a school and playground",
+    "expected_extraction": [
+      {"parameter": "district", "raw_value": "Bohnsdorf"},
+      {"parameter": "rooms", "raw_value": "4 rooms"},
+      {"parameter": "price_euro", "raw_value": "max 2600 euros"},
+      {"parameter": "near_school", "raw_value": "near a school"},
+      {"parameter": "near_playground", "raw_value": "near playground"}
+    ],
+    "golden_json": {
+      "1": {"parameter": "district", "operator": "=", "value": "Bohnsdorf"},
+      "2": {"parameter": "rooms", "operator": "=", "value": 4},
+      "3": {"parameter": "price_euro", "operator": "<=", "value": 2600},
+      "4": {"parameter": "near_school", "operator": "<=", "value": 0.5},
+      "5": {"parameter": "near_playground", "operator": "<=", "value": 0.5}
+    }
+  },
+  {
+    "query": "I’m ok with smaller: 2 rooms in Johannisthal, 45-55 sqm",
+    "expected_extraction": [
+      {"parameter": "district", "raw_value": "Johannisthal"},
+      {"parameter": "rooms", "raw_value": "2 rooms"},
+      {"parameter": "surface_m2", "raw_value": "45-55 sqm"}
+    ],
+    "golden_json": {
+      "1": {"parameter": "district", "operator": "=", "value": "Johannisthal"},
+      "2": {"parameter": "rooms", "operator": "=", "value": 2},
+      "3": {"parameter": "surface_m2", "operator": ">=", "value": 45},
+      "4": {"parameter": "surface_m2", "operator": "<=", "value": 55}
+    }
+  },
+  {
+    "query": "Buckow: over 85 square meters, around 2100 euros, close to a hospital",
+    "expected_extraction": [
+      {"parameter": "district", "raw_value": "Buckow"},
+      {"parameter": "surface_m2", "raw_value": "over 85 square meters"},
+      {"parameter": "price_euro", "raw_value": "around 2100 euros"},
+      {"parameter": "near_hospital", "raw_value": "close to a hospital"}
+    ],
+    "golden_json": {
+      "1": {"parameter": "district", "operator": "=", "value": "Buckow"},
+      "2": {"parameter": "surface_m2", "operator": ">", "value": 85},
+      "3": {"parameter": "price_euro", "operator": "=", "value": 2100},
+      "4": {"parameter": "near_hospital", "operator": "<=", "value": 0.5}
+    }
+  },
+  {
+    "query": "Köpenick: 3 rooms, at least 72 sqm, first tenant",
+    "expected_extraction": [
+      {"parameter": "district", "raw_value": "Köpenick"},
+      {"parameter": "rooms", "raw_value": "3 rooms"},
+      {"parameter": "surface_m2", "raw_value": "at least 72 sqm"},
+      {"parameter": "first_tenant", "raw_value": "first tenant"}
+    ],
+    "golden_json": {
+      "1": {"parameter": "district", "operator": "=", "value": "Köpenick"},
+      "2": {"parameter": "rooms", "operator": "=", "value": 3},
+      "3": {"parameter": "surface_m2", "operator": ">=", "value": 72},
+      "4": {"parameter": "first_tenant", "operator": "=", "value": true}
+    }
+  },
+  {
+    "query": "Near gym matters: Schöneweide, 2 rooms, max 1450 euros, close to a gym",
+    "expected_extraction": [
+      {"parameter": "district", "raw_value": "Schöneweide"},
+      {"parameter": "rooms", "raw_value": "2 rooms"},
+      {"parameter": "price_euro", "raw_value": "max 1450 euros"},
+      {"parameter": "near_gym", "raw_value": "close to a gym"}
+    ],
+    "golden_json": {
+      "1": {"parameter": "district", "operator": "=", "value": "Schöneweide"},
+      "2": {"parameter": "rooms", "operator": "=", "value": 2},
+      "3": {"parameter": "price_euro", "operator": "<=", "value": 1450},
+      "4": {"parameter": "near_gym", "operator": "<=", "value": 0.5}
+    }
+  },
+  {
+    "query": "Budget 1750 in Plänterwald, must be near a park",
+    "expected_extraction": [
+      {"parameter": "district", "raw_value": "Plänterwald"},
+      {"parameter": "price_euro", "raw_value": "budget 1750"},
+      {"parameter": "near_park", "raw_value": "near a park"}
+    ],
+    "golden_json": {
+      "1": {"parameter": "district", "operator": "=", "value": "Plänterwald"},
+      "2": {"parameter": "price_euro", "operator": "=", "value": 1750},
+      "3": {"parameter": "near_park", "operator": "<=", "value": 0.5}
+    }
+  },
+  {
+    "query": "No budget limit, but only in Grunewald with at least 95 sqm",
+    "expected_extraction": [
+      {"parameter": "district", "raw_value": "Grunewald"},
+      {"parameter": "price_euro", "raw_value": "no budget limit"},
+      {"parameter": "surface_m2", "raw_value": "at least 95 sqm"}
+    ],
+    "golden_json": {
+      "1": {"parameter": "district", "operator": "=", "value": "Grunewald"},
+      "2": {"parameter": "surface_m2", "operator": ">=", "value": 95}
+    }
+  },
+  {
+    "query": "WG in Moabit up to 700 euros, close to U-Bahn",
+    "expected_extraction": [
+      {"parameter": "property_type", "raw_value": "WG"},
+      {"parameter": "district", "raw_value": "Moabit"},
+      {"parameter": "price_euro", "raw_value": "up to 700 euros"},
+      {"parameter": "near_public_transport", "raw_value": "close to U-Bahn"}
+    ],
+    "golden_json": {
+      "1": {"parameter": "property_type", "operator": "=", "value": "WG"},
+      "2": {"parameter": "district", "operator": "=", "value": "Moabit"},
+      "3": {"parameter": "price_euro", "operator": "<=", "value": 700},
+      "4": {"parameter": "near_public_transport", "operator": "<=", "value": 0.5}
+    }
+  },
+  {
+    "query": "Family-friendly in Waidmannslust: 3 rooms, near kindergarten and school, max 2200",
+    "expected_extraction": [
+      {"parameter": "district", "raw_value": "Waidmannslust"},
+      {"parameter": "rooms", "raw_value": "3 rooms"},
+      {"parameter": "near_kindergarten", "raw_value": "near kindergarten"},
+      {"parameter": "near_school", "raw_value": "near school"},
+      {"parameter": "price_euro", "raw_value": "max 2200"}
+    ],
+    "golden_json": {
+      "1": {"parameter": "district", "operator": "=", "value": "Waidmannslust"},
+      "2": {"parameter": "rooms", "operator": "=", "value": 3},
+      "3": {"parameter": "near_kindergarten", "operator": "<=", "value": 0.5},
+      "4": {"parameter": "near_school", "operator": "<=", "value": 0.5},
+      "5": {"parameter": "price_euro", "operator": "<=", "value": 2200}
+    }
+  },
+  {
+    "query": "Short-term: entire apartment in Moabit for 3 people, 2-4 nights, max 140 euros per night",
+    "expected_extraction": [
+      {"parameter": "district", "raw_value": "Moabit"},
+      {"parameter": "st_property_type", "raw_value": "entire apartment"},
+      {"parameter": "accommodates", "raw_value": "3 people"},
+      {"parameter": "minimum_nights", "raw_value": "2 nights"},
+      {"parameter": "maximum_nights", "raw_value": "4 nights"},
+      {"parameter": "nightly_price", "raw_value": "max 140 euros per night"}
+    ],
+    "golden_json": {
+      "1": {"parameter": "district", "operator": "=", "value": "Moabit"},
+      "2": {"parameter": "st_property_type", "operator": "=", "value": "entire apartment"},
+      "3": {"parameter": "accommodates", "operator": "=", "value": 3},
+      "4": {"parameter": "minimum_nights", "operator": ">=", "value": 2},
+      "5": {"parameter": "maximum_nights", "operator": "<=", "value": 4},
+      "6": {"parameter": "nightly_price", "operator": "<=", "value": 140}
+    }
+  },
+  {
+    "query": "Short-term: private room in Lichtenrade for 1 person, at least 5 nights, around 55 euros/night, shared bathroom",
+    "expected_extraction": [
+      {"parameter": "district", "raw_value": "Lichtenrade"},
+      {"parameter": "st_property_type", "raw_value": "private room"},
+      {"parameter": "accommodates", "raw_value": "1 person"},
+      {"parameter": "minimum_nights", "raw_value": "at least 5 nights"},
+      {"parameter": "nightly_price", "raw_value": "around 55 euros/night"},
+      {"parameter": "st_bathrooms", "raw_value": "shared bathroom"}
+    ],
+    "golden_json": {
+      "1": {"parameter": "district", "operator": "=", "value": "Lichtenrade"},
+      "2": {"parameter": "st_property_type", "operator": "=", "value": "private room"},
+      "3": {"parameter": "accommodates", "operator": "=", "value": 1},
+      "4": {"parameter": "minimum_nights", "operator": ">=", "value": 5},
+      "5": {"parameter": "nightly_price", "operator": "=", "value": 55},
+      "6": {"parameter": "st_bathrooms", "operator": "=", "value": "shared"}
+    }
+  },
+  {
+    "query": "Short-term holiday home in Gatow for up to 5 guests, 6-8 nights, max 180 euros/night, near a pool",
+    "expected_extraction": [
+      {"parameter": "district", "raw_value": "Gatow"},
+      {"parameter": "st_property_type", "raw_value": "holiday home"},
+      {"parameter": "accommodates", "raw_value": "up to 5 guests"},
+      {"parameter": "minimum_nights", "raw_value": "6 nights"},
+      {"parameter": "maximum_nights", "raw_value": "8 nights"},
+      {"parameter": "nightly_price", "raw_value": "max 180 euros/night"},
+      {"parameter": "near_pool", "raw_value": "near a pool"}
+    ],
+    "golden_json": {
+      "1": {"parameter": "district", "operator": "=", "value": "Gatow"},
+      "2": {"parameter": "st_property_type", "operator": "=", "value": "holiday home"},
+      "3": {"parameter": "accommodates", "operator": "<=", "value": 5},
+      "4": {"parameter": "minimum_nights", "operator": ">=", "value": 6},
+      "5": {"parameter": "maximum_nights", "operator": "<=", "value": 8},
+      "6": {"parameter": "nightly_price", "operator": "<=", "value": 180},
+      "7": {"parameter": "near_pool", "operator": "<=", "value": 0.5}
+    }
+  },
+  {
+    "query": "Range surface + budget: Hermsdorf 80-95 sqm, 1800-2200 euros",
+    "expected_extraction": [
+      {"parameter": "district", "raw_value": "Hermsdorf"},
+      {"parameter": "surface_m2", "raw_value": "80-95 sqm"},
+      {"parameter": "price_euro", "raw_value": "1800-2200 euros"}
+    ],
+    "golden_json": {
+      "1": {"parameter": "district", "operator": "=", "value": "Hermsdorf"},
+      "2": {"parameter": "surface_m2", "operator": ">=", "value": 80},
+      "3": {"parameter": "surface_m2", "operator": "<=", "value": 95},
+      "4": {"parameter": "price_euro", "operator": ">=", "value": 1800},
+      "5": {"parameter": "price_euro", "operator": "<=", "value": 2200}
+    }
+  },
+  {
+    "query": "Postal code 13156, 2 rooms, second floor, with balcony",
+    "expected_extraction": [
+      {"parameter": "postal_code", "raw_value": "13156"},
+      {"parameter": "rooms", "raw_value": "2 rooms"},
+      {"parameter": "floor", "raw_value": "second floor"},
+      {"parameter": "balcony", "raw_value": "with balcony"}
+    ],
+    "golden_json": {
+      "1": {"parameter": "postal_code", "operator": "=", "value": 13156},
+      "2": {"parameter": "rooms", "operator": "=", "value": 2},
+      "3": {"parameter": "floor", "operator": "=", "value": 2},
+      "4": {"parameter": "balcony", "operator": "=", "value": true}
+    }
+  },
+  {
+    "query": "Need to be near school + pharmacy: Karl-Heinz-Kiez, max 2000, 3 rooms",
+    "expected_extraction": [
+      {"parameter": "district", "raw_value": "Karl-Heinz-Kiez"},
+      {"parameter": "price_euro", "raw_value": "max 2000"},
+      {"parameter": "rooms", "raw_value": "3 rooms"},
+      {"parameter": "near_school", "raw_value": "near school"},
+      {"parameter": "near_pharmacy", "raw_value": "near pharmacy"}
+    ],
+    "golden_json": {
+      "1": {"parameter": "district", "operator": "=", "value": "Karl-Heinz-Kiez"},
+      "2": {"parameter": "price_euro", "operator": "<=", "value": 2000},
+      "3": {"parameter": "rooms", "operator": "=", "value": 3},
+      "4": {"parameter": "near_school", "operator": "<=", "value": 0.5},
+      "5": {"parameter": "near_pharmacy", "operator": "<=", "value": 0.5}
+    }
+  },
+  {
+    "query": "Only constraint: in Siemensstadt and close to public transport",
+    "expected_extraction": [
+      {"parameter": "district", "raw_value": "Siemensstadt"},
+      {"parameter": "near_public_transport", "raw_value": "close to public transport"}
+    ],
+    "golden_json": {
+      "1": {"parameter": "district", "operator": "=", "value": "Siemensstadt"},
+      "2": {"parameter": "near_public_transport", "operator": "<=", "value": 0.5}
+    }
+  }
+]

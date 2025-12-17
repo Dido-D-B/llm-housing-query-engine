@@ -1,0 +1,40 @@
+# Python cache / compiled
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+*.so
+
+# Virtual environments
+.venv/
+venv/
+env/
+ENV/
+
+# IDE / OS junk
+.vscode/
+.idea/
+.DS_Store
+
+# Logs + run artifacts
+logs/
+*.log
+
+# Model + LLM caches
+*.jsonl
+*.ckpt
+*.model
+*.bin
+
+# Streamlit cache
+.streamlit/
+**/.streamlit/secrets.toml
+
+# allow the version‑controlled test sets
+!data/test/*.json
+
+# Environment vars + secrets
+.env
+.env.*
+*.token
+*.key

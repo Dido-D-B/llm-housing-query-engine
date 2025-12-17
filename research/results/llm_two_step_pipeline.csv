@@ -1,0 +1,117 @@
+query,raw_extraction,parsed_extraction,json_string,parse_ok,error,num_filters,parameters,schema_ok,schema_issues
+"I'm looking for a place in Neukölln, close to a park, under 1500 euros","district: Neukölln
+nearest_park_km: close to a park
+price_euro: under 1500","[{'parameter': 'district', 'raw_value': 'Neukölln'}, {'parameter': 'nearest_park_km', 'raw_value': 'close to a park'}, {'parameter': 'price_euro', 'raw_value': 'under 1500'}]","{
+  ""1"": {""parameter"": ""district"", ""operator"": ""="", ""value"": ""Neukölln""},
+  ""2"": {""parameter"": ""nearest_park_km"", ""operator"": ""<="", ""value"": 0.5},
+  ""3"": {""parameter"": ""price_euro"", ""operator"": ""<="", ""value"": 1500}
+}",True,,3,"['district', 'nearest_park_km', 'price_euro']",True,
+"Affordable studio apartment, maximum 900 per month",price_euro: under 900,"[{'parameter': 'price_euro', 'raw_value': 'under 900'}]","{
+  ""1"": {""parameter"": ""price_euro"", ""operator"": ""<="", ""value"": 900},
+  ""2"": {""parameter"": ""rooms"", ""operator"": ""="", ""value"": 1}
+}",True,,2,"['price_euro', 'rooms']",True,
+2 bedroom flat in Friedrichshain with balcony,"rooms: 2 bedroom
+district: Friedrichshain
+balcony: with balcony","[{'parameter': 'rooms', 'raw_value': '2 bedroom'}, {'parameter': 'district', 'raw_value': 'Friedrichshain'}, {'parameter': 'balcony', 'raw_value': 'with balcony'}]","{
+  ""1"": {""parameter"": ""rooms"", ""operator"": ""="", ""value"": ""2 bedroom""},
+  ""2"": {""parameter"": ""district"", ""operator"": ""="", ""value"": ""Friedrichshain""},
+  ""3"": {""parameter"": ""balcony"", ""operator"": ""="", ""value"": true}
+}",True,,3,"['rooms', 'district', 'balcony']",False,1: value '2 bedroom' should be a number for 'rooms'
+Large apartment at least 80 square meters,surface_m2: at least 80,"[{'parameter': 'surface_m2', 'raw_value': 'at least 80'}]","{
+  ""1"": {""parameter"": ""surface_m2"", ""operator"": "">="", ""value"": 80}
+}",True,,1,['surface_m2'],True,
+"3BR in Mitte, budget between 1500 and 2000","rooms: 3BR
+district: Mitte
+price_euro: between 1500 and 2000","[{'parameter': 'rooms', 'raw_value': '3BR'}, {'parameter': 'district', 'raw_value': 'Mitte'}, {'parameter': 'price_euro', 'raw_value': 'between 1500 and 2000'}]","{
+  ""1"": {""parameter"": ""rooms"", ""operator"": ""="", ""value"": ""3""},
+  ""2"": {""parameter"": ""district"", ""operator"": ""="", ""value"": ""Mitte""},
+  ""3"": {""parameter"": ""price_euro"", ""operator"": ""<="", ""value"": 2000}
+}",True,,3,"['rooms', 'district', 'price_euro']",False,1: value '3' should be a number for 'rooms'
+"Spacious place with balcony, at least 70 sqm","surface_m2: at least 70 sqm
+balcony: with balcony","[{'parameter': 'surface_m2', 'raw_value': 'at least 70 sqm'}, {'parameter': 'balcony', 'raw_value': 'with balcony'}]","{
+  ""1"": {""parameter"": ""surface_m2"", ""operator"": "">="", ""value"": 70},
+  ""2"": {""parameter"": ""balcony"", ""operator"": ""="", ""value"": true}
+}",True,,2,"['surface_m2', 'balcony']",True,
+Cheap apartment near public transport,"price_euro: cheap
+nearest_park_km: near public transport","[{'parameter': 'price_euro', 'raw_value': 'cheap'}, {'parameter': 'nearest_park_km', 'raw_value': 'near public transport'}]","{
+  ""1"": {""parameter"": ""price_euro"", ""operator"": ""<="", ""value"": 1000},
+  ""2"": {""parameter"": ""nearest_park_km"", ""operator"": ""<="", ""value"": 0.5}
+}",True,,2,"['price_euro', 'nearest_park_km']",True,
+1-room apartment in Charlottenburg under 1200,"district: Charlottenburg
+rooms: 1 room
+price_euro: under 1200","[{'parameter': 'district', 'raw_value': 'Charlottenburg'}, {'parameter': 'rooms', 'raw_value': '1 room'}, {'parameter': 'price_euro', 'raw_value': 'under 1200'}]","{
+  ""1"": {""parameter"": ""district"", ""operator"": ""="", ""value"": ""Charlottenburg""},
+  ""2"": {""parameter"": ""rooms"", ""operator"": ""="", ""value"": ""1 room""},
+  ""3"": {""parameter"": ""price_euro"", ""operator"": ""<="", ""value"": 1200}
+}",True,,3,"['district', 'rooms', 'price_euro']",False,2: value '1 room' should be a number for 'rooms'
+Looking for something in Pankow with good public transport connection,"district: Pankow
+nearest_park_km: good public transport connection","[{'parameter': 'district', 'raw_value': 'Pankow'}, {'parameter': 'nearest_park_km', 'raw_value': 'good public transport connection'}]","{
+  ""1"": {""parameter"": ""district"", ""operator"": ""="", ""value"": ""Pankow""},
+  ""2"": {""parameter"": ""nearest_park_km"", ""operator"": ""<="", ""value"": 0.5}
+}",True,,2,"['district', 'nearest_park_km']",True,
+"4 rooms, must have balcony, max 2500 euros","rooms: 4 rooms
+balcony: with balcony
+price_euro: max 2500 euros","[{'parameter': 'rooms', 'raw_value': '4 rooms'}, {'parameter': 'balcony', 'raw_value': 'with balcony'}, {'parameter': 'price_euro', 'raw_value': 'max 2500 euros'}]","{
+  ""1"": {""parameter"": ""rooms"", ""operator"": ""="", ""value"": 4},
+  ""2"": {""parameter"": ""balcony"", ""operator"": ""="", ""value"": true},
+  ""3"": {""parameter"": ""price_euro"", ""operator"": ""<="", ""value"": 2500}
+}",True,,3,"['rooms', 'balcony', 'price_euro']",True,
+Apartment in Tempelhof-Schöneberg without balcony,"district: Tempelhof-Schöneberg
+price_euro: none
+rooms: none
+surface_m2: none
+nearest_park_km: none
+balcony: without balcony","[{'parameter': 'district', 'raw_value': 'Tempelhof-Schöneberg'}, {'parameter': 'price_euro', 'raw_value': 'none'}, {'parameter': 'rooms', 'raw_value': 'none'}, {'parameter': 'surface_m2', 'raw_value': 'none'}, {'parameter': 'nearest_park_km', 'raw_value': 'none'}, {'parameter': 'balcony', 'raw_value': 'without balcony'}]","{
+  ""1"": {""parameter"": ""district"", ""operator"": ""="", ""value"": ""Tempelhof-Schöneberg""},
+  ""2"": {""parameter"": ""balcony"", ""operator"": ""="", ""value"": false}
+}",True,,2,"['district', 'balcony']",True,
+"Small studio, budget 700 euros","price_euro: 700 euros
+rooms: small studio","[{'parameter': 'price_euro', 'raw_value': '700 euros'}, {'parameter': 'rooms', 'raw_value': 'small studio'}]","{
+  ""1"": {""parameter"": ""price_euro"", ""operator"": ""<="", ""value"": 700},
+  ""2"": {""parameter"": ""rooms"", ""operator"": ""="", ""value"": ""1""}
+}",True,,2,"['price_euro', 'rooms']",False,2: value '1' should be a number for 'rooms'
+"3-bedroom in Kreuzberg, minimum 65 square meters","rooms: 3 bedrooms
+district: Kreuzberg
+surface_m2: minimum 65 square meters","[{'parameter': 'rooms', 'raw_value': '3 bedrooms'}, {'parameter': 'district', 'raw_value': 'Kreuzberg'}, {'parameter': 'surface_m2', 'raw_value': 'minimum 65 square meters'}]","{
+  ""1"": {""parameter"": ""rooms"", ""operator"": ""="", ""value"": 3},
+  ""2"": {""parameter"": ""district"", ""operator"": ""="", ""value"": ""Kreuzberg""},
+  ""3"": {""parameter"": ""surface_m2"", ""operator"": "">="", ""value"": 65}
+}",True,,3,"['rooms', 'district', 'surface_m2']",True,
+Affordable place near green spaces in Neukölln,"district: Neukölln
+nearest_park_km: near green spaces","[{'parameter': 'district', 'raw_value': 'Neukölln'}, {'parameter': 'nearest_park_km', 'raw_value': 'near green spaces'}]","{
+  ""1"": {""parameter"": ""district"", ""operator"": ""="", ""value"": ""Neukölln""},
+  ""2"": {""parameter"": ""nearest_park_km"", ""operator"": ""<="", ""value"": 0.5}
+}",True,,2,"['district', 'nearest_park_km']",True,
+"2BR, around 1800 monthly","rooms: 2BR
+price_euro: around 1800","[{'parameter': 'rooms', 'raw_value': '2BR'}, {'parameter': 'price_euro', 'raw_value': 'around 1800'}]","{
+  ""1"": {""parameter"": ""rooms"", ""operator"": ""="", ""value"": ""2""},
+  ""2"": {""parameter"": ""price_euro"", ""operator"": ""<="", ""value"": 1800}
+}",True,,2,"['rooms', 'price_euro']",False,1: value '2' should be a number for 'rooms'
+"Spacious flat, no price limit, must be in Mitte","district: Mitte
+surface_m2: spacious
+none","[{'parameter': 'district', 'raw_value': 'Mitte'}, {'parameter': 'surface_m2', 'raw_value': 'spacious'}]","{
+  ""1"": {""parameter"": ""district"", ""operator"": ""="", ""value"": ""Mitte""},
+  ""2"": {""parameter"": ""surface_m2"", ""operator"": ""<="", ""value"": ""spacious""}
+}",True,,2,"['district', 'surface_m2']",False,2: value 'spacious' should be a number for 'surface_m2'
+"Apartment less than 50 sqm, cheap","price_euro: cheap
+surface_m2: less than 50 sqm","[{'parameter': 'price_euro', 'raw_value': 'cheap'}, {'parameter': 'surface_m2', 'raw_value': 'less than 50 sqm'}]","{
+  ""1"": {""parameter"": ""price_euro"", ""operator"": ""<="", ""value"": 1000},
+  ""2"": {""parameter"": ""surface_m2"", ""operator"": ""<"", ""value"": 50}
+}",True,,2,"['price_euro', 'surface_m2']",True,
+I need 60-80 square meters with balcony,"surface_m2: 60-80 square meters
+balcony: with balcony","[{'parameter': 'surface_m2', 'raw_value': '60-80 square meters'}, {'parameter': 'balcony', 'raw_value': 'with balcony'}]","{
+  ""1"": {""parameter"": ""surface_m2"", ""operator"": ""<="", ""value"": ""80""},
+  ""2"": {""parameter"": ""surface_m2"", ""operator"": "">="", ""value"": ""60""},
+  ""3"": {""parameter"": ""nearest_park_km"", ""operator"": ""<="", ""value"": ""0.5""},
+  ""4"": {""parameter"": ""balcony"", ""operator"": ""="", ""value"": true}
+}",True,,4,"['surface_m2', 'surface_m2', 'nearest_park_km', 'balcony']",False,1: value '80' should be a number for 'surface_m2'; 2: value '60' should be a number for 'surface_m2'; 3: value '0.5' should be a number for 'nearest_park_km'
+Looking for WG room in Friedrichshain under 600,"district: Friedrichshain
+price_euro: under 600","[{'parameter': 'district', 'raw_value': 'Friedrichshain'}, {'parameter': 'price_euro', 'raw_value': 'under 600'}]","{
+  ""1"": {""parameter"": ""district"", ""operator"": ""="", ""value"": ""Friedrichshain""},
+  ""2"": {""parameter"": ""price_euro"", ""operator"": ""<="", ""value"": 600}
+}",True,,2,"['district', 'price_euro']",True,
+Big apartment over 100 square meters in Prenzlauer Berg,"surface_m2: over 100 square meters
+district: Prenzlauer Berg","[{'parameter': 'surface_m2', 'raw_value': 'over 100 square meters'}, {'parameter': 'district', 'raw_value': 'Prenzlauer Berg'}]","{
+  ""1"": {""parameter"": ""surface_m2"", ""operator"": ""<="", ""value"": 100},
+  ""2"": {""parameter"": ""district"", ""operator"": ""="", ""value"": ""Prenzlauer Berg""}
+}",True,,2,"['surface_m2', 'district']",True,

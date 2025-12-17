@@ -1,0 +1,177 @@
+{
+  "version": "1.0",
+  "group_id": "extraction_basic_v1",
+  "description": "Basic extraction examples for default detailed prompt (v1)",
+  "num_examples": 8,
+  "use_case": "Standard detailed prompt with clear instructions",
+  "examples": [
+    {
+      "id": "extract_basic_01",
+      "query": "I'm looking for a place in Neukölln, close to a park, under 1500 euros",
+      "extracted_parameters": [
+        {
+          "parameter": "district",
+          "raw_value": "Neukölln"
+        },
+        {
+          "parameter": "near_park",
+          "raw_value": "close to a park"
+        },
+        {
+          "parameter": "price_euro",
+          "raw_value": "under 1500 euros"
+        }
+      ],
+      "expected_output": "district: Neukölln\nnear_park: close to a park\nprice_euro: under 1500 euros",
+      "category": "basic",
+      "difficulty": "easy",
+      "notes": "From EXTENDED_TEST_SET[0]"
+    },
+    {
+      "id": "extract_basic_02",
+      "query": "Affordable studio apartment, maximum 900 per month",
+      "extracted_parameters": [
+        {
+          "parameter": "rooms",
+          "raw_value": "studio"
+        },
+        {
+          "parameter": "property_type",
+          "raw_value": "studio"
+        },
+        {
+          "parameter": "price_euro",
+          "raw_value": "maximum 900 per month"
+        }
+      ],
+      "expected_output": "rooms: studio\nproperty_type: studio\nprice_euro: maximum 900 per month",
+      "category": "basic",
+      "difficulty": "easy",
+      "notes": "From EXTENDED_TEST_SET[1]"
+    },
+    {
+      "id": "extract_basic_03",
+      "query": "2 bedroom flat in Friedrichshain with balcony",
+      "extracted_parameters": [
+        {
+          "parameter": "rooms",
+          "raw_value": "2 bedroom"
+        },
+        {
+          "parameter": "district",
+          "raw_value": "Friedrichshain"
+        },
+        {
+          "parameter": "balcony",
+          "raw_value": "with balcony"
+        }
+      ],
+      "expected_output": "rooms: 2 bedroom\ndistrict: Friedrichshain\nbalcony: with balcony",
+      "category": "basic",
+      "difficulty": "easy",
+      "notes": "From EXTENDED_TEST_SET[2]"
+    },
+    {
+      "id": "extract_basic_04",
+      "query": "Spacious place with balcony, at least 70 sqm",
+      "extracted_parameters": [
+        {
+          "parameter": "surface_m2",
+          "raw_value": "at least 70 sqm"
+        },
+        {
+          "parameter": "balcony",
+          "raw_value": "with balcony"
+        }
+      ],
+      "expected_output": "surface_m2: at least 70 sqm\nbalcony: with balcony",
+      "category": "basic",
+      "difficulty": "easy",
+      "notes": "From EXTENDED_TEST_SET[5]"
+    },
+    {
+      "id": "extract_basic_05",
+      "query": "1-room apartment in Charlottenburg under 1200",
+      "extracted_parameters": [
+        {
+          "parameter": "rooms",
+          "raw_value": "1-room"
+        },
+        {
+          "parameter": "district",
+          "raw_value": "Charlottenburg"
+        },
+        {
+          "parameter": "price_euro",
+          "raw_value": "under 1200"
+        }
+      ],
+      "expected_output": "rooms: 1-room\ndistrict: Charlottenburg\nprice_euro: under 1200",
+      "category": "basic",
+      "difficulty": "easy",
+      "notes": "From EXTENDED_TEST_SET[7]"
+    },
+    {
+      "id": "extract_basic_06",
+      "query": "4 rooms, must have balcony, max 2500 euros",
+      "extracted_parameters": [
+        {
+          "parameter": "rooms",
+          "raw_value": "4 rooms"
+        },
+        {
+          "parameter": "balcony",
+          "raw_value": "must have balcony"
+        },
+        {
+          "parameter": "price_euro",
+          "raw_value": "max 2500 euros"
+        }
+      ],
+      "expected_output": "rooms: 4 rooms\nbalcony: must have balcony\nprice_euro: max 2500 euros",
+      "category": "basic",
+      "difficulty": "easy",
+      "notes": "From EXTENDED_TEST_SET[9]"
+    },
+    {
+      "id": "extract_basic_07",
+      "query": "Small studio, budget 700 euros",
+      "extracted_parameters": [
+        {
+          "parameter": "rooms",
+          "raw_value": "studio"
+        },
+        {
+          "parameter": "property_type",
+          "raw_value": "studio"
+        },
+        {
+          "parameter": "price_euro",
+          "raw_value": "budget 700 euros"
+        }
+      ],
+      "expected_output": "rooms: studio\nproperty_type: studio\nprice_euro: budget 700 euros",
+      "category": "basic",
+      "difficulty": "easy",
+      "notes": "From EXTENDED_TEST_SET[11]"
+    },
+    {
+      "id": "extract_basic_08",
+      "query": "2BR, around 1800 monthly",
+      "extracted_parameters": [
+        {
+          "parameter": "rooms",
+          "raw_value": "2BR"
+        },
+        {
+          "parameter": "price_euro",
+          "raw_value": "around 1800 monthly"
+        }
+      ],
+      "expected_output": "rooms: 2BR\nprice_euro: around 1800 monthly",
+      "category": "basic",
+      "difficulty": "easy",
+      "notes": "From EXTENDED_TEST_SET[14]"
+    }
+  ]
+}
